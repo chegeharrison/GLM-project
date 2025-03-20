@@ -1,0 +1,445 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.2 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated as
+% required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+\datalist[entry]{nyt/global//global/global}
+  \entry{angelo2024analysis}{article}{}
+    \name{author}{1}{}{%
+      {{hash=AM}{%
+         family={Angelo},
+         familyi={A\bibinitperiod},
+         given={Michael},
+         giveni={M\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {IPRJB}%
+    }
+    \strng{namehash}{AM1}
+    \strng{fullhash}{AM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2024}
+    \field{labeldatesource}{}
+    \field{sortinit}{A}
+    \field{sortinithash}{A}
+    \field{number}{3}
+    \field{pages}{34\bibrangedash 46}
+    \field{title}{Analysis of Claim Frequency and Severity in Auto Insurance
+  Using Generalized Linear Models in Philippines}
+    \field{volume}{8}
+    \field{journaltitle}{Journal of Statistics and Actuarial Research}
+    \field{year}{2024}
+  \endentry
+
+  \entry{debiasi2019telematics}{article}{}
+    \name{author}{2}{}{%
+      {{hash=DM}{%
+         family={Debiasi},
+         familyi={D\bibinitperiod},
+         given={Michael},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=CJD}{%
+         family={Cummins},
+         familyi={C\bibinitperiod},
+         given={J\bibnamedelima David},
+         giveni={J\bibinitperiod\bibinitdelim D\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Wiley Online Library}%
+    }
+    \strng{namehash}{DMCJD1}
+    \strng{fullhash}{DMCJD1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2019}
+    \field{labeldatesource}{}
+    \field{sortinit}{D}
+    \field{sortinithash}{D}
+    \field{number}{1}
+    \field{pages}{7\bibrangedash 31}
+    \field{title}{Telematics data in automobile insurance: Use of generalized
+  additive models for location-based pricing}
+    \field{volume}{22}
+    \field{journaltitle}{Risk Management and Insurance Review}
+    \field{year}{2019}
+  \endentry
+
+  \entry{gao2019claims}{article}{}
+    \name{author}{3}{}{%
+      {{hash=GG}{%
+         family={Gao},
+         familyi={G\bibinitperiod},
+         given={Guangyuan},
+         giveni={G\bibinitperiod},
+      }}%
+      {{hash=MS}{%
+         family={Meng},
+         familyi={M\bibinitperiod},
+         given={Shengwang},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=WMV}{%
+         family={W{\"u}thrich},
+         familyi={W\bibinitperiod},
+         given={Mario\bibnamedelima V},
+         giveni={M\bibinitperiod\bibinitdelim V\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Taylor \& Francis}%
+    }
+    \strng{namehash}{GGMSWMV1}
+    \strng{fullhash}{GGMSWMV1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2019}
+    \field{labeldatesource}{}
+    \field{sortinit}{G}
+    \field{sortinithash}{G}
+    \field{number}{2}
+    \field{pages}{143\bibrangedash 162}
+    \field{title}{Claims frequency modeling using telematics car driving data}
+    \field{volume}{2019}
+    \field{journaltitle}{Scandinavian Actuarial Journal}
+    \field{year}{2019}
+  \endentry
+
+  \entry{garrido2016generalized}{article}{}
+    \name{author}{3}{}{%
+      {{hash=GJ}{%
+         family={Garrido},
+         familyi={G\bibinitperiod},
+         given={Jos{\'e}},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=GC}{%
+         family={Genest},
+         familyi={G\bibinitperiod},
+         given={Christian},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=SJ}{%
+         family={Schulz},
+         familyi={S\bibinitperiod},
+         given={Juliana},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Elsevier}%
+    }
+    \strng{namehash}{GJGCSJ1}
+    \strng{fullhash}{GJGCSJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2016}
+    \field{labeldatesource}{}
+    \field{sortinit}{G}
+    \field{sortinithash}{G}
+    \field{pages}{205\bibrangedash 215}
+    \field{title}{Generalized linear models for dependent frequency and
+  severity of insurance claims}
+    \field{volume}{70}
+    \field{journaltitle}{Insurance: Mathematics and Economics}
+    \field{year}{2016}
+  \endentry
+
+  \entry{guasoni2021combining}{article}{}
+    \name{author}{3}{}{%
+      {{hash=GP}{%
+         family={Guasoni},
+         familyi={G\bibinitperiod},
+         given={Paolo},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=PS}{%
+         family={Pederzoli},
+         familyi={P\bibinitperiod},
+         given={Simone},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=RR}{%
+         family={Rossi},
+         familyi={R\bibinitperiod},
+         given={Roberto},
+         giveni={R\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Elsevier}%
+    }
+    \strng{namehash}{GPPSRR1}
+    \strng{fullhash}{GPPSRR1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2021}
+    \field{labeldatesource}{}
+    \field{sortinit}{G}
+    \field{sortinithash}{G}
+    \field{pages}{103378}
+    \field{title}{Combining statistical and machine learning methods to
+  telematics car insurance pricing}
+    \field{volume}{132}
+    \field{journaltitle}{Transportation Research Part C: Emerging Technologies}
+    \field{year}{2021}
+  \endentry
+
+  \entry{jefersons2021practitioner}{article}{}
+    \name{author}{3}{}{%
+      {{hash=JT}{%
+         family={Jefersons},
+         familyi={J\bibinitperiod},
+         given={Tim},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=SF}{%
+         family={Santana},
+         familyi={S\bibinitperiod},
+         given={Francisco},
+         giveni={F\bibinitperiod},
+      }}%
+      {{hash=MC}{%
+         family={McGilchrist},
+         familyi={M\bibinitperiod},
+         given={Cathy},
+         giveni={C\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Actuaries Institute}%
+    }
+    \strng{namehash}{JTSFMC1}
+    \strng{fullhash}{JTSFMC1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2021}
+    \field{labeldatesource}{}
+    \field{sortinit}{J}
+    \field{sortinithash}{J}
+    \field{number}{1}
+    \field{pages}{1\bibrangedash 34}
+    \field{title}{A practitioner's guide to Tweedie GLMs for insurance
+  ratemaking}
+    \field{volume}{13}
+    \field{journaltitle}{Australian Actuarial Journal}
+    \field{year}{2021}
+  \endentry
+
+  \entry{kafkova2014generalized}{article}{}
+    \true{moreauthor}
+    \true{morelabelname}
+    \name{author}{2}{}{%
+      {{hash=KS}{%
+         family={Kafkov{\'a}},
+         familyi={K\bibinitperiod},
+         given={Silvie},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=KL}{%
+         family={K{\v{r}}iv{\'a}nkov{\'a}},
+         familyi={K\bibinitperiod},
+         given={Lenka},
+         giveni={L\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Mendel University Press}%
+    }
+    \strng{namehash}{KSKL+1}
+    \strng{fullhash}{KSKL+1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2014}
+    \field{labeldatesource}{}
+    \field{sortinit}{K}
+    \field{sortinithash}{K}
+    \field{number}{2}
+    \field{pages}{383\bibrangedash 388}
+    \field{title}{Generalized linear models in vehicle insurance}
+    \field{volume}{62}
+    \field{journaltitle}{Acta Universitatis Agriculturae et Silviculturae
+  Mendelianae Brunensis}
+    \field{year}{2014}
+  \endentry
+
+  \entry{sun2020assessing}{article}{}
+    \name{author}{4}{}{%
+      {{hash=SS}{%
+         family={Sun},
+         familyi={S\bibinitperiod},
+         given={Shuai},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=BJ}{%
+         family={Bi},
+         familyi={B\bibinitperiod},
+         given={Jun},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=GM}{%
+         family={Guillen},
+         familyi={G\bibinitperiod},
+         given={Montserrat},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=PMAM}{%
+         family={P{\'e}rez-Mar{\'\i}n},
+         familyi={P\bibinithyphendelim M\bibinitperiod},
+         given={Ana\bibnamedelima M},
+         giveni={A\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {MDPI}%
+    }
+    \strng{namehash}{SS+1}
+    \strng{fullhash}{SSBJGMPMAM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2020}
+    \field{labeldatesource}{}
+    \field{sortinit}{S}
+    \field{sortinithash}{S}
+    \field{number}{9}
+    \field{pages}{2712}
+    \field{title}{Assessing driving risk using internet of vehicles data: An
+  analysis based on generalized linear models}
+    \field{volume}{20}
+    \field{journaltitle}{Sensors}
+    \field{year}{2020}
+  \endentry
+
+  \entry{usman2024claim}{article}{}
+    \name{author}{5}{}{%
+      {{hash=UF}{%
+         family={Usman},
+         familyi={U\bibinitperiod},
+         given={Farha},
+         giveni={F\bibinitperiod},
+      }}%
+      {{hash=CJS}{%
+         family={Chan},
+         familyi={C\bibinitperiod},
+         given={Jennifer\bibnamedelima SK},
+         giveni={J\bibinitperiod\bibinitdelim S\bibinitperiod},
+      }}%
+      {{hash=MUE}{%
+         family={Makov},
+         familyi={M\bibinitperiod},
+         given={Udi\bibnamedelima E},
+         giveni={U\bibinitperiod\bibinitdelim E\bibinitperiod},
+      }}%
+      {{hash=WY}{%
+         family={Wang},
+         familyi={W\bibinitperiod},
+         given={Yang},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=DAX}{%
+         family={Dong},
+         familyi={D\bibinitperiod},
+         given={Alice\bibnamedelima XD},
+         giveni={A\bibinitperiod\bibinitdelim X\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {MDPI}%
+    }
+    \strng{namehash}{UF+1}
+    \strng{fullhash}{UFCJSMUEWYDAX1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2024}
+    \field{labeldatesource}{}
+    \field{sortinit}{U}
+    \field{sortinithash}{U}
+    \field{title}{Claim Prediction and Premium Pricing for Telematics Auto
+  Insurance Data Using Poisson Regression with Lasso Regularisation}
+    \field{journaltitle}{Risks}
+    \field{year}{2024}
+  \endentry
+
+  \entry{10.1111/rssc.12283}{article}{}
+    \name{author}{3}{}{%
+      {{hash=VR}{%
+         family={Verbelen},
+         familyi={V\bibinitperiod},
+         given={Roel},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=AK}{%
+         family={Antonio},
+         familyi={A\bibinitperiod},
+         given={Katrien},
+         giveni={K\bibinitperiod},
+      }}%
+      {{hash=CG}{%
+         family={Claeskens},
+         familyi={C\bibinitperiod},
+         given={Gerda},
+         giveni={G\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{VRAKCG1}
+    \strng{fullhash}{VRAKCG1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2018}
+    \field{labeldatesource}{}
+    \field{sortinit}{V}
+    \field{sortinithash}{V}
+    \field{abstract}{%
+    A data set from a Belgian telematics product aimed at young drivers is used
+  to identify how car insurance premiums can be designed based on the
+  telematics data collected by a black box installed in the vehicle. In
+  traditional pricing models for car insurance, the premium depends on
+  self-reported rating variables (e.g. age and postal code) which capture
+  characteristics of the policy(holder) and the insured vehicle and are often
+  only indirectly related to the accident risk. Using telematics technology
+  enables tailor-made car insurance pricing based on the driving behaviour of
+  the policyholder. We develop a statistical modelling approach using
+  generalized additive models and compositional predictors to quantify and
+  interpret the effect of telematics variables on the expected claim frequency.
+  We find that such variables increase the predictive power and render the use
+  of gender as a rating variable redundant.%
+    }
+    \verb{doi}
+    \verb 10.1111/rssc.12283
+    \endverb
+    \verb{eprint}
+    \verb https://academic.oup.com/jrsssc/article-pdf/67/5/1275/49336700/rssc12
+    \verb 283-sup-0001-appendixa-d.pdf
+    \endverb
+    \field{issn}{0035-9254}
+    \field{number}{5}
+    \field{pages}{1275\bibrangedash 1304}
+    \field{title}{Unravelling the Predictive Power of Telematics Data in Car
+  Insurance Pricing}
+    \verb{url}
+    \verb https://doi.org/10.1111/rssc.12283
+    \endverb
+    \field{volume}{67}
+    \field{journaltitle}{Journal of the Royal Statistical Society Series C:
+  Applied Statistics}
+    \field{month}{04}
+    \field{year}{2018}
+  \endentry
+\enddatalist
+\endinput

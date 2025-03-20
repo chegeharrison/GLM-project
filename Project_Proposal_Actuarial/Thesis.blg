@@ -1,0 +1,65 @@
+This is BibTeX, Version 0.99d (TeX Live 2022/dev/Debian)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: Thesis.aux
+The style file: biblatex.bst
+Reallocated glb_str_ptr (elt_size=4) to 20 items from 10.
+Reallocated global_strs (elt_size=200001) to 20 items from 10.
+Reallocated glb_str_end (elt_size=4) to 20 items from 10.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Database file #1: Thesis-blx.bib
+Database file #2: library.bib
+Biblatex version: 3.17
+Reallocated wiz_functions (elt_size=4) to 9000 items from 6000.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+You've used 11 entries,
+            6399 wiz_defined-function locations,
+            1274 strings with 12197 characters,
+and the built_in function-call counts, 94162 in all, are:
+= -- 7521
+> -- 1493
+< -- 428
++ -- 2760
+- -- 613
+* -- 7172
+:= -- 10767
+add.period$ -- 0
+call.type$ -- 11
+change.case$ -- 224
+chr.to.int$ -- 50
+cite$ -- 20
+duplicate$ -- 9618
+empty$ -- 7955
+format.name$ -- 824
+if$ -- 19122
+int.to.chr$ -- 0
+int.to.str$ -- 29
+missing$ -- 0
+newline$ -- 423
+num.names$ -- 543
+pop$ -- 3717
+preamble$ -- 1
+purify$ -- 294
+quote$ -- 0
+skip$ -- 2290
+stack$ -- 0
+substring$ -- 13914
+swap$ -- 1927
+text.length$ -- 358
+text.prefix$ -- 10
+top$ -- 1
+type$ -- 362
+warning$ -- 0
+while$ -- 1302
+width$ -- 0
+write$ -- 413
