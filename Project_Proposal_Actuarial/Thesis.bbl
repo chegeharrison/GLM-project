@@ -1,5 +1,5 @@
 % $ biblatex auxiliary file $
-% $ biblatex bbl format version 3.2 $
+% $ biblatex bbl format version 3.3 $
 % Do not modify the above lines!
 %
 % This is an auxiliary file used by the 'biblatex' package.
@@ -16,8 +16,8 @@
   {}
 \endgroup
 
-\datalist[entry]{nyt/global//global/global}
-  \entry{angelo2024analysis}{article}{}
+\datalist[entry]{nyt/global//global/global/global}
+  \entry{angelo2024analysis}{article}{}{}
     \name{author}{1}{}{%
       {{hash=AM}{%
          family={Angelo},
@@ -39,14 +39,13 @@
     \field{sortinithash}{A}
     \field{number}{3}
     \field{pages}{34\bibrangedash 46}
-    \field{title}{Analysis of Claim Frequency and Severity in Auto Insurance
-  Using Generalized Linear Models in Philippines}
+    \field{title}{Analysis of Claim Frequency and Severity in Auto Insurance Using Generalized Linear Models in Philippines}
     \field{volume}{8}
     \field{journaltitle}{Journal of Statistics and Actuarial Research}
     \field{year}{2024}
   \endentry
 
-  \entry{debiasi2019telematics}{article}{}
+  \entry{debiasi2019telematics}{article}{}{}
     \name{author}{2}{}{%
       {{hash=DM}{%
          family={Debiasi},
@@ -74,14 +73,13 @@
     \field{sortinithash}{D}
     \field{number}{1}
     \field{pages}{7\bibrangedash 31}
-    \field{title}{Telematics data in automobile insurance: Use of generalized
-  additive models for location-based pricing}
+    \field{title}{Telematics data in automobile insurance: Use of generalized additive models for location-based pricing}
     \field{volume}{22}
     \field{journaltitle}{Risk Management and Insurance Review}
     \field{year}{2019}
   \endentry
 
-  \entry{gao2019claims}{article}{}
+  \entry{gao2019claims}{article}{}{}
     \name{author}{3}{}{%
       {{hash=GG}{%
          family={Gao},
@@ -121,7 +119,7 @@
     \field{year}{2019}
   \endentry
 
-  \entry{garrido2016generalized}{article}{}
+  \entry{garrido2016generalized}{article}{}{}
     \name{author}{3}{}{%
       {{hash=GJ}{%
          family={Garrido},
@@ -154,14 +152,13 @@
     \field{sortinit}{G}
     \field{sortinithash}{G}
     \field{pages}{205\bibrangedash 215}
-    \field{title}{Generalized linear models for dependent frequency and
-  severity of insurance claims}
+    \field{title}{Generalized linear models for dependent frequency and severity of insurance claims}
     \field{volume}{70}
     \field{journaltitle}{Insurance: Mathematics and Economics}
     \field{year}{2016}
   \endentry
 
-  \entry{guasoni2021combining}{article}{}
+  \entry{guasoni2021combining}{article}{}{}
     \name{author}{3}{}{%
       {{hash=GP}{%
          family={Guasoni},
@@ -194,14 +191,13 @@
     \field{sortinit}{G}
     \field{sortinithash}{G}
     \field{pages}{103378}
-    \field{title}{Combining statistical and machine learning methods to
-  telematics car insurance pricing}
+    \field{title}{Combining statistical and machine learning methods to telematics car insurance pricing}
     \field{volume}{132}
     \field{journaltitle}{Transportation Research Part C: Emerging Technologies}
     \field{year}{2021}
   \endentry
 
-  \entry{jefersons2021practitioner}{article}{}
+  \entry{jefersons2021practitioner}{article}{}{}
     \name{author}{3}{}{%
       {{hash=JT}{%
          family={Jefersons},
@@ -235,14 +231,13 @@
     \field{sortinithash}{J}
     \field{number}{1}
     \field{pages}{1\bibrangedash 34}
-    \field{title}{A practitioner's guide to Tweedie GLMs for insurance
-  ratemaking}
+    \field{title}{A practitioner's guide to Tweedie GLMs for insurance ratemaking}
     \field{volume}{13}
     \field{journaltitle}{Australian Actuarial Journal}
     \field{year}{2021}
   \endentry
 
-  \entry{kafkova2014generalized}{article}{}
+  \entry{kafkova2014generalized}{article}{}{}
     \true{moreauthor}
     \true{morelabelname}
     \name{author}{2}{}{%
@@ -274,12 +269,11 @@
     \field{pages}{383\bibrangedash 388}
     \field{title}{Generalized linear models in vehicle insurance}
     \field{volume}{62}
-    \field{journaltitle}{Acta Universitatis Agriculturae et Silviculturae
-  Mendelianae Brunensis}
+    \field{journaltitle}{Acta Universitatis Agriculturae et Silviculturae Mendelianae Brunensis}
     \field{year}{2014}
   \endentry
 
-  \entry{sun2020assessing}{article}{}
+  \entry{sun2020assessing}{article}{}{}
     \name{author}{4}{}{%
       {{hash=SS}{%
          family={Sun},
@@ -319,14 +313,13 @@
     \field{sortinithash}{S}
     \field{number}{9}
     \field{pages}{2712}
-    \field{title}{Assessing driving risk using internet of vehicles data: An
-  analysis based on generalized linear models}
+    \field{title}{Assessing driving risk using internet of vehicles data: An analysis based on generalized linear models}
     \field{volume}{20}
     \field{journaltitle}{Sensors}
     \field{year}{2020}
   \endentry
 
-  \entry{usman2024claim}{article}{}
+  \entry{usman2024claim}{article}{}{}
     \name{author}{5}{}{%
       {{hash=UF}{%
          family={Usman},
@@ -370,13 +363,12 @@
     \field{labeldatesource}{}
     \field{sortinit}{U}
     \field{sortinithash}{U}
-    \field{title}{Claim Prediction and Premium Pricing for Telematics Auto
-  Insurance Data Using Poisson Regression with Lasso Regularisation}
+    \field{title}{Claim Prediction and Premium Pricing for Telematics Auto Insurance Data Using Poisson Regression with Lasso Regularisation}
     \field{journaltitle}{Risks}
     \field{year}{2024}
   \endentry
 
-  \entry{10.1111/rssc.12283}{article}{}
+  \entry{10.1111/rssc.12283}{article}{}{}
     \name{author}{3}{}{%
       {{hash=VR}{%
          family={Verbelen},
@@ -406,19 +398,7 @@
     \field{sortinit}{V}
     \field{sortinithash}{V}
     \field{abstract}{%
-    A data set from a Belgian telematics product aimed at young drivers is used
-  to identify how car insurance premiums can be designed based on the
-  telematics data collected by a black box installed in the vehicle. In
-  traditional pricing models for car insurance, the premium depends on
-  self-reported rating variables (e.g. age and postal code) which capture
-  characteristics of the policy(holder) and the insured vehicle and are often
-  only indirectly related to the accident risk. Using telematics technology
-  enables tailor-made car insurance pricing based on the driving behaviour of
-  the policyholder. We develop a statistical modelling approach using
-  generalized additive models and compositional predictors to quantify and
-  interpret the effect of telematics variables on the expected claim frequency.
-  We find that such variables increase the predictive power and render the use
-  of gender as a rating variable redundant.%
+    A data set from a Belgian telematics product aimed at young drivers is used to identify how car insurance premiums can be designed based on the telematics data collected by a black box installed in the vehicle. In traditional pricing models for car insurance, the premium depends on self-reported rating variables (e.g. age and postal code) which capture characteristics of the policy(holder) and the insured vehicle and are often only indirectly related to the accident risk. Using telematics technology enables tailor-made car insurance pricing based on the driving behaviour of the policyholder. We develop a statistical modelling approach using generalized additive models and compositional predictors to quantify and interpret the effect of telematics variables on the expected claim frequency. We find that such variables increase the predictive power and render the use of gender as a rating variable redundant.%
     }
     \verb{doi}
     \verb 10.1111/rssc.12283
@@ -430,14 +410,12 @@
     \field{issn}{0035-9254}
     \field{number}{5}
     \field{pages}{1275\bibrangedash 1304}
-    \field{title}{Unravelling the Predictive Power of Telematics Data in Car
-  Insurance Pricing}
+    \field{title}{Unravelling the Predictive Power of Telematics Data in Car Insurance Pricing}
     \verb{url}
     \verb https://doi.org/10.1111/rssc.12283
     \endverb
     \field{volume}{67}
-    \field{journaltitle}{Journal of the Royal Statistical Society Series C:
-  Applied Statistics}
+    \field{journaltitle}{Journal of the Royal Statistical Society Series C: Applied Statistics}
     \field{month}{04}
     \field{year}{2018}
   \endentry

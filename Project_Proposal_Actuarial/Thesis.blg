@@ -1,4 +1,4 @@
-This is BibTeX, Version 0.99d (TeX Live 2022/dev/Debian)
+This is BibTeX, Version 0.99d (TeX Live 2024)
 Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: Thesis.aux
 The style file: biblatex.bst
@@ -19,41 +19,41 @@ Reallocated singl_function (elt_size=4) to 100 items from 50.
 Reallocated singl_function (elt_size=4) to 100 items from 50.
 Database file #1: Thesis-blx.bib
 Database file #2: library.bib
-Biblatex version: 3.17
+Biblatex version: 3.20
 Reallocated wiz_functions (elt_size=4) to 9000 items from 6000.
 Reallocated singl_function (elt_size=4) to 100 items from 50.
 You've used 11 entries,
-            6399 wiz_defined-function locations,
-            1274 strings with 12197 characters,
-and the built_in function-call counts, 94162 in all, are:
-= -- 7521
+            6402 wiz_defined-function locations,
+            1274 strings with 12206 characters,
+and the built_in function-call counts, 94224 in all, are:
+= -- 7522
 > -- 1493
 < -- 428
 + -- 2760
 - -- 613
-* -- 7172
-:= -- 10767
+* -- 7183
+:= -- 10769
 add.period$ -- 0
 call.type$ -- 11
 change.case$ -- 224
 chr.to.int$ -- 50
 cite$ -- 20
-duplicate$ -- 9618
-empty$ -- 7955
+duplicate$ -- 9628
+empty$ -- 7966
 format.name$ -- 824
-if$ -- 19122
+if$ -- 19135
 int.to.chr$ -- 0
 int.to.str$ -- 29
 missing$ -- 0
 newline$ -- 423
 num.names$ -- 543
-pop$ -- 3717
+pop$ -- 3727
 preamble$ -- 1
 purify$ -- 294
 quote$ -- 0
-skip$ -- 2290
+skip$ -- 2291
 stack$ -- 0
-substring$ -- 13914
+substring$ -- 13917
 swap$ -- 1927
 text.length$ -- 358
 text.prefix$ -- 10
