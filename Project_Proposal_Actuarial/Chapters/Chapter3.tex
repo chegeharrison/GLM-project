@@ -3,7 +3,7 @@
 \lhead{Chapter 3. \emph{Methodology}} 
 %----------------------------------------------------------------------------------------
 \section{Introduction}
-
+This chapter present a detailed description of the the methodology. Section 3.2. looks at generalized linear models, the assumptions and fundamental concepts. Section 3.3 focuses on parameter estimation through the maximum likelihood estimation method, and 3.4 the selection of best GLM using AIC and BIC methods. Section 3.5 is dedicated to model adequacy of generalized linear model's goodness of fit, employing the $\chi^2$ goodness of fit method and Wald test. Section 3.6, focus on prediction of claim frequency using the generalized linear model and 3.7 the accuracy of the predicted claim frequency where it covers the mean square error, mean absolute error and residual analysis. Lastly, section 3.8 gives the data source and a detailed description of the data.
 \section{Generalized Linear Models}
 The Generalized Linear Model (GLM) is a flexible generalization of ordinary linear regression. GLMs establish a relationship between the response variable and its predictors through an appropriate link function. The general form of the GLM is:
 
@@ -14,10 +14,7 @@ The Generalized Linear Model (GLM) is a flexible generalization of ordinary line
 where $ g(\mu) $ is the link function , $ \beta_i $s are the coefficients of the model, $ X_i $s are the predictor variables and $ \varepsilon $ is denotes the random component.
 		
 \subsection{Assumptions of the Generalized Linear Models}
-The effectiveness of generalized linear models depends on specific assumptions that set them apart
-from other modeling techniques. These assumptions must align with the data being modelled in or-
-der to yield precise outcomes. The assumptions for generalized linear models include: the response
-variables are independent and may not follow a normal distribution. The response variable assumes a distribution from the exponential family of distributions. Parameter estimation uses maximum likeli-hood estimate. The mean response changes with conditions but the functional shape of the distribution remains unchanged. The residuals are independent and may not follow a normal distribution.
+The effectiveness of generalized linear models depends on specific assumptions that set them apart from other modeling techniques. These assumptions must align with the data being modeled in order to yield precise outcomes. The assumptions for generalized linear models include: the response variables are independent and may not follow a normal distribution. The response variable assumes a distribution from the exponential family of distributions. Parameter estimation uses maximum likelihood estimate. The mean response changes with conditions but the functional shape of the distribution remains unchanged. The residuals are independent and may not follow a normal distribution.
 
 \subsection{Components of Generalized Linear Models}
 The general linear models are normally expressed as a function of 3 components namely, the random component, linear predictor and the link function.

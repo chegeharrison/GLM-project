@@ -25,8 +25,8 @@
 \contentsline {section}{\numberline {3.1}Introduction}{13}{section.34}%
 \contentsline {section}{\numberline {3.2}Generalized Linear Models}{13}{section.35}%
 \contentsline {subsection}{\numberline {3.2.1}Assumptions of the Generalized Linear Models}{13}{subsection.37}%
-\contentsline {subsection}{\numberline {3.2.2}Components of Generalized Linear Models}{13}{subsection.38}%
-\contentsline {subsection}{\numberline {3.2.3}The Exponential Family of Distribution}{14}{subsection.42}%
+\contentsline {subsection}{\numberline {3.2.2}Components of Generalized Linear Models}{14}{subsection.38}%
+\contentsline {subsection}{\numberline {3.2.3}The Exponential Family of Distribution}{15}{subsection.42}%
 \contentsline {section}{\numberline {3.3}Parameter Estimation of the Fitted Model}{17}{section.58}%
 \contentsline {section}{\numberline {3.4}Selecting the most Fitting Distribution}{19}{section.68}%
 \contentsline {subsection}{\numberline {3.4.1}Alkaike Information Criterion}{19}{subsection.69}%
@@ -49,4 +49,4 @@
 \contentsline {chapter}{References}{27}{dummy.93}%
 \contentsline {chapter}{\numberline {A}Appendix}{31}{appendix.95}%
 \contentsline {section}{\numberline {A.1}Proposed Budget}{31}{section.96}%
-\contentsline {section}{\numberline {A.2}Project Work Plan}{32}{section.97}%
+\contentsline {section}{\numberline {A.2}Project Work Plan}{32}{section.98}%
