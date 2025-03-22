@@ -144,30 +144,74 @@ where $Y$ represents the number of events (claims), and $y$ is the specific numb
 \end{equation}
 
 \section{Parameter Estimation of the Fitted Model}
-Parameter estimation is the process of calculating the most likely values of the parameters in the population, given the observed data. In the context of GLMs, the parameters are estimated using the Maximum Likelihood Estimation (MLE) method. The goal of MLE is to find the parameter values that maximize the likelihood function, which represents the probability of observing the given data under a specific model.
 
-The general form of the likelihood function can be written as:
-\begin{equation}
-	L(\theta; y) = \prod_{i=1}^{n} f(y_i; \theta)
-\end{equation}
-The log-likelihood is given by ;
-\begin{equation}
-	\ell(\theta; y) = \log L(\theta; y) = \sum_{i=1}^{n} \log f(y_i; \theta)
-\end{equation}
-where $L(\theta; y)$ is the likelihood function, representing the probability of observing the data $y$ given the parameters $\theta$. The term $y = (y_1, y_2, ..., y_n)$ represents the set of observed data points, which are the claim frequencies in this case. The term $\theta$ is the vector of model parameters to be estimated, and $f(y_i; \theta)$ is the probability mass function (PMF) of the chosen distribution, evaluated at the observed data point $y_i$.
+Parameter Estimation is the process of calculating the most likely values of the parameters in the population given the observed data. The parameters of a GLM are estimated by the maximum likelihood estimate method. The likelihood function can be written as:
 
-The MLE method seeks to find the parameter values $\theta$ that maximize $\ell(\theta; y)$. This involves finding the solution to the equation:
 \begin{equation}
-	\frac{\partial \ell(\theta; y)}{\partial \theta} = 0
+	L(\theta, \phi) = \prod_{i=1}^{n} f_i(\theta, \phi | y)
 \end{equation}
-where $\frac{\partial \ell(\theta; y)}{\partial \theta}$ is the vector of partial derivatives of the log-likelihood function with respect to each parameter.
 
-\subsection*{Iterative Estimation Methods}
-In many GLMs, the equation $\frac{\partial \ell(\theta; y)}{\partial \theta} = 0$ does not have a closed-form solution and must be solved using iterative numerical methods. A common approach is Fisher's scoring algorithm, which is an iterative process that updates the parameter estimates until convergence. In the r-th iteration of Fisher's scoring, the new parameter estimate $\beta^{(r+1)}$ is obtained from the previous estimate $\beta^{(r)}$ as follows:
+The log-likelihood is given by:
+
 \begin{equation}
-	\beta^{(r+1)} = \beta^{(r)} + \mathcal{I}(\beta^{(r)})^{-1} s(\beta^{(r)})
+	l(\beta, \phi) = \sum_{i=1}^{n} \left( \frac{y\theta - b(\theta)}{a(\phi)} + c(y, \phi) \right)
 \end{equation}
-Here, $\beta$ represents the vector of model parameters. The term $\mathcal{I}(\beta^{(r)})$ is the Fisher information matrix, evaluated at $\beta^{(r)}$, and it measures the amount of information that an observable random variable carries about the unknown parameter upon which the likelihood function of data depends. Also, $s(\beta^{(r)})$ is the score vector (the gradient of the log-likelihood function), evaluated at $\beta^{(r)}$, and the score function is the gradient of the log-likelihood function with respect to the parameter vector. This iterative process continues until the parameter estimates converge, meaning that the change in the estimates between iterations is sufficiently small.
+
+The maximum will be obtained by differentiating \( l(\beta, \phi) \) with respect to \( \beta_i \):
+
+\begin{equation}
+	\frac{\partial l(\beta, \phi)}{\partial \beta_i} = 
+	\sum_{i=1}^{n} \frac{\partial}{\partial \beta_i} 
+	\left[ 
+	\frac{y_i \theta_i - b(\theta_i)}{a(\phi)} + c(y, \phi) 
+	\right] 
+	= 
+	\sum_{i=1}^{n} 
+	\frac{1}{a(\phi)} 
+	\left[ 
+	y_i \frac{\partial \theta_i}{\partial \beta_i} - 
+	\frac{\partial b(\theta_i)}{\partial \beta_i} 
+	\right]
+\end{equation}
+
+Differentiating equation (3.3.3) using the chain rule and equating to zero to get the MLE:
+
+\begin{equation}
+	\frac{\partial l(\beta, \phi)}{\partial \beta_i} = \sum_{i=1}^{n} \frac{\phi}{\omega} (y_i - \mu) X_{ij} b''(\theta_i) g'(\mu_i)
+\end{equation}
+
+Simplifying:
+\begin{equation}
+	\frac{\partial l(\beta, \phi)}{\partial \beta_i} = \sum_{i=1}^{n} \frac{\omega \phi}{b''(\theta_i) g'(\mu_i)} (y_i - \mu) X_{ij}
+\end{equation}    
+
+Setting this equal to zero to obtain the MLE:
+\begin{equation}
+	\sum_{i=1}^{n} \omega (y_i - \mu_i) V(\mu_i) X_{ij} g'(\mu_i) = 0
+\end{equation}
+
+For parameters \( \beta_j \), we then assume that:
+
+\begin{equation}
+	\alpha( \phi \ ) = \frac{\phi}{\omega}
+\end{equation}
+
+where \( \phi \) is a single dispersion parameter and \( a_i \) are known prior weights. The estimating equations are then:
+
+\begin{equation}
+	\frac{\partial l(\beta, \phi)}{\partial \beta_j} = 
+	\sum_{i=1}^{n} a_i (y_i - \mu_i)V(\mu_i)x_{ij}g'(\mu_i)
+	= 0
+\end{equation}
+
+which does not depend on \( \phi \) (which may be unknown). A general method of solving score equations is the iterative algorithm Fisher’s Method of Scoring (derived from a Taylor’s expansion of \( s(\beta) \)). In the \( r \)-th iteration, the new estimate \( \beta^{(r+1)} \) is obtained from the previous estimate \( \beta^{(r)} \) by:
+
+\begin{equation}
+	\beta^{(r+1)} = 
+	\beta^{(r)} + s (\beta^{(r)}) E[H (\beta^{(r)})]^{-1}
+\end{equation}
+where H is the Hessian matrix of the second derivatives of the log-likelihood.
+
 
 \section{Selecting the most Fitting Distribution}
 This section shows the best method that will be used in choosing the optimal distribution. The methods are used for scoring and selecting a model.
@@ -183,3 +227,50 @@ The Bayesian Information Criterion is a criterion for model selection among a fi
 	BIC = -2 \log(\hat{L}) + k \log(n)
 \end{equation}
 where $\hat{L}$ is the maximized value of the likelihood function for the model, $k$ is the number of parameters in the model, and $n$ is the sample size, which represents the number of observations in the data.
+\section{Model Adequacy}
+Model adequacy tests evaluate how well a model fits the data by measuring residuals. These tests assess the variation between predicted and observed values. This section outlines the chi-squared goodness-of-fit test to assess the model adequacy.
+\subsection{The Chi-Squared Goodness-of-Fit Test}
+The chi-square goodness of fit test assesses how closely the observed data align with the fitted model. It serves as a statistical hypothesis test to ascertain if a variable conforms to a specified distribution.
+
+The hypotheses are:
+
+$ H_0 $: The observed and expected values are identically distributed.
+
+$ H_1 $: The observed and expected values are not identically distributed.
+
+The test statistic is calculated as:
+\begin{equation}
+	\chi^2_{(n-1)} \approx \sum_{i=1}^{n} \frac{(O_i - E_i)^2}{E_i}
+\end{equation}
+
+where $O_i$ represents the observed values, and $E_i$ represents the expected values. Under $ H_0 $, the calculated test statistic approximately follows a $\chi^2$ distribution with $n-1$ degrees of freedom, denoted as $\chi^2_{(n-1)}$. If the calculated Chi-Squared statistic exceeds the critical value at a predetermined significance level, there is substantial evidence to reject the null hypothesis. This indicates a significant deviation between observed and expected values, suggesting that the model does not adequately fit the data.
+\subsection{The Wald Test}
+The Wald test is a hypothesis test conducted on parameters obtained through maximum likelihood estimation, aiming to determine if the true input parameters possess the same likelihood as the estimated parameters.
+The hypotheses are:
+
+$ H_0 $: $\beta_i = 0$
+
+$ H_1 $: $\beta_i \neq 0$
+
+The Wald test statistic is:
+\begin{equation}
+WT = \frac{(\hat{\beta_i})^2}{var(\beta_i)}
+\end{equation}
+where $\hat{\beta_i}$ represents the maximum likelihood estimator. Under H0, the calculated test statistic approximately follows a $\chi^2$ distribution. If the calculated test statistic exceeds the critical value at a predetermined significance level, there is sufficient evidence to reject the null hypothesis; otherwise, it is not rejected. If the null hypothesis is not rejected, it implies that removing the variable $\beta_i$ will not significantly impact the model’s fit.
+\section{Prediction of Claim Frequency using the Fitted Generalised Linear Model}
+The dataset used in this study contains the number of auto insurance claims filed by policyholders as the response variable. Independent variables will be selected to incorporate into the model to predict claim frequency. These explanatory variables will be grouped together to enhance the categorization of their distinct characteristics, thus facilitating a more robust analysis. The predicting equation that will be used is:
+\begin{equation}
+\hat{Y_i} | X = g^{-1} \left( \hat{\beta_0} + \sum_{j=1}^{p} \hat{\beta_j} X_{ij} \right)
+\end{equation}
+where $\hat{Y_i} | X$ is the conditional predicted value of the response variable $Y_i$ (claim frequency) given the values of the predictor variables $X_{ij}$; $g^{-1}(·)$ is the inverse of the link function $g(.)$ used in the GLM; $p$ is the number of predictor variables; $\beta_0$ is the constant term of the model; $\beta_j$ are the estimated coefficients associated with the predictor variables; and $X_{ij}$ are the values of the predictor variables for a particular observation. These predictions will then be evaluated using performance metrics to check the model’s accuracy.
+\section{The Accuracy of Predicted Claim Frequency}
+The performance of the predictive model can be evaluated to assess its accuracy in predicting claim frequency. Achieving high accuracy implies that the model’s predictions closely align with the actual claim frequencies observed in the data. The accuracy of predicted claim frequencies will be assessed using Mean Squared Error (MSE) and Mean Absolute Error (MAE).
+\subsection{The Mean Square Error}
+The Mean Squared Error (MSE) quantifies the degree of inaccuracies in statistical models by evaluating the average of the squared differences between observed and predicted values. It is alternatively referred to as the mean squared deviation. Ideally, the observed and predicted values should exhibit a high degree of proximity to each other. Mathematically, the Mean Squared Error is expressed as follows:
+\begin{equation}
+MSE = \frac{1}{n} \sum_{i=1}^{n} (Y_i - \hat{Y_i})^2
+\end{equation}
+The MSE measures how close the regression line is to a set of data points. A high MSE means that data points are spread out widely from their average, while a low MSE means that the data points are closely clustered around the average. A lower MSE is preferred because it signifies that our predictions are more accurate compared to a situation with a higher MSE. In the context of auto insurance claim frequency prediction, a lower MSE indicates that the model's predictions of the number of claims are closer to the actual observed claim frequencies, thus demonstrating better predictive accuracy.
+\section{Data Source and Description}
+The dataset was obtained from \url {https://www2.math.uconn.edu/~valdez/data.html}. It contains 100,000 observations and 21 variables, encompassing both traditional risk factors and telematics-based driving behavior data relevant to auto insurance claims. The traditional risk factors include
+insured age, credit score, car age, annual miles driven, and years without claims, which provide in-sights into policyholder risk profiles. The telematics-based variables capture driving behavior patterns, including Aggregated amount of claims during observation, total miles driven, percentage of annual miles driven, proportion of driving during morning and evening rush hours, geographical territory, weekday and weekend driving distribution, average driving days per week, braking intensity over short distances, and percentage of trips lasting more than two and three hours. The target variable for prediction is number of claims during observation, filed by a policyholder.
