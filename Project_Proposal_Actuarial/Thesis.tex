@@ -101,20 +101,61 @@ This is to certify that the project proposal entitled \textsl{\lq\ttitle\rq} sub
 \lhead{\emph{Abbreviations}} 
 \listofsymbols{ll} 
 {
- \textbf{AR}& \textbf{A}uto \textbf{R}egression\\
+ \textbf{UBI} & \textbf{U}sage-\textbf{B}ased \textbf{I}nsurance\\
+ \textbf{GLMs} & \textbf{G}eneralized \textbf{L}inear \textbf{M}odels\\
+ \textbf{AIC} & \textbf{A}kaike \textbf{I}nformation \textbf{C}riterion\\
+ \textbf{BIC} & \textbf{B}ayesian \textbf{I}nformation \textbf{C}riterion\\
+ \textbf{GAMs} & \textbf{G}eneralized \textbf{A}dditive \textbf{M}odels\\
+ \textbf{ZIP} & \textbf{Z}ero-\textbf{I}nflated \textbf{P}oisson\\
+ \textbf{ZINB} & \textbf{Z}ero-\textbf{I}nflated \textbf{N}egative \textbf{B}inomial\\
+ \textbf{NB} & \textbf{N}egative \textbf{B}inomial\\
+ \textbf{IoV} & \textbf{I}nternet \textbf{o}f \textbf{V}ehicles\\
+ \textbf{OLS} & \textbf{O}rdinary \textbf{L}east \textbf{S}quares\\
+ \textbf{ML} & \textbf{M}achine \textbf{L}earning\\
+ \textbf{GBM} & \textbf{G}radient \textbf{B}oosting \textbf{M}achines\\
+ \textbf{RF} & \textbf{R}andom \textbf{F}orests\\
+ \textbf{NN} & \textbf{N}eural \textbf{N}etworks\\
+ \textbf{PMF} & \textbf{P}robability \textbf{M}ass \textbf{F}unction\\
+ \textbf{MLE} & \textbf{M}aximum \textbf{L}ikelihood \textbf{E}stimator\\
+ \textbf{WT} & \textbf{W}ald \textbf{T}est\\
+ \textbf{MSE} & \textbf{M}ean \textbf{S}quared \textbf{E}rror\\
+ \textbf{MAE} & \textbf{M}ean \textbf{A}bsolute \textbf{E}rror\\
+ 
 }
 
 \clearpage 
 \lhead{\emph{Symbols}} 
 \listofnomenclature{lll} 
 {
-	$a$ & distance & m \\
 	% Symbol & Name & Unit \\
-}
+	$H_0$ & Null hypothesis \\
+	$H_1$ & Alternative hypothesis \\
+	$\hat{Y_i}$ & Predicted response variable  \\
+	$Y_i$ & Response variable \\
+	$\beta_i$ & Coefficients \\
+	$\varepsilon$ & Error term \\
+	$g(\cdot)$ & Link function \\
+	$\mu$ & Mean response \\
+	$\eta$ & Linear predictor \\
+	$X_i$ & Predictor variables \\
+	$f(y|\theta, \phi)$ & Probability mass function of the exponential family \\
+	$\theta$ & Canonical parameter \\
+	$\phi$ & Dispersion parameter \\
+	$a(\cdot), b(\cdot), c(\cdot)$ & Known functions defining the exponential family \\
+	$l(\theta_i, \phi; y_i)$ & Log-likelihood function for an individual observation \\
+	$\mu_i$ & Expected value for the $i$-th observation \\
+	$E(\cdot)$ & Expectation operator \\
+	\text{var}$(\cdot)$ & Variance operator \\
+	$b'(\theta_i)$ & First derivative of $b(\theta_i)$ with respect to $\theta_i$ \\
+	$b''(\theta_i)$ & Second derivative of $b(\theta_i)$ with respect to $\theta_i$ \\ 
+	$ H(\beta) $ & \text{Hessian matrix (second derivatives of the log-likelihood)} \\
+	$ \psi $ & \text{Zero-inflation probability} \\
+	$ \Gamma(\cdot) $ & \text{Gamma function (generalization of factorial for real and complex numbers)} 
+	}
 %\end{comment}
 \clearpage 
 \abstract{
-	Abstract here.....
+	Auto insurance companies require the ability to accurately predict claim frequency to effectively manage risk, optimize pricing strategies, and ensure financial stability. Traditional risk assessment methods, which rely on demographic factors and historical claims data, often fail to capture the complexities of individual driving behavior. This study addresses this challenge by leveraging Generalized Linear Models to predict auto insurance claim frequency, integrating both traditional risk factors and telematics-based driving behavior data. Generalized Linear Models are chosen for their flexibility in accommodating various distributions of the response variable, particularly count data such as claim frequency, and their ability to model non-linear relationships through link functions. The data for this study, comprising 100,000 policies that included observations about driver’s information and claims experience and 21 variables, encompasses traditional risk factors such as insured age, credit score, and vehicle age, as well as telematics data including driving speed, braking patterns, and mileage.This research is expected to provide more accurate and equitable claim frequency predictions, benefiting insurance providers through improved risk management and enabling fairer premium pricing for policyholders. Ultimately, this contributes to a more efficient, data-driven, and sustainable auto insurance industry.
 }
 \mainmatter 
 \pagestyle{fancy}

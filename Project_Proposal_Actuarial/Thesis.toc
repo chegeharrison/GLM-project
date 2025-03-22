@@ -7,28 +7,46 @@
 \contentsline {chapter}{List of Figures}{ix}{dummy.6}%
 \contentsline {chapter}{List of Tables}{xi}{dummy.8}%
 \contentsline {chapter}{Abbreviations}{xiii}{dummy.10}%
-\contentsline {chapter}{Symbols}{xv}{dummy.12}%
-\contentsline {chapter}{Abstract}{xvii}{dummy.14}%
-\contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.15}%
-\contentsline {section}{\numberline {1.1}Introduction}{1}{section.16}%
-\contentsline {section}{\numberline {1.2}Background of the Study}{2}{section.17}%
-\contentsline {section}{\numberline {1.3}Statement of the Problem}{4}{section.18}%
-\contentsline {section}{\numberline {1.4}Justification of the Study}{5}{section.19}%
-\contentsline {section}{\numberline {1.5}Objectives of the Study}{5}{section.20}%
-\contentsline {subsection}{\numberline {1.5.1}General objective}{5}{subsection.21}%
-\contentsline {subsection}{\numberline {1.5.2}Specific objectives}{5}{subsection.22}%
-\contentsline {section}{\numberline {1.6}Significance of the Study}{6}{section.27}%
-\contentsline {chapter}{\numberline {2}Literature Review}{7}{chapter.28}%
-\contentsline {section}{\numberline {2.1}Introduction}{7}{section.29}%
-\contentsline {chapter}{\numberline {3}Methodology}{13}{chapter.30}%
-\contentsline {section}{\numberline {3.1}Introduction}{13}{section.31}%
-\contentsline {chapter}{\numberline {4}Results and Discussions}{15}{chapter.37}%
-\contentsline {section}{\numberline {4.1}Introduction}{15}{section.38}%
-\contentsline {section}{\numberline {4.2}Conclusion}{15}{section.39}%
-\contentsline {chapter}{\numberline {5}Conclusion}{17}{chapter.40}%
-\contentsline {section}{\numberline {5.1}Introduction}{17}{section.41}%
-\contentsline {section}{\numberline {5.2}Recommendations for Further Research}{17}{section.42}%
-\contentsline {chapter}{References}{17}{dummy.43}%
-\contentsline {chapter}{\numberline {A}Appendix}{21}{appendix.45}%
-\contentsline {section}{\numberline {A.1}Proposed Budget}{21}{section.46}%
-\contentsline {section}{\numberline {A.2}Project Work Plan}{22}{section.47}%
+\contentsline {chapter}{Symbols}{xv}{dummy.13}%
+\contentsline {chapter}{Abstract}{xvii}{dummy.16}%
+\contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.17}%
+\contentsline {section}{\numberline {1.1}Introduction}{1}{section.18}%
+\contentsline {section}{\numberline {1.2}Background of the Study}{2}{section.19}%
+\contentsline {section}{\numberline {1.3}Statement of the Problem}{4}{section.20}%
+\contentsline {section}{\numberline {1.4}Justification of the Study}{5}{section.21}%
+\contentsline {section}{\numberline {1.5}Objectives of the Study}{5}{section.22}%
+\contentsline {subsection}{\numberline {1.5.1}General objective}{5}{subsection.23}%
+\contentsline {subsection}{\numberline {1.5.2}Specific objectives}{5}{subsection.24}%
+\contentsline {section}{\numberline {1.6}Significance of the Study}{6}{section.29}%
+\contentsline {chapter}{\numberline {2}Literature Review}{7}{chapter.30}%
+\contentsline {section}{\numberline {2.1}Introduction}{7}{section.31}%
+\contentsline {section}{\numberline {2.2}Empirical Review}{7}{section.32}%
+\contentsline {chapter}{\numberline {3}Methodology}{13}{chapter.33}%
+\contentsline {section}{\numberline {3.1}Introduction}{13}{section.34}%
+\contentsline {section}{\numberline {3.2}Generalized Linear Models}{13}{section.35}%
+\contentsline {subsection}{\numberline {3.2.1}Assumptions of the Generalized Linear Models}{13}{subsection.37}%
+\contentsline {subsection}{\numberline {3.2.2}Components of Generalized Linear Models}{13}{subsection.38}%
+\contentsline {subsection}{\numberline {3.2.3}The Exponential Family of Distribution}{14}{subsection.42}%
+\contentsline {section}{\numberline {3.3}Parameter Estimation of the Fitted Model}{17}{section.58}%
+\contentsline {section}{\numberline {3.4}Selecting the most Fitting Distribution}{19}{section.68}%
+\contentsline {subsection}{\numberline {3.4.1}Alkaike Information Criterion}{19}{subsection.69}%
+\contentsline {subsection}{\numberline {3.4.2}Bayesian Information Criterion}{19}{subsection.71}%
+\contentsline {section}{\numberline {3.5}Model Adequacy}{20}{section.73}%
+\contentsline {subsection}{\numberline {3.5.1}The Chi-Squared Goodness-of-Fit Test}{20}{subsection.74}%
+\contentsline {subsection}{\numberline {3.5.2}The Wald Test}{20}{subsection.76}%
+\contentsline {section}{\numberline {3.6}Prediction of Claim Frequency using the Fitted Generalised Linear Model}{21}{section.78}%
+\contentsline {section}{\numberline {3.7}The Accuracy of Predicted Claim Frequency}{21}{section.80}%
+\contentsline {subsection}{\numberline {3.7.1}The Mean Square Error}{22}{subsection.81}%
+\contentsline {subsection}{\numberline {3.7.2}Mean Absolute Error}{22}{subsection.83}%
+\contentsline {subsection}{\numberline {3.7.3}Residual Analysis}{22}{subsection.85}%
+\contentsline {section}{\numberline {3.8}Data Source and Description}{23}{section.86}%
+\contentsline {chapter}{\numberline {4}Results and Discussions}{25}{chapter.87}%
+\contentsline {section}{\numberline {4.1}Introduction}{25}{section.88}%
+\contentsline {section}{\numberline {4.2}Conclusion}{25}{section.89}%
+\contentsline {chapter}{\numberline {5}Conclusion}{27}{chapter.90}%
+\contentsline {section}{\numberline {5.1}Introduction}{27}{section.91}%
+\contentsline {section}{\numberline {5.2}Recommendations for Further Research}{27}{section.92}%
+\contentsline {chapter}{References}{27}{dummy.93}%
+\contentsline {chapter}{\numberline {A}Appendix}{31}{appendix.95}%
+\contentsline {section}{\numberline {A.1}Proposed Budget}{31}{section.96}%
+\contentsline {section}{\numberline {A.2}Project Work Plan}{32}{section.97}%
