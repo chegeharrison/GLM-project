@@ -3,10 +3,183 @@
 \lhead{Chapter 3. \emph{Methodology}} 
 %----------------------------------------------------------------------------------------
 \section{Introduction}
-\begin{figure}	
-\subfigure[0.5][fig caption a]{\includegraphics[scale=0.45]{Logo}}\hfill
-\subfigure[0.5][fig caption b]{\includegraphics[scale=0.45]{Logo}}\\
-\subfigure[0.5][fig caption c]{\includegraphics[scale=0.45]{Logo}}\hfill
-\subfigure[0.5][fig caption d]{\includegraphics[scale=0.45]{Logo}}
-	\caption{Main figure caption}\label{fig:1}
-\end{figure}
+
+\section{Generalized Linear Models}
+The Generalized Linear Model (GLM) is a flexible generalization of ordinary linear regression. GLMs establish a relationship between the response variable and its predictors through an appropriate link function. The general form of the GLM is:
+
+\begin{equation}
+	g(\mu) = \beta_{0} + \beta_{1}X_{1} + \cdots + \beta_{p}X_{p} + \varepsilon
+\end{equation} 
+ 
+where $ g(\mu) $ is the link function , $ \beta_i $s are the coefficients of the model, $ X_i $s are the predictor variables and $ \varepsilon $ is denotes the random component.
+		
+\subsection{Assumptions of the Generalized Linear Models}
+The effectiveness of generalized linear models depends on specific assumptions that set them apart
+from other modeling techniques. These assumptions must align with the data being modelled in or-
+der to yield precise outcomes. The assumptions for generalized linear models include: the response
+variables are independent and may not follow a normal distribution. The response variable assumes a distribution from the exponential family of distributions. Parameter estimation uses maximum likeli-hood estimate. The mean response changes with conditions but the functional shape of the distribution remains unchanged. The residuals are independent and may not follow a normal distribution.
+
+\subsection{Components of Generalized Linear Models}
+The general linear models are normally expressed as a function of 3 components namely, the random component, linear predictor and the link function.
+
+\subsubsection*{The Random Component}
+The random component in a Generalized Linear Model specifies the probability distribution of the
+response variable, denoted by $ Y_i $ , which is often a member of the exponential family of distributions.
+The response variable is conditioned on $ X_i $s, which are the explanatory variables. The distribution of
+$ Y_i $ belongs to the exponential family, which means $ Y_i $ has a specific form.
+
+\subsubsection*{The Linear Predictor}
+The linear predictor is one of the three components of GLM, along with the link function and the probability distribution. The linear predictor is the quantity that merges the information about the independent variables into the model. It is a linear combination of the explanatory variables and the regression coefficients.
+\begin{equation}
+	\eta = \beta_0 + \beta_1 X_1 + \cdots + \beta_p X_p + \varepsilon
+\end{equation}
+The linear predictor is a linear combination of unknown parameters. It has a familiar structure as the linear model.
+ 
+ \subsubsection*{The Link Function}
+ The link function in a generalized linear model is a mathematical function that connects the linear predictor to the mean of the response variable.
+ \begin{equation}
+ 	g(\mu) = \eta
+ \end{equation}
+The link function is used to transform the response variable so that it can be modeled as a linear function of the predictor variables. The choice of link function depends on the type of response variable and the distribution of the data.
+\begin{table}[htp]
+	\centering
+	\caption{Link  Functions used in Generalized Linear Models}
+	\begin{tabular}{ccc}
+		\hline
+		Distribution & Link Function & Formula\\
+		\hline
+		Normal & identity & $\mu$\\
+		Binomial & logit & $\ln\left(\frac{\mu}{1-\mu}\right)$\\
+		Poisson & log & $\ln\mu$\\
+		Gamma & inverse & $\frac{1}{\mu}$\\
+		Inverse Gaussian & inverse squared & $\frac{1}{\mu^2}$\\
+		\hline
+	\end{tabular}
+\end{table}
+
+\subsection{The Exponential Family of Distribution}
+The exponential family of distributions is a parametric set of probability distributions with a specific form. This family includes many commonly used distributions, such as the Gaussian, Poisson,gamma, and beta distributions. The general form of an exponential family distribution is given by:
+\begin{equation}
+	f(y; \theta, \phi) = \exp\left(\frac{y\theta - b(\theta)}{a(\phi)} + c(y, \phi)\right), \quad y > 0	
+\end{equation}
+
+where $\theta$ is a conical parameter that depends on regressors, $\phi$ is the dispersion parameter, and functions $a(\cdot)$, $b(\cdot)$, and $c(\cdot)$ are known. The likelihood function is:
+\begin{equation}
+	L(y; \theta, \phi) = \prod_{i=1}^{n} \exp\left(\frac{y_i\theta - b(\theta)}{a(\phi)} + c(y_i, \phi)\right)
+\end{equation}
+The log-likelihood of the equation is given by:
+\begin{equation}
+	\log(L(y; \theta, \phi)) = \sum_{i=1}^{n} \left(\frac{y\theta - b(\theta)}{a(\phi)} + c(y, \phi)\right)	
+\end{equation}
+Differentiating equation (3.2.6) with respect to $\theta$:
+\begin{equation}
+	\frac{\partial \log(L(y; \theta, \phi))}{\partial \theta} = \frac{y - b'(\theta)}{a(\phi)}
+\end{equation}
+Taking expectations on both sides of equation (3.2.7):
+\begin{equation}
+	E\left[\frac{\partial \log(L(y; \theta, \phi))}{\partial \theta}\right] = E\left[\frac{y - b'(\theta)}{a(\phi)}\right]
+\end{equation}
+
+\begin{equation}
+	=\frac{E(y) - b'(\theta)}{a(\phi)}	
+\end{equation}
+Equating equation (3.2.9) to zero, we get the mean:
+\begin{equation}
+	E(y) = b'(\theta)
+\end{equation}
+
+
+\subsubsection*{Poisson Distribution}
+The Poisson distribution is a discrete probability distribution that models the probability of a given number of events occurring in a fixed interval of time or space, assuming these events occur with a known constant mean rate and independently of the time since the last event. The probability mass function (PMF) of the Poisson distribution is given by:
+\begin{equation}
+	P(Y = y) = \frac{e^{-\mu} \mu^y}{y!}, \quad y = 0, 1, 2, \dots
+\end{equation}
+where $Y$ represents the number of events and $y$ is the specific number of events for which we are calculating the probability. $\mu$ denotes the average rate of events while $e$ is the base of the natural logarithm, approximately 2.71828, and $y!$ is the factorial of $y$.
+The mean and variance of the Poisson distribution are:
+\begin{equation}
+	E(Y) = Var(Y) = \mu
+\end{equation}
+
+\subsubsection*{Negative Binomial Distribution}
+The Negative Binomial distribution is a discrete probability distribution that models the number of successes in a sequence of independent and identically distributed Bernoulli trials before a specified number of failures (denoted as r) occurs. It is often used as an alternative to the Poisson distribution when dealing with overdispersed count data, where the variance exceeds the mean. The probability mass function (PMF) of the Negative Binomial distribution is given by:
+\begin{equation}
+	P(Y = y) = \frac{\Gamma(k + y)}{\Gamma(y + 1)\Gamma(k)} p^k (1-p)^y, \quad y = 0, 1, 2, \dots
+\end{equation}
+where $Y$ represents the number of successes, such as the number of claims, and $y$ is the specific number of successes for which we are calculating the probability. The parameter $k$ denotes the number of failures, and $p$ is the probability of success on a single trial.
+
+The mean and variance of the Negative Binomial distribution are:
+\begin{equation}
+	E(Y) = \frac{k(1-p)}{p}, \quad Var(Y) = \frac{k(1-p)}{p^2}
+\end{equation}
+\subsubsection*{Zero-Inflated Models}
+Zero-inflated models are statistical models that address situations where there is an excess of zero values in the data compared to what would be expected under standard count data models like Poisson or Negative Binomial. Zero-inflated models combine two components: a point mass at zero and a standard count distribution (e.g., Poisson or Negative Binomial).
+
+There are two types: ZIP (zero-inflated Poisson) and ZINB (zero-inflated negative binomial).
+\subsubsection*{ Zero-Inflated Poisson (ZIP) Distribution}
+The Zero-Inflated Poisson (ZIP) model assumes that with probability $\psi$, the count is always zero, and with probability $1 - \psi$, the count is drawn from a Poisson distribution with mean $\mu$. The probability mass function (PMF) of the ZIP distribution is given by:
+\begin{equation}
+	P(Y = y) =
+	\begin{cases}
+		\psi + (1 - \psi)e^{-\mu}, & \text{if } y = 0 \\
+		(1 - \psi) \frac{e^{-\mu} \mu^y}{y!}, & \text{if } y > 0
+	\end{cases}
+\end{equation}
+where $Y$ represents the number of events (claims), and $y$ is the specific number of events for which we are calculating the probability. $\mu$ denotes the average rate of events while $\psi$ is the probability of belonging to the "always zero" group.The mean of the ZIP distribution is:
+\begin{equation}
+	E(Y) = (1 - \psi)\mu
+\end{equation}
+
+\subsubsection*{ Zero-Inflated Negative Binomial (ZINB) Distribution}
+The Zero-Inflated Negative Binomial (ZINB) model, similarly, assumes that with probability $\psi$, the count is always zero, and with probability $1 - \psi$, the count is drawn from a Negative Binomial distribution with mean $\mu$ and dispersion parameter $k$. The probability mass function (PMF) of the ZINB distribution is given by:
+\begin{equation}
+	P(Y = y) =
+	\begin{cases}
+		\psi + (1 - \psi)\left(\frac{k}{k+\mu}\right)^k, & \text{if } y = 0 \\
+		(1 - \psi) \frac{\Gamma(y + k)}{\Gamma(y + 1)\Gamma(k)} \left(\frac{k}{k+\mu}\right)^k \left(\frac{\mu}{k+\mu}\right)^y, & \text{if } y > 0
+	\end{cases}
+\end{equation}
+where $Y$ represents the number of events (claims), and $y$ is the specific number of events for which we are calculating the probability. $\mu$ denotes the average rate of events, or the mean claim frequency, $k$ is the dispersion parameter, and $\psi$ is the probability of belonging to the "always zero" group.The mean of the ZINB distribution is:
+\begin{equation}
+	E(Y) = (1 - \psi)\frac{\mu}{k}
+\end{equation}
+
+\section{Parameter Estimation of the Fitted Model}
+Parameter estimation is the process of calculating the most likely values of the parameters in the population, given the observed data. In the context of GLMs, the parameters are estimated using the Maximum Likelihood Estimation (MLE) method. The goal of MLE is to find the parameter values that maximize the likelihood function, which represents the probability of observing the given data under a specific model.
+
+The general form of the likelihood function can be written as:
+\begin{equation}
+	L(\theta; y) = \prod_{i=1}^{n} f(y_i; \theta)
+\end{equation}
+The log-likelihood is given by ;
+\begin{equation}
+	\ell(\theta; y) = \log L(\theta; y) = \sum_{i=1}^{n} \log f(y_i; \theta)
+\end{equation}
+where $L(\theta; y)$ is the likelihood function, representing the probability of observing the data $y$ given the parameters $\theta$. The term $y = (y_1, y_2, ..., y_n)$ represents the set of observed data points, which are the claim frequencies in this case. The term $\theta$ is the vector of model parameters to be estimated, and $f(y_i; \theta)$ is the probability mass function (PMF) of the chosen distribution, evaluated at the observed data point $y_i$.
+
+The MLE method seeks to find the parameter values $\theta$ that maximize $\ell(\theta; y)$. This involves finding the solution to the equation:
+\begin{equation}
+	\frac{\partial \ell(\theta; y)}{\partial \theta} = 0
+\end{equation}
+where $\frac{\partial \ell(\theta; y)}{\partial \theta}$ is the vector of partial derivatives of the log-likelihood function with respect to each parameter.
+
+\subsection*{Iterative Estimation Methods}
+In many GLMs, the equation $\frac{\partial \ell(\theta; y)}{\partial \theta} = 0$ does not have a closed-form solution and must be solved using iterative numerical methods. A common approach is Fisher's scoring algorithm, which is an iterative process that updates the parameter estimates until convergence. In the r-th iteration of Fisher's scoring, the new parameter estimate $\beta^{(r+1)}$ is obtained from the previous estimate $\beta^{(r)}$ as follows:
+\begin{equation}
+	\beta^{(r+1)} = \beta^{(r)} + \mathcal{I}(\beta^{(r)})^{-1} s(\beta^{(r)})
+\end{equation}
+Here, $\beta$ represents the vector of model parameters. The term $\mathcal{I}(\beta^{(r)})$ is the Fisher information matrix, evaluated at $\beta^{(r)}$, and it measures the amount of information that an observable random variable carries about the unknown parameter upon which the likelihood function of data depends. Also, $s(\beta^{(r)})$ is the score vector (the gradient of the log-likelihood function), evaluated at $\beta^{(r)}$, and the score function is the gradient of the log-likelihood function with respect to the parameter vector. This iterative process continues until the parameter estimates converge, meaning that the change in the estimates between iterations is sufficiently small.
+
+\section{Selecting the most Fitting Distribution}
+This section shows the best method that will be used in choosing the optimal distribution. The methods are used for scoring and selecting a model.
+\subsection{Alkaike Information Criterion}
+The Akaike Information Criterion (AIC) is a widely used measure for comparing the relative quality of statistical models for a given dataset. It estimates the relative amount of information lost when a given model is used to represent the process that generates the data. AIC is defined as:
+\begin{equation}
+	AIC = 2k - 2 \log(\hat{L})
+\end{equation}
+where $k$ is the number of parameters in the model, and $\hat{L}$ is the maximized value of the likelihood function for the model. Lower AIC values indicate a better model fit.
+\subsection{Bayesian Information Criterion}
+The Bayesian Information Criterion is a criterion for model selection among a finite set of models, where models with lower BIC are generally preferred. It is closely related to the Akaike Information Criterion. BIC measures the trade-off between model fit and complexity of the model. BIC is used to compare models and select the one that best fits the data while avoiding overfitting. It is a way of scoring a model based on its log-likelihood and complexity. It is calculated using the formula;
+\begin{equation}
+	BIC = -2 \log(\hat{L}) + k \log(n)
+\end{equation}
+where $\hat{L}$ is the maximized value of the likelihood function for the model, $k$ is the number of parameters in the model, and $n$ is the sample size, which represents the number of observations in the data.
