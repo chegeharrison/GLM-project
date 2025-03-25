@@ -178,17 +178,17 @@
 %	DOCUMENT VARIABLES
 %----------------------------------------------------------------------------------------
 
-\thesistitle{Auto Insurance Claim Frequency Prediction Using Generalized
-	Linear Models} 
+\thesistitle{AUTO INSURANCE CLAIM FREQUENCY PREDICTION USING GENERALIZED 
+	LINEAR MODELS} 
 %-------------------------------------------------  
-\supervisor{MR. ANDREW KINYITA}
+\supervisor{Mr. Andrew Kinyita}
 %-------------------------------------------------   
 \examiner{} 
 %-------------------------------------------------   
 \degree{Bachelor of Science} 
 %-------------------------------------------------   
-\authora{HARRISON CHEGE}  \authorareg{S030-01-1809/2020} \authoramail{chege.harrison20@students.dkut.ac.ke}
-\authorb{DENNIS NYINYI} \authorbreg{S030-01-1797/2020} \authorbmail{nyinyi.dennis20@students.dkut.ac.ke}
+\authora{Harrison Chege}  \authorareg{S030-01-1809/2020} \authoramail{chege.harrison20@students.dkut.ac.ke}
+\authorb{Dennis Nyinyi} \authorbreg{S030-01-1797/2020} \authorbmail{nyinyi.dennis20@students.dkut.ac.ke}
 %-------------------------------------------------   
 \addresses{}
 %-------------------------------------------------   

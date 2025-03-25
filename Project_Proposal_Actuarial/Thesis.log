@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2025.3.9)  22 MAR 2025 22:32
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2025.3.9)  24 MAR 2025 21:33
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1439,10 +1439,7 @@ Package biblatex Info: Reference segment=0 on input line 30.
 
 
 
-{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}] [0
-
-
-]
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
 ------------------------------------------------------------------------------
  Declaration by the Students
 ------------------------------------------------------------------------------
@@ -1475,85 +1472,67 @@ LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <9> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 68.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 68.
- [1] [2
+ [0
+
 
 ]
 ------------------------------------------------------------------------------
  Declaration by the Supervisor
 ------------------------------------------------------------------------------
-[3
+[1
 
-] [4
 
-]
-------------------------------------------------------------------------------
- Dedicatory
-------------------------------------------------------------------------------
-[5
-
-] [6
+] [2
 
 ]
 ------------------------------------------------------------------------------
  Table of Contents
 ------------------------------------------------------------------------------
-(./Thesis.toc [7
+(./Thesis.toc [3
 
 
 ])
 \tf@toc=\write7
 \openout7 = `Thesis.toc'.
 
- [8]
+ [4]
 ------------------------------------------------------------------------------
- List of Figures
+ List of Tables
 ------------------------------------------------------------------------------
-(./Thesis.lof)
-\tf@lof=\write8
-\openout8 = `Thesis.lof'.
+(./Thesis.lot)
+\tf@lot=\write8
+\openout8 = `Thesis.lot'.
 
- [9
+ [5
+
+
+] [6
+
+]
+------------------------------------------------------------------------------
+ Abbreviations
+------------------------------------------------------------------------------
+[7
+
+
+] [8
+
+]
+------------------------------------------------------------------------------
+ Symbols
+------------------------------------------------------------------------------
+[9
 
 
 ] [10
 
 ]
 ------------------------------------------------------------------------------
- List of Tables
-------------------------------------------------------------------------------
-(./Thesis.lot)
-\tf@lot=\write9
-\openout9 = `Thesis.lot'.
-
- [11
-
-] [12
-
-]
-------------------------------------------------------------------------------
- Abbreviations
-------------------------------------------------------------------------------
-[13
-
-
-] [14
-
-]
-------------------------------------------------------------------------------
- Symbols
-------------------------------------------------------------------------------
-[15
-
-
-] [16
-
-]
-------------------------------------------------------------------------------
  Abstract Page
 ------------------------------------------------------------------------------
-[17
+[11
 
-] [18
+] [12
 
 ] (./Chapters/Chapter1.tex
 Chapter 1.
@@ -1591,50 +1570,36 @@ LaTeX Warning: Command \textperiodcentered invalid in math mode on input line 2
 63.
 
 Missing character: There is no · in font zptmcm7t!
-[21] [22]) (./Chapters/Chapter4.tex [23] [24
-
-]
-Chapter 4.
-------------------------------------------------------------------------------
- 4 Results and Discussions
-------------------------------------------------------------------------------
-) (./Chapters/Chapter5.tex [25] [26
-
-]
-Chapter 5.
-------------------------------------------------------------------------------
- 5 Conclusion
-------------------------------------------------------------------------------
-)
+[21] [22])
 ------------------------------------------------------------------------------
  References
 ------------------------------------------------------------------------------
-[27] [28
+[23] [24
 
-] (./Appendices/Appendix.tex [29] [30
+] (./Appendices/Appendix.tex [25] [26
 
 ]
 Appendix A.
 ------------------------------------------------------------------------------
  A Appendix
 ------------------------------------------------------------------------------
-[31]
+[27]
 Missing character: There is no , in font nullfont!
-) [32] (./Thesis.aux)
+) [28] (./Thesis.aux)
 Package rerunfilecheck Info: File `Thesis.out' has not changed.
-(rerunfilecheck)             Checksum: B296CC571CAC093F8ABA535B92EC9E32;9287.
+(rerunfilecheck)             Checksum: 98866D1FCB500D28CF6FBE4644B65CF4;8113.
 Package logreq Info: Writing requests to 'Thesis.run.xml'.
 \openout1 = `Thesis.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 37127 strings out of 480247
- 708593 string characters out of 5896152
- 1364318 words of memory out of 5000000
- 54249 multiletter control sequences out of 15000+600000
+ 37080 strings out of 480247
+ 707991 string characters out of 5896152
+ 1364220 words of memory out of 5000000
+ 54230 multiletter control sequences out of 15000+600000
  511696 words of font info for 107 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 99i,12n,103p,1963b,2180s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 99i,12n,103p,1963b,2158s stack positions out of 5000i,500n,10000p,200000b,80000s
 {/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc}</usr/share/texliv
 e/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texm
 f-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist
@@ -1646,10 +1611,10 @@ usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texli
 ve/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/f
 onts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/
 times/utmri8a.pfb>
-Output written on Thesis.pdf (52 pages, 204902 bytes).
+Output written on Thesis.pdf (42 pages, 201848 bytes).
 PDF statistics:
- 655 PDF objects out of 1000 (max. 8388607)
- 573 compressed objects within 6 object streams
- 161 named destinations out of 1000 (max. 500000)
- 413 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 566 PDF objects out of 1000 (max. 8388607)
+ 495 compressed objects within 5 object streams
+ 142 named destinations out of 1000 (max. 500000)
+ 349 words of extra memory for PDF output out of 10000 (max. 10000000)
 

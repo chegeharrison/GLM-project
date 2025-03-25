@@ -25,37 +25,37 @@ Reallocated singl_function (elt_size=4) to 100 items from 50.
 You've used 11 entries,
             6399 wiz_defined-function locations,
             1274 strings with 12197 characters,
-and the built_in function-call counts, 94162 in all, are:
+and the built_in function-call counts, 93472 in all, are:
 = -- 7521
-> -- 1493
-< -- 428
-+ -- 2760
-- -- 613
-* -- 7172
-:= -- 10767
+> -- 1383
+< -- 418
++ -- 2710
+- -- 553
+* -- 7132
+:= -- 10667
 add.period$ -- 0
 call.type$ -- 11
 change.case$ -- 224
 chr.to.int$ -- 50
 cite$ -- 20
-duplicate$ -- 9618
+duplicate$ -- 9608
 empty$ -- 7955
-format.name$ -- 824
-if$ -- 19122
+format.name$ -- 774
+if$ -- 18977
 int.to.chr$ -- 0
 int.to.str$ -- 29
 missing$ -- 0
 newline$ -- 423
 num.names$ -- 543
-pop$ -- 3717
+pop$ -- 3719
 preamble$ -- 1
-purify$ -- 294
+purify$ -- 284
 quote$ -- 0
-skip$ -- 2290
+skip$ -- 2203
 stack$ -- 0
 substring$ -- 13914
-swap$ -- 1927
-text.length$ -- 358
+swap$ -- 1917
+text.length$ -- 348
 text.prefix$ -- 10
 top$ -- 1
 type$ -- 362
