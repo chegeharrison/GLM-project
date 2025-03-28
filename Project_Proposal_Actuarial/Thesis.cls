@@ -178,8 +178,7 @@
 %	DOCUMENT VARIABLES
 %----------------------------------------------------------------------------------------
 
-\thesistitle{AUTO INSURANCE CLAIM FREQUENCY PREDICTION USING GENERALIZED 
-	LINEAR MODELS} 
+\thesistitle{Modeling Auto Insurance Claims using Tweedie Generalized Linear Models} 
 %-------------------------------------------------  
 \supervisor{Mr. Andrew Kinyita}
 %-------------------------------------------------   
