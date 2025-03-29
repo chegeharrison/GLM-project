@@ -13,7 +13,7 @@ The Generalized Linear Model (GLM) is a flexible generalization of ordinary line
  
 where $ g(\mu) $ is the link function , $ \beta_i $s are the coefficients of the model, $ X_i $s are the predictor variables and $ \varepsilon $ is denotes the random component.
 		
-\subsection{Assumptions of the Generalized Linear Models}
+\subsection*{Assumptions of the Generalized Linear Models}
 The effectiveness of generalized linear models depends on specific assumptions that set them apart from other modeling techniques. These assumptions must align with the data being modeled in order to yield precise outcomes. The assumptions for generalized linear models include: the response variables are independent and may not follow a normal distribution. The response variable assumes a distribution from the exponential family of distributions. Parameter estimation uses maximum likelihood estimate. The mean response changes with conditions but the functional shape of the distribution remains unchanged. The residuals are independent and may not follow a normal distribution.
 
 \subsection{Components of Generalized Linear Models}
@@ -84,10 +84,107 @@ Equating equation (3.2.9) to zero, we get the mean:
 \begin{equation}
 	E(y) = b'(\theta)
 \end{equation}
+\subsubsection*{Tweedie distribution}
+The Tweedie distribution is a special case of the exponential dispersion model (EDM) and is often used as the distribution for generalized linear models. In probability theory and statistics, the Tweedie distribution is a family of probability distributions that includes the purely continuous normal, gamma, and inverse Gaussian distributions, the purely discrete scalar Poisson distribution, and the class of compound Poisson-gamma distributions that have positive mass at zero but are otherwise continuous.  It is characterized as an EDM with a power parameter $ p $ that determines the relationship between the mean ($\mu$) and the variance of the distribution, expressed as Var($ x $)=$ \phi \mu^{p} $, where $\phi$ is the dispersion parameter. The power parameter $ p $ dictates the specific subclass of distributions within the Tweedie family; for instance, $ p $ = 0 corresponds to the Normal distribution, $ p $ = 1 to the Poisson distribution, $ 1 < $ p $ < 2 $ to the compound Poisson-Gamma distribution (especially relevant for modeling pure premium), $ p $ = 2 to the Gamma distribution, and $ p $ = 3 to the Inverse Gaussian distribution. Given that it is a composite distribution, a random variable $ X $ can be described as:
+
+\noindent Composite Distribution:
+\begin{equation}
+	X=
+	\begin{cases}
+		0 & \text{M=0}\\
+		\sum_{i=1}^{M}C_i & \text{M$ > $0}
+	\end{cases}
+\end{equation}
+where $M \sim \text{Poisson}(\lambda)$ and $C_i \sim \text{Gamma}(n, \zeta)$, $M$ independently of $C_i$
 
 
-\subsubsection*{Poisson Distribution}
-The Poisson distribution is a discrete probability distribution that models the probability of a given number of events occurring in a fixed interval of time or space, assuming these events occur with a known constant mean rate and independently of the time since the last event. The probability mass function (PMF) of the Poisson distribution is given by:
+\noindent Probability Density Function (PDF):
+\begin{equation}
+	f(x | \mu, \phi,p) = \alpha(x, \phi,p) \cdot exp \left[ \frac{1}{\phi} \left( x\cdot\frac{\mu^{1-p}}{1-p} - \frac{\mu^{2-p}}{2-p} \right) \right]
+\end{equation}
+where $\alpha(x, \phi, p)$ is a normalisation constant to ensure that this is a valid probability density function.
+
+\begin{table}[h]
+	\centering
+	\caption{Common members and parameters of the Tweedie distribution family}
+	\begin{tabular}{l c c c}
+		\toprule
+		{Distribution} & $p$ & {Variance Function} $V(\mu)$ & {Interpretation} \\
+		\midrule
+		{Normal} & 0 & $\phi$ & Continuous symmetric data \\
+		{Poisson} & 1 & $\mu$ & Count data (frequency modeling) \\
+		{Poisson-Gamma} & $1 < p < 2$ & $\mu^p$ & Combined frequency-severity\\
+		&&& (pure premium) \\
+		{Gamma} & 2 & $\mu^2$ & Continuous positive data \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsubsection*{The Normal Distribution within the Tweedie Family}
+As part of the Tweedie family of distributions, the normal distribution is a special case when the power parameter $p$ is equal to 0. It is a purely continuous distribution characterized by its mean ($\mu$) and variance ($\sigma^2$). While the Tweedie distribution is often used for claim frequency and severity, it's essential to understand that the normal distribution, a fundamental distribution in statistics, can be expressed within the Tweedie EDM framework.
+
+The normal distribution arises when $p = 0$ in the Tweedie EDM. In this case, the variance function V($\mu$) is equal to 1, and the mean is $\mu$.
+
+The PDF can be expressed as:
+
+\begin{equation}
+	f(x) = \frac{1}{\sqrt{2\pi\sigma^2}} e^{-\frac{(x-\mu)^2}{2\sigma^2}}
+\end{equation}
+
+Where $\mu$ is the mean and $\sigma$ is the standard deviation.
+
+\subsection*{The Gamma Distribution within the Tweedie Family}
+
+The Gamma distribution is a continuous probability distribution that models right-skewed data, making it suitable for modeling claim severity in insurance contexts. It is a two-parameter family of continuous probability distributions and a member of the exponential family. As a part of the Tweedie family of distributions, the Gamma distribution is a special case that arises when the power parameter $p$ is equal to 2.
+
+The probability density function (PDF) of the Gamma distribution is given by:
+
+\begin{equation}
+	f(y; \lambda, \alpha) = \frac{\lambda^\alpha}{\Gamma(\alpha)} y^{\alpha-1} \exp(-\lambda y), \quad \lambda > 0, \alpha > 0, y > 0
+\end{equation}
+
+where $\lambda$ is the rate parameter and $\alpha$ is the shape parameter. In this parameterization, the mean is given by:
+
+\begin{equation}
+	E(Y) = \frac{\alpha}{\lambda}
+\end{equation}
+
+Within the framework of the exponential family, the Gamma distribution has the following form: $\phi = \alpha$, $\theta = \frac{-\alpha}{\lambda}$, $a(\phi) = -1$, $b(\theta) = -\log(-\theta)$, and $c(y; \phi) = -\log\Gamma(\phi) + (\phi - 1)\log(y) - \phi\log(\lambda) - \lambda y$.
+
+While the Gamma distribution is useful for modeling claim severity on its own, it is especially relevant in the context of Tweedie GLMs because it forms a component of the compound Poisson-Gamma distribution (when $1 < p < 2$). In that case, a Tweedie distribution can be thought of as a combination of a Poisson distribution (modeling the number of claims) and a Gamma distribution (modeling the severity of each claim).
+
+\subsection*{The Inverse Gaussian Distribution within the Tweedie Family}
+
+The Inverse Gaussian distribution, also known as the Wald distribution, is a probability distribution over the non-negative real numbers. It is an exponential distribution with a single mode and long tail, used to model non-negative, positively skewed data. As part of the Tweedie family, the Inverse Gaussian distribution is special case that arises when the power parameter p is equal to 3. A random variable $Y$ following an Inverse Gaussian distribution with mean $\mu$ and shape parameter $\lambda$ has its probability density function given by:
+
+\begin{equation}
+	f(y; \mu, \lambda) = \sqrt{\frac{\lambda}{2\pi y^3}} \exp\left\{ -\frac{\lambda(y - \mu)^2}{2\mu^2 y} \right\}, \quad y > 0
+\end{equation}
+
+The variable $Y_i$ follows an Inverse-Gaussian($\mu, \lambda w_i$) with $Y_i$s independent, and $\mu$ and $\lambda$ are unknown, has a likelihood of:
+
+\begin{equation}
+	L(y; \mu, \lambda) = \left(\frac{\lambda}{2\pi}\right)^{\frac{n}{2}} \left(\prod_{i=1}^{n} \frac{w_i}{y_i^3}\right)^{\frac{1}{2}} \exp\left\{ -\frac{\lambda}{2\mu^2} \sum w_i y_i - \frac{\lambda}{\mu} \sum w_i - \lambda \sum \frac{w_i}{y_i} \right\}
+\end{equation}
+
+The form of the exponential family can be expressed as $\theta = \frac{\mu}{\lambda}$, $\phi =- \frac{1}{2\lambda}$, $a(\phi) = -\frac{1}{2\phi}$, $b(\theta) = -\frac{\theta^2}{4\phi}$, $c(y; \phi) = \frac{\log(\phi)}{2} - \frac{\log(2\pi)}{2} - \log(y^3)$
+
+
+The mean and shape parameter can be written as:
+
+\begin{equation}
+	\hat{\mu} = \frac{\sum_{i=1}^{n} w_i y_i}{\sum_{i=1}^{n} w_i}, \quad
+	\frac{1}{\hat{\lambda}} = \frac{1}{n} \left[ \sum_{i=1}^{n} w_i \left( \frac{1}{y_i} - \frac{1}{\mu} \right) \right]
+\end{equation}
+
+
+The variance is given by:
+
+\begin{equation}
+	Var(Y) = \frac{\mu^3}{\lambda}
+\end{equation}
+\subsubsection*{The Poisson Distribution within the Tweedie Family}
+The Poisson distribution is a discrete probability distribution that expresses the probability of a given number of events occurring in a fixed interval of time or space if these events occur with a known constant mean rate and independently of the time since the last event. Within the Tweedie family, the Poisson distribution arises when the power parameter p is equal to 1. It is commonly used in insurance to model claim frequency. A random variable Y following a Poisson distribution with mean $\mu$ has its probability mass function (PMF) given by:
 \begin{equation}
 	P(Y = y) = \frac{e^{-\mu} \mu^y}{y!}, \quad y = 0, 1, 2, \dots
 \end{equation}
@@ -97,117 +194,73 @@ The mean and variance of the Poisson distribution are:
 	E(Y) = Var(Y) = \mu
 \end{equation}
 
-\subsubsection*{Negative Binomial Distribution}
-The Negative Binomial distribution is a discrete probability distribution that models the number of successes in a sequence of independent and identically distributed Bernoulli trials before a specified number of failures (denoted as r) occurs. It is often used as an alternative to the Poisson distribution when dealing with overdispersed count data, where the variance exceeds the mean. The probability mass function (PMF) of the Negative Binomial distribution is given by:
-\begin{equation}
-	P(Y = y) = \frac{\Gamma(k + y)}{\Gamma(y + 1)\Gamma(k)} p^k (1-p)^y, \quad y = 0, 1, 2, \dots
-\end{equation}
-where $Y$ represents the number of successes, such as the number of claims, and $y$ is the specific number of successes for which we are calculating the probability. The parameter $k$ denotes the number of failures, and $p$ is the probability of success on a single trial.
+\subsection*{The Compound Poisson-Gamma Distribution within the Tweedie Family}
 
-The mean and variance of the Negative Binomial distribution are:
-\begin{equation}
-	E(Y) = \frac{k(1-p)}{p}, \quad Var(Y) = \frac{k(1-p)}{p^2}
-\end{equation}
-\subsubsection*{Zero-Inflated Models}
-Zero-inflated models are statistical models that address situations where there is an excess of zero values in the data compared to what would be expected under standard count data models like Poisson or Negative Binomial. Zero-inflated models combine two components: a point mass at zero and a standard count distribution (e.g., Poisson or Negative Binomial).
+The Compound Poisson-Gamma distribution is a versatile distribution that arises within the Tweedie family when the power parameter $p$ falls between 1 and 2. It is particularly well-suited for modeling pure premium in insurance, where the number of claims (frequency) and the cost per claim (severity) are combined. The Compound Poisson-Gamma distribution combines a discrete Poisson process (for claim counts) with a continuous Gamma distribution (for claim severity).
+A random variable $X$ following a Compound Poisson-Gamma distribution can be represented as the sum of $N$ independent and identically distributed Gamma random variables, where $N$ follows a Poisson distribution:
 
-There are two types: ZIP (zero-inflated Poisson) and ZINB (zero-inflated negative binomial).
-\subsubsection*{ Zero-Inflated Poisson (ZIP) Distribution}
-The Zero-Inflated Poisson (ZIP) model assumes that with probability $\psi$, the count is always zero, and with probability $1 - \psi$, the count is drawn from a Poisson distribution with mean $\mu$. The probability mass function (PMF) of the ZIP distribution is given by:
 \begin{equation}
-	P(Y = y) =
-	\begin{cases}
-		\psi + (1 - \psi)e^{-\mu}, & \text{if } y = 0 \\
-		(1 - \psi) \frac{e^{-\mu} \mu^y}{y!}, & \text{if } y > 0
-	\end{cases}
-\end{equation}
-where $Y$ represents the number of events (claims), and $y$ is the specific number of events for which we are calculating the probability. $\mu$ denotes the average rate of events while $\psi$ is the probability of belonging to the "always zero" group.The mean of the ZIP distribution is:
-\begin{equation}
-	E(Y) = (1 - \psi)\mu
+	X = \sum_{i=1}^{N} Y_i
 \end{equation}
 
-\subsubsection*{ Zero-Inflated Negative Binomial (ZINB) Distribution}
-The Zero-Inflated Negative Binomial (ZINB) model, similarly, assumes that with probability $\psi$, the count is always zero, and with probability $1 - \psi$, the count is drawn from a Negative Binomial distribution with mean $\mu$ and dispersion parameter $k$. The probability mass function (PMF) of the ZINB distribution is given by:
+Where $N$ follows a Poisson distribution with parameter $\lambda$, each $Y_i$ follows a Gamma distribution with shape parameter $k$ and scale parameter $\theta$ and
+$N$ and $Y_i$ are independent.
+
+
+The probability density function of the Compound Poisson-Gamma distribution is complex and does not have a simple closed form. However, it can be expressed as an infinite sum:
+
 \begin{equation}
-	P(Y = y) =
-	\begin{cases}
-		\psi + (1 - \psi)\left(\frac{k}{k+\mu}\right)^k, & \text{if } y = 0 \\
-		(1 - \psi) \frac{\Gamma(y + k)}{\Gamma(y + 1)\Gamma(k)} \left(\frac{k}{k+\mu}\right)^k \left(\frac{\mu}{k+\mu}\right)^y, & \text{if } y > 0
-	\end{cases}
+	f_X(x) =  e^{-\lambda} \sum_{n=1}^{\infty} \frac{\lambda^n}{n!} f_{Y}^{*n}(x)
 \end{equation}
-where $Y$ represents the number of events (claims), and $y$ is the specific number of events for which we are calculating the probability. $\mu$ denotes the average rate of events, or the mean claim frequency, $k$ is the dispersion parameter, and $\psi$ is the probability of belonging to the "always zero" group.The mean of the ZINB distribution is:
+
+Where $\lambda$ is the poisson parameter and $f_{Y}^{*n}(x)$ is the n-fold convolution of the Gamma PDF with itself..
+
+
+The mean and variance of the Compound Poisson-Gamma distribution are:
+
 \begin{equation}
-	E(Y) = (1 - \psi)\frac{\mu}{k}
+	E[X] = \lambda k \theta
 \end{equation}
+
+\begin{equation}
+	Var[X] = \lambda k \theta^2 (1 + k)
+\end{equation}
+
 
 \section{Parameter Estimation of the Fitted Model}
 
-Parameter Estimation is the process of calculating the most likely values of the parameters in the population given the observed data. The parameters of a GLM are estimated by the maximum likelihood estimate method. The likelihood function can be written as:
+Parameter estimation involves calculating the most likely values of the parameters in the population, given the observed data. The parameters of a GLM are estimated using the maximum likelihood estimation (MLE) method. We aim to maximize the likelihood while estimating the parameters.
+
+The likelihood function can be written as:
 
 \begin{equation}
-	L(\theta, \phi) = \prod_{i=1}^{n} f_i(\theta, \phi | y)
+	L(\theta, \phi) = \prod_{i=1}^{n} f_i(y_i; \theta, \phi)
 \end{equation}
 
 The log-likelihood is given by:
 
 \begin{equation}
-	l(\beta, \phi) = \sum_{i=1}^{n} \left( \frac{y\theta - b(\theta)}{a(\phi)} + c(y, \phi) \right)
+	l(\beta, \phi) = \sum_{i=1}^{n} \left\{ \frac{y_i \theta_i - b(\theta_i)}{a(\phi)} + c(y_i, \phi) \right\}
 \end{equation}
 
-The maximum will be obtained by differentiating \( l(\beta, \phi) \) with respect to \( \beta_i \):
+The maximum will be obtained by differentiating $l(\beta, \phi)$ with respect to $\beta_j$ and equating to zero:
 
 \begin{equation}
-	\frac{\partial l(\beta, \phi)}{\partial \beta_i} = 
-	\sum_{i=1}^{n} \frac{\partial}{\partial \beta_i} 
-	\left[ 
-	\frac{y_i \theta_i - b(\theta_i)}{a(\phi)} + c(y, \phi) 
-	\right] 
-	= 
-	\sum_{i=1}^{n} 
-	\frac{1}{a(\phi)} 
-	\left[ 
-	y_i \frac{\partial \theta_i}{\partial \beta_i} - 
-	\frac{\partial b(\theta_i)}{\partial \beta_i} 
-	\right]
+	\frac{\partial l(\beta, \phi)}{\partial \beta_j} = \sum_{i=1}^{n} \frac{\partial}{\partial \beta_j} \left\{ \frac{y_i \theta_i - b(\theta_i)}{a(\phi)} + c(y_i, \phi) \right\} = \sum_{i=1}^{n} \frac{1}{a(\phi)} \left[ y_i \frac{\partial \theta_i}{\partial \beta_j} - \frac{\partial b(\theta_i)}{\partial \beta_j} \right]
 \end{equation}
 
-Differentiating equation (3.3.3) using the chain rule and equating to zero to get the MLE:
+Equating to zero to get the MLE:
 
 \begin{equation}
-	\frac{\partial l(\beta, \phi)}{\partial \beta_i} = \sum_{i=1}^{n} \frac{\phi}{\omega} (y_i - \mu) X_{ij} b''(\theta_i) g'(\mu_i)
+	\sum_{i=1}^{n} \left[ y_i \frac{\partial \theta_i}{\partial \beta_j} - \frac{\partial b(\theta_i)}{\partial \beta_j} \right] = 0
 \end{equation}
 
-Simplifying:
-\begin{equation}
-	\frac{\partial l(\beta, \phi)}{\partial \beta_i} = \sum_{i=1}^{n} \frac{\omega \phi}{b''(\theta_i) g'(\mu_i)} (y_i - \mu) X_{ij}
-\end{equation}    
+Taking the inverse of the derivative, $\frac{1}{\partial \theta_i/\partial \beta_j}$, and multiplying both sides:
 
-Setting this equal to zero to obtain the MLE:
 \begin{equation}
-	\sum_{i=1}^{n} \omega (y_i - \mu_i) V(\mu_i) X_{ij} g'(\mu_i) = 0
+	\hat{\beta_i} = \left( \sum_{i=1}^{n} y_i \frac{\partial \theta_i}{\partial \beta_i} \right) \left( \sum_{i=1}^{n} \frac{1}{\frac{\partial b(\theta_i)}{\partial \beta_i}} \right)
 \end{equation}
 
-For parameters \( \beta_j \), we then assume that:
-
-\begin{equation}
-	\alpha( \phi \ ) = \frac{\phi}{\omega}
-\end{equation}
-
-where \( \phi \) is a single dispersion parameter and \( a_i \) are known prior weights. The estimating equations are then:
-
-\begin{equation}
-	\frac{\partial l(\beta, \phi)}{\partial \beta_j} = 
-	\sum_{i=1}^{n} a_i (y_i - \mu_i)V(\mu_i)x_{ij}g'(\mu_i)
-	= 0
-\end{equation}
-
-which does not depend on \( \phi \) (which may be unknown). A general method of solving score equations is the iterative algorithm Fisher’s Method of Scoring (derived from a Taylor’s expansion of \( s(\beta) \)). In the \( r \)-th iteration, the new estimate \( \beta^{(r+1)} \) is obtained from the previous estimate \( \beta^{(r)} \) by:
-
-\begin{equation}
-	\beta^{(r+1)} = 
-	\beta^{(r)} + s (\beta^{(r)}) E[H (\beta^{(r)})]^{-1}
-\end{equation}
-where H is the Hessian matrix of the second derivatives of the log-likelihood.
 
 
 \section{Selecting the most Fitting Distribution}
