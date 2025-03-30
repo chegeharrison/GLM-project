@@ -27,15 +27,15 @@
 \contentsline {section}{\numberline {3.4}Selecting the most Fitting Distribution}{23}{section.68}%
 \contentsline {subsection}{\numberline {3.4.1}Alkaike Information Criterion}{23}{subsection.69}%
 \contentsline {subsection}{\numberline {3.4.2}Bayesian Information Criterion}{23}{subsection.71}%
-\contentsline {section}{\numberline {3.5}Model Adequacy}{23}{section.73}%
+\contentsline {section}{\numberline {3.5}The Adequacy of the Fitted Model}{23}{section.73}%
 \contentsline {subsection}{\numberline {3.5.1}The Chi-Squared Goodness-of-Fit Test}{24}{subsection.74}%
 \contentsline {subsection}{\numberline {3.5.2}The Wald Test}{24}{subsection.76}%
-\contentsline {section}{\numberline {3.6}Prediction of Claim Frequency using the Fitted Generalised Linear Model}{25}{section.78}%
-\contentsline {section}{\numberline {3.7}The Accuracy of Predicted Claim Frequency}{25}{section.80}%
+\contentsline {section}{\numberline {3.6}Prediction using the Fitted Model}{25}{section.78}%
+\contentsline {section}{\numberline {3.7}The Accuracy of Predicted Claims}{25}{section.80}%
 \contentsline {subsection}{\numberline {3.7.1}The Mean Square Error}{25}{subsection.81}%
 \contentsline {subsection}{\numberline {3.7.2}Mean Absolute Error}{26}{subsection.83}%
 \contentsline {subsection}{\numberline {3.7.3}Residual Analysis}{26}{subsection.85}%
-\contentsline {section}{\numberline {3.8}Data Source and Description}{27}{section.86}%
+\contentsline {section}{\numberline {3.8}Data Source and Description}{26}{section.86}%
 \contentsline {chapter}{References}{27}{dummy.87}%
 \contentsline {chapter}{\numberline {A}Appendix}{31}{appendix.89}%
 \contentsline {section}{\numberline {A.1}Proposed Budget}{31}{section.90}%

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2025.3.9)  30 MAR 2025 02:42
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2025.3.9)  30 MAR 2025 17:39
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1522,7 +1522,7 @@ LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7> not available
  Symbols
 ------------------------------------------------------------------------------
 
-Overfull \hbox (12.07489pt too wide) in alignment at lines 154--154
+Overfull \hbox (12.07489pt too wide) in alignment at lines 152--152
 [] [] [] 
  []
 
@@ -1575,7 +1575,7 @@ LaTeX Warning: Command \textperiodcentered invalid in math mode on input line 3
 16.
 
 Missing character: There is no · in font zptmcm7t!
-[25]) [26]
+[25] [26])
 ------------------------------------------------------------------------------
  References
 ------------------------------------------------------------------------------
@@ -1592,19 +1592,19 @@ Appendix A.
 Missing character: There is no , in font nullfont!
 ) [32] (./Thesis.aux)
 Package rerunfilecheck Info: File `Thesis.out' has not changed.
-(rerunfilecheck)             Checksum: 35B3B128CAF01CA046438EACA9E047A8;7787.
+(rerunfilecheck)             Checksum: FE83196F1CE0B640ACF817A85F310BA9;7636.
 Package logreq Info: Writing requests to 'Thesis.run.xml'.
 \openout1 = `Thesis.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 37081 strings out of 480247
- 707341 string characters out of 5896152
- 1363849 words of memory out of 5000000
- 54224 multiletter control sequences out of 15000+600000
+ 37089 strings out of 480247
+ 707701 string characters out of 5896152
+ 1364029 words of memory out of 5000000
+ 54233 multiletter control sequences out of 15000+600000
  514814 words of font info for 115 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 99i,12n,103p,1820b,2201s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 99i,12n,103p,2713b,2201s stack positions out of 5000i,500n,10000p,200000b,80000s
 {/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc}</usr/share/texliv
 e/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texm
 f-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist
@@ -1616,10 +1616,10 @@ usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texli
 ve/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/f
 onts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/
 times/utmri8a.pfb>
-Output written on Thesis.pdf (46 pages, 209593 bytes).
+Output written on Thesis.pdf (46 pages, 210198 bytes).
 PDF statistics:
- 585 PDF objects out of 1000 (max. 8388607)
- 509 compressed objects within 6 object streams
- 149 named destinations out of 1000 (max. 500000)
+ 586 PDF objects out of 1000 (max. 8388607)
+ 510 compressed objects within 6 object streams
+ 148 named destinations out of 1000 (max. 500000)
  341 words of extra memory for PDF output out of 10000 (max. 10000000)
 

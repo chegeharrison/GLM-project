@@ -3,7 +3,7 @@
 \lhead{Chapter 3. \emph{Methodology}} 
 %----------------------------------------------------------------------------------------
 \section{Introduction}
-This chapter present a detailed description of the the methodology. Section 3.2. looks at generalized linear models, the assumptions and fundamental concepts. Section 3.3 focuses on parameter estimation through the maximum likelihood estimation method, and 3.4 the selection of best GLM using AIC and BIC methods. Section 3.5 is dedicated to model adequacy of generalized linear model's goodness of fit, employing the $\chi^2$ goodness of fit method and Wald test. Section 3.6, focus on prediction of claim frequency using the generalized linear model and 3.7 the accuracy of the predicted claim frequency where it covers the mean square error, mean absolute error and residual analysis. Lastly, section 3.8 gives the data source and a detailed description of the data.
+This chapter present a detailed description of the the methodology. Section 3.2. looks at generalized linear models, the assumptions and fundamental concepts. Section 3.3 focuses on parameter estimation through the maximum likelihood estimation method, and 3.4 the selection of most fitting distribution using AIC and BIC methods. Section 3.5 is dedicated to model adequacy of the fitted model's goodness of fit, employing the $\chi^2$ goodness of fit method and Wald test. Section 3.6, focus on prediction using the fitted model and 3.7 the accuracy of the predicted claims where it covers the mean square error, mean absolute error and residual analysis. Lastly, section 3.8 gives the data source and a detailed description of the data.
 \section{Generalized Linear Models}
 The Generalized Linear Model (GLM) is a flexible generalization of ordinary linear regression. GLMs establish a relationship between the response variable and its predictors through an appropriate link function. The general form of the GLM is:
 
@@ -133,7 +133,7 @@ The PDF can be expressed as:
 
 Where $\mu$ is the mean and $\sigma$ is the standard deviation.
 
-\subsection*{The Gamma Distribution within the Tweedie Family}
+\subsubsection*{The Gamma Distribution within the Tweedie Family}
 
 The Gamma distribution is a continuous probability distribution that models right-skewed data, making it suitable for modeling claim severity in insurance contexts. It is a two-parameter family of continuous probability distributions and a member of the exponential family. As a part of the Tweedie family of distributions, the Gamma distribution is a special case that arises when the power parameter $p$ is equal to 2.
 
@@ -153,7 +153,7 @@ Within the framework of the exponential family, the Gamma distribution has the f
 
 While the Gamma distribution is useful for modeling claim severity on its own, it is especially relevant in the context of Tweedie GLMs because it forms a component of the compound Poisson-Gamma distribution (when $1 < p < 2$). In that case, a Tweedie distribution can be thought of as a combination of a Poisson distribution (modeling the number of claims) and a Gamma distribution (modeling the severity of each claim).
 
-\subsection*{The Inverse Gaussian Distribution within the Tweedie Family}
+\subsubsection*{The Inverse Gaussian Distribution within the Tweedie Family}
 
 The Inverse Gaussian distribution, also known as the Wald distribution, is a probability distribution over the non-negative real numbers. It is an exponential distribution with a single mode and long tail, used to model non-negative, positively skewed data. As part of the Tweedie family, the Inverse Gaussian distribution is special case that arises when the power parameter p is equal to 3. A random variable $Y$ following an Inverse Gaussian distribution with mean $\mu$ and shape parameter $\lambda$ has its probability density function given by:
 
@@ -194,7 +194,7 @@ The mean and variance of the Poisson distribution are:
 	E(Y) = Var(Y) = \mu
 \end{equation}
 
-\subsection*{The Compound Poisson-Gamma Distribution within the Tweedie Family}
+\subsubsection*{The Compound Poisson-Gamma Distribution within the Tweedie Family}
 
 The Compound Poisson-Gamma distribution is a versatile distribution that arises within the Tweedie family when the power parameter $p$ falls between 1 and 2. It is particularly well-suited for modeling pure premium in insurance, where the number of claims (frequency) and the cost per claim (severity) are combined. The Compound Poisson-Gamma distribution combines a discrete Poisson process (for claim counts) with a continuous Gamma distribution (for claim severity).
 A random variable $X$ following a Compound Poisson-Gamma distribution can be represented as the sum of $N$ independent and identically distributed Gamma random variables, where $N$ follows a Poisson distribution:
@@ -277,17 +277,17 @@ The Bayesian Information Criterion is a criterion for model selection among a fi
 	BIC = -2 \log(\hat{L}) + k \log(n)
 \end{equation}
 where $\hat{L}$ is the maximized value of the likelihood function for the model, $k$ is the number of parameters in the model, and $n$ is the sample size, which represents the number of observations in the data.
-\section{Model Adequacy}
-Model adequacy tests evaluate how well a model fits the data by measuring residuals. These tests assess the variation between predicted and observed values. This section outlines the Chi-squared goodness-of-fit test and the Wald test, which are employed to assess the model's adequacy. These tests were selected because they provide complementary perspectives on model fit and the significance of individual predictors, respectively.
+\section{The Adequacy of the Fitted Model}
+Model adequacy tests evaluate how well a model fits the data by measuring residuals. These tests assess the variation between predicted and observed values. This section outlines the Chi-squared goodness-of-fit test and the Wald test, which are employed to assess the model's adequacy. These tests were selected because they provide complementary perspectives on model fit and the significance of individual predictors, respectively. The hypotheses are:
+
+Under $ H_0 $: The model fits the data well, and there is no evidence of a lack of fit.
+
+Under $ H_1 $: The model does not fit the data well, and there is evidence of a lack of fit.
+
+
 
 \subsection{The Chi-Squared Goodness-of-Fit Test}
 The chi-square goodness of fit test assesses how closely the observed data align with the fitted model. It serves as a statistical hypothesis test to ascertain if a variable conforms to a specified distribution.
-
-The hypotheses are:
-
-$ H_0 $: The observed and expected values are identically distributed.
-
-$ H_1 $: The observed and expected values are not identically distributed.
 
 The test statistic is calculated as:
 \begin{equation}
@@ -308,14 +308,14 @@ The Wald test statistic is:
 WT = \frac{(\hat{\beta_i})^2}{var(\beta_i)}
 \end{equation}
 where $\hat{\beta_i}$ represents the maximum likelihood estimator. Under $ H_0 $, the calculated test statistic approximately follows a $\chi^2$ distribution. If the calculated test statistic exceeds the critical value at a predetermined significance level, there is sufficient evidence to reject the null hypothesis; otherwise, it is not rejected. If the null hypothesis is not rejected, it implies that removing the variable $\beta_i$ will not significantly impact the model’s fit.
-\section{Prediction of Claim Frequency using the Fitted Generalised Linear Model}
-This section details the process of predicting auto insurance claim frequency, which is the number of claims filed by policyholders, using a fitted Generalized Linear Model (GLM). The dataset used in this study contains the number of auto insurance claims filed by policyholders as the response variable. Independent variables will be selected to incorporate into the model to predict claim frequency. These explanatory variables will be grouped together to enhance the categorization of their distinct characteristics, thus facilitating a more robust analysis. The prediction of claim frequency is based on the following Generalized Linear Model:
+\section{Prediction using the Fitted Model}
+The insurance dataset used in this study contains policyholder information, claims experience, and telematics data. The objective is to predict insurance claims, which are represented by both the number of claims and the aggregated claim amount. As the dataset provides a comprehensive view of policyholder risk profiles, independent variables are selected to incorporate into the model. The prediction is based on the following Generalized Linear Model:
 \begin{equation}
-\hat{Y_i} | X = g^{-1} \left( \hat{\beta_0} + \sum_{j=1}^{p} \hat{\beta_j} X_{ij} \right)
+E(\hat{Y_i} | X) = g^{-1} \left( \hat{\beta_0} + \sum_{j=1}^{p} \hat{\beta_j} X_{ij} \right)
 \end{equation}
-where $\hat{Y_i} | X$ is the conditional predicted value of the response variable $Y_i$ (claim frequency) given the values of the predictor variables $X_{ij}$; $g^{-1}(·)$ is the inverse of the link function $g(.)$ used in the GLM; $p$ is the number of predictor variables; $\beta_0$ is the constant term of the model; $\beta_j$ are the estimated coefficients associated with the predictor variables; and $X_{ij}$ are the values of the predictor variables for a particular observation. These predictions will then be evaluated using performance metrics to check the model’s accuracy.
-\section{The Accuracy of Predicted Claim Frequency}
-The performance of the predictive model can be evaluated to assess its accuracy in predicting claim frequency. Achieving high accuracy implies that the model’s predictions closely align with the actual claim frequencies observed in the data. The accuracy of predicted claim frequencies is assessed using Mean Squared Error (MSE), Mean Absolute Error (MAE), and a residual analysis. While MSE is a common metric, relying on multiple measures provides a more comprehensive evaluation.
+where E($\hat{Y_i} | X$) is the conditional predicted value of the response variable $Y_i$ given the values of the predictor variables $X_{ij}$, $g^{-1}(·)$ is the inverse of the link function $g(.)$ used in the GLM, $p$ is the number of predictor variables, $\beta_0$ is the constant term of the model; $\beta_j$ are the estimated coefficients associated with the predictor variables and $X_{ij}$ are the values of the predictor variables for a particular observation. 
+\section{The Accuracy of Predicted Claims}
+To evaluate the performance of the predictive model, its accuracy in predicting both the number of claims (frequency) and the aggregated amount of claims (severity) must be assessed. Achieving high accuracy in these predictions is essential, as it indicates that the model's results closely align with the actual claims data. The accuracy in these predictions is assessed using Mean Squared Error (MSE), Mean Absolute Error (MAE), and a residual analysis. While MSE is a common metric, relying on multiple measures provides a more comprehensive evaluation.
 \subsection{The Mean Square Error}
 The Mean Squared Error (MSE) quantifies the degree of inaccuracies in statistical models by evaluating the average of the squared differences between observed and predicted values. It is alternatively referred to as the mean squared deviation. Ideally, the observed and predicted values should exhibit a high degree of proximity to each other. Mathematically, the Mean Squared Error is expressed as follows:
 \begin{equation}
@@ -331,5 +331,6 @@ MAE is less sensitive to outliers compared to MSE, providing a more robust measu
 \subsection{Residual Analysis}
 Residual analysis involves examining the differences between the observed and predicted values (residuals) to assess the model’s assumptions and identify potential issues. Common residual plots include residuals versus fitted values, which checks for heteroscedasticity (non-constant variance) and non-linear patterns, and normal Q-Q plots, which assess whether the residuals are normally distributed, a key assumption of many statistical models. Deviations from a random, normally distributed pattern in the residual plots indicate that the model’s assumptions are violated, and the model may need refinement.
 \section{Data Source and Description}
-The dataset was obtained from \url {https://www2.math.uconn.edu/~valdez/data.html}. It contains 100,000 observations and 21 variables, encompassing both traditional risk factors and telematics-based driving behavior data relevant to auto insurance claims. The traditional risk factors include
-insured age, credit score, car age, annual miles driven, and years without claims, which provide in-sights into policyholder risk profiles. The telematics-based variables capture driving behavior patterns, including Aggregated amount of claims during observation, total miles driven, percentage of annual miles driven, proportion of driving during morning and evening rush hours, geographical territory, weekday and weekend driving distribution, average driving days per week, braking intensity over short distances, and percentage of trips lasting more than two and three hours. The target variable for prediction is number of claims during observation, filed by a policyholder.
+
+The dataset used in this study was obtained from \url{https://www2.math.uconn.edu/~valdez/data.html}. This dataset comprises 100,000 policies, incorporating a blend of driver information, claims experience, classical risk variables, and telematics-related variables. The dataset includes a total of 24 variables, consisting of 11 traditional features, 11 aggregated telematics features and 2 response variables. The traditional features include duration, insured driver's age, insured sex, vehicle age, marital status, car use, credit score, region, annual miles driven, years without claims, and territory. The telematics features include annualized percentage of time on the road, total miles driven, average percentage of driving during the week, average percentage of driving within 4 hours , average percentage of driving during weekdays, average percentage of driving during weekends, average percentage of driving during rush hours , mean number of days used per week , average number of sudden accelerations per 1000 miles, average number of sudden brakes per 1000 miles, and average number of turns per 1000 miles with intensity between 8 and 12. The two response (dependent) variables for this study are the number of claims and the aggregated amount of claims, while the remaining variables are independent variables used to predict these responses.
+

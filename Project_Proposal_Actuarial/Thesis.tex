@@ -103,23 +103,19 @@ This is to certify that the project proposal entitled \textsl{\lq\ttitle\rq} sub
 {
  \textbf{UBI} & \textbf{U}sage-\textbf{B}ased \textbf{I}nsurance\\
  \textbf{GLMs} & \textbf{G}eneralized \textbf{L}inear \textbf{M}odels\\
+ \textbf{GLMMs} & \textbf{G}eneralized \textbf{L}inear \textbf{M}ixed \textbf{M}odels\\
+ \textbf{DGLMs} & \textbf{D}ouble \textbf{G}eneralized \textbf{L}inear \textbf{M}odels\\
+ \textbf{USA} & \textbf{U}nited \textbf{S}tates of \textbf{A}merica\\
  \textbf{AIC} & \textbf{A}kaike \textbf{I}nformation \textbf{C}riterion\\
  \textbf{BIC} & \textbf{B}ayesian \textbf{I}nformation \textbf{C}riterion\\
- \textbf{GAMs} & \textbf{G}eneralized \textbf{A}dditive \textbf{M}odels\\
- \textbf{ZIP} & \textbf{Z}ero-\textbf{I}nflated \textbf{P}oisson\\
- \textbf{ZINB} & \textbf{Z}ero-\textbf{I}nflated \textbf{N}egative \textbf{B}inomial\\
- \textbf{NB} & \textbf{N}egative \textbf{B}inomial\\
- \textbf{IoV} & \textbf{I}nternet \textbf{o}f \textbf{V}ehicles\\
- \textbf{OLS} & \textbf{O}rdinary \textbf{L}east \textbf{S}quares\\
- \textbf{ML} & \textbf{M}achine \textbf{L}earning\\
- \textbf{GBM} & \textbf{G}radient \textbf{B}oosting \textbf{M}achines\\
- \textbf{RF} & \textbf{R}andom \textbf{F}orests\\
- \textbf{NN} & \textbf{N}eural \textbf{N}etworks\\
  \textbf{PMF} & \textbf{P}robability \textbf{M}ass \textbf{F}unction\\
+ \textbf{PDF} & \textbf{P}robability \textbf{D}ensity \textbf{F}unction\\
  \textbf{MLE} & \textbf{M}aximum \textbf{L}ikelihood \textbf{E}stimator\\
  \textbf{WT} & \textbf{W}ald \textbf{T}est\\
  \textbf{MSE} & \textbf{M}ean \textbf{S}quared \textbf{E}rror\\
+ \textbf{RMSE} & \textbf{R}oot \textbf{M}ean \textbf{S}quared \textbf{E}rror\\
  \textbf{MAE} & \textbf{M}ean \textbf{A}bsolute \textbf{E}rror\\
+ \textbf{EDM} & \textbf{E}xponential \textbf{D}ispersion \textbf{M}odel\\
  
 }
 
@@ -142,20 +138,22 @@ This is to certify that the project proposal entitled \textsl{\lq\ttitle\rq} sub
 	$\theta$ & Canonical parameter \\
 	$\phi$ & Dispersion parameter \\
 	$a(\phi)$, $b(\theta)$, and $c(y, \phi)$ & Functions that define the specific distribution within the exponential family. \\
+	$\alpha(x, \phi, p)$ & Normalisation constant to ensure a valid probability density function.\\
 	$l(\theta_i, \phi; y_i)$ & Log-likelihood function for an individual observation \\
 	$\mu_i$ & Expected value for the $i$-th observation \\
 	$E(\cdot)$ & Expectation operator \\
 	\text{var}$(\cdot)$ & Variance operator \\
 	$b'(\theta_i)$ & First derivative of $b(\theta_i)$ with respect to $\theta_i$ \\
 	$b''(\theta_i)$ & Second derivative of $b(\theta_i)$ with respect to $\theta_i$ \\ 
-	$ H(\beta) $ & \text{Hessian matrix (second derivatives of the log-likelihood)} \\
-	$ \psi $ & \text{Zero-inflation probability} \\
-	$ \Gamma(\cdot) $ & \text{Gamma function (generalization of factorial for real and complex numbers)} 
+	$ \Gamma(\cdot) $ & \text{Gamma function (generalization of factorial for real and complex numbers)}\\
+	$\Gamma(n, \zeta)$ & Gamma function with parameters n and zeta \\
+	$\sigma$ & Standard deviation \\
+	$\lambda$ & Rate parameter \\
 	}
 %\end{comment}
 \clearpage 
 \abstract{
-	Auto insurance companies require the ability to accurately predict claim frequency to effectively manage risk, optimize pricing strategies, and ensure financial stability. Traditional risk assessment methods, which rely on demographic factors and historical claims data, often fail to capture the complexities of individual driving behavior. This study addresses this challenge by leveraging Generalized Linear Models to predict auto insurance claim frequency, integrating both traditional risk factors and telematics-based driving behavior data. Generalized Linear Models are chosen for their flexibility in accommodating various distributions of the response variable, particularly count data such as claim frequency, and their ability to model non-linear relationships through link functions. The data for this study, comprising 100,000 policies that included observations about driver’s information and claims experience and 21 variables, encompasses traditional risk factors such as insured age, credit score, and vehicle age, as well as telematics data including driving speed, braking patterns, and mileage.This research is expected to provide more accurate and equitable claim frequency predictions, benefiting insurance providers through improved risk management and enabling fairer premium pricing for policyholders. Ultimately, this contributes to a more efficient, data-driven, and sustainable auto insurance industry.
+	Accurate prediction of auto insurance claims is essential for financial stability, pricing optimization, and equitable risk management within the insurance industry. Conventional actuarial models often prove inadequate due to their reliance on limited historical and demographic data, failing to capture the complexities of individual driving behaviors. To address this, our study propose to employ Tweedie Generalized Linear Models to enhance the accuracy of claim predictions. These models offer flexibility in accommodating diverse data types and distributional assumptions. Given the nature of auto insurance claims data, which often combines zero-inflated claim counts with continuous claim amounts, the Tweedie Generalized Linear Models framework is uniquely suited for simultaneously modeling both the frequency and severity of claims, a capability lacking in traditional methods. This study aims to select the random component from a spectrum of exponential family distributions within the Tweedie Generalized Linear Models framework, including Gamma, Poisson, and Normal distributions, coupled with appropriate link functions to model response variables effectively. To determine the most suitable model for claims prediction, various model selection methods, such as the Akaike Information Criterion and Bayesian Information Criterion, will be employed. The chosen model’s adequacy will be evaluated through statistical tests, including the chi-square and Wald tests, and predictive accuracy will be assessed using metrics such as the Mean Squared Error, Mean Absolute Error, and Residual analysis. The data was obtained from \url{https://www2.math.uconn.edu/~valdez/data.html}, comprises 100,000 policies with total of 24 variables, consisting of 11 traditional features, 11 aggregated telematics features and 2 response variables. The traditional features include duration, insured driver’s age, insured sex, vehicle age, marital status, car use, credit score, region, annual miles driven, years without claims, and territory while the telematics features include annualized percentage of time on the road, total miles driven, patterns of acceleration and braking, and other conventional and telematics measures. The two response variables are the number of claims and the aggregated amount of claims. The anticipated outcome of this research is the provision of more accurate and equitable claim predictions, enabling insurance providers to refine risk management practices and empowering policyholders to make well-informed decisions. Ultimately, this study aims to enhance sustainability within the auto insurance industry, benefiting all stakeholders.
 }
 \mainmatter 
 \pagestyle{fancy}

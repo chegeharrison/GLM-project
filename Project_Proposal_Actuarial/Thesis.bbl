@@ -93,47 +93,6 @@
     \field{year}{2024}
   \endentry
 
-  \entry{chen2023generalized}{article}{}
-    \name{author}{3}{}{%
-      {{hash=CT}{%
-         family={Chen},
-         familyi={C\bibinitperiod},
-         given={Tingting},
-         giveni={T\bibinitperiod},
-      }}%
-      {{hash=DAF}{%
-         family={Desmond},
-         familyi={D\bibinitperiod},
-         given={Anthony\bibnamedelima Francis},
-         giveni={A\bibinitperiod\bibinitdelim F\bibinitperiod},
-      }}%
-      {{hash=AP}{%
-         family={Adamic},
-         familyi={A\bibinitperiod},
-         given={Peter},
-         giveni={P\bibinitperiod},
-      }}%
-    }
-    \list{publisher}{1}{%
-      {SCIENPRESS Ltd}%
-    }
-    \strng{namehash}{CT+1}
-    \strng{fullhash}{CTDAFAP1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{labelyear}{2023}
-    \field{labeldatesource}{}
-    \field{sortinit}{C}
-    \field{sortinithash}{C}
-    \field{number}{4}
-    \field{pages}{1\bibrangedash 37}
-    \field{title}{Generalized Additive Modelling of Dependent Frequency and
-  Severity Distributions for Aggregate Claims}
-    \field{volume}{12}
-    \field{journaltitle}{Journal of Statistical and Econometric Methods}
-    \field{year}{2023}
-  \endentry
-
   \entry{cheung2022glms}{article}{}
     \name{author}{3}{}{%
       {{hash=CWS}{%
