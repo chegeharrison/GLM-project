@@ -1,0 +1,1319 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{geometry}
+\usepackage{listings}
+\usepackage{graphviz}
+\geometry{a4paper, margin=1in}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\lstset{
+	language=R,                     % Set language to R
+	basicstyle=\ttfamily\footnotesize, % Use a monospaced font
+	keywordstyle=\color{blue},       % Keywords in blue
+	commentstyle=\color{green!50!black}, % Comments in green
+	stringstyle=\color{red},         % Strings in red
+	numbers=left,                    % Line numbers on the left
+	numberstyle=\tiny\color{gray},   % Line number styling
+	stepnumber=1,                     % Show every line number
+	breaklines=true,                  % Break long lines
+	frame=single,                     % Add a frame around the code
+	captionpos=b,                     % Caption position below
+	escapeinside={(*@}{@*)}           % Allow escaping to LaTeX
+}
+\author{Harrison Chege S030-01-1809/2020 \and Nyinyi Waruru S030-01-1797/2020} 
+\title{Lab Work}
+\date{March 31, 2025}
+
+\begin{document}
+	
+	\maketitle
+	\lstset{
+		basicstyle=\rmfamily, % Use Roman (serif) font
+		columns=fullflexible,
+		keepspaces=true,
+		frame=none,
+		breakatwhitespace=true,
+		breaklines=true,
+	}
+	\section*{}
+	Data Source: https://finance.yahoo.com
+	
+	\section*{Question 1}
+	
+	\subsection*{3. Plot the time series plot of each the five exchange rates including the Title, y-axis, x-axis with correct dates of data. Comment about the plot in terms of the characteristics of financial time series data.}
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=0.8\linewidth]{../../../labs/ftsa/plots/question3}
+		\caption{}
+	\end{figure}
+	Comments on the plots:
+	
+	\begin{itemize}
+		\item \textbf{Trend:} The plots reveal upward trends over the period, with some periods of stagnation or decline.
+		\item \textbf{Volatility Clustering:} Periods of high price volatility are often followed by more high volatility periods, and vice versa.
+		\item \textbf{Non-Stationarity:} The trends indicate the series are non-stationary.
+		\item \textbf{Randomness:} There is a significant random component, making future price movements difficult to predict.
+	\end{itemize}
+	
+	\subsection*{4. Plot the time series plot of all the five exchange rates in one plot including the Title, y-axis, x-axis with correct dates of data. Comment about the comparison of the plots.}
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=0.8\linewidth]{../../../labs/ftsa/plots/newquestion4}
+		\caption{}
+	\end{figure}
+	
+	Comments on the combined plot:
+	\begin{itemize}
+		\item The plot displays the time series of all five exchange rates on the same graph.
+		\item BTC.USD has higher values compring to other companies.
+		\item The plot is more clear for comparison of the exchange rates to each other.
+	\end{itemize}
+	
+	\subsection*{5. Express the five simple returns in percentages and compute the following basic summary statistics of these returns: sample mean, standard deviation, skewness, excess kurtosis, minimum, and maximum and summarize them in a table.}
+	
+	\begin{verbatim}
+		BTC.USD      LTC.USD      NMC.USD      PPC.USD      FTC.USD     Dogecoin
+		nobs        3060.000000 3060.000000 3060.000000 3060.000000 3060.000000 3060.000000
+		NAs         0.000000    0.000000    0.000000    0.000000    0.000000    0.000000
+		Minimum    -37.169539  -36.177324  -68.645975  -48.555666  -63.317028  -39.774380
+		Maximum     25.247169   66.765321  111.767852   76.371733  135.214881  338.901068
+		1. Quartile -1.299357   -2.142759   -2.733272   -2.784843   -3.771253   -2.340333
+		3. Quartile  1.748303    2.323785    2.743698    2.583900    3.896218    2.203285
+		Mean         0.234980    0.252191    0.372085    0.224795    0.467432    0.517350
+		Median       0.141245    0.033083   -0.037552   -0.159679   -0.234695   -0.046885
+		Sum         719.039763  771.705468 1138.578648  687.871599 1430.343259 1583.090981
+		SE Mean      0.066481    0.097968    0.151983    0.122292    0.186440    0.167790
+		LCL Mean     0.104628    0.060103    0.074085   -0.014989    0.101872    0.188357
+		UCL Mean     0.365332    0.444280    0.670084    0.464578    0.832993    0.846343
+		Variance    13.524340   29.368765   70.682586   45.763663  106.365448   86.150163
+		Stdev        3.677545    5.419296    8.407294    6.764885   10.313363    9.281711
+		Skewness    -0.049019    1.400382    2.246202    1.434400    2.075904   17.254719
+		Kurtosis     7.547820   16.098037   27.914515   16.138901   19.979998  587.560604
+	\end{verbatim}
+	
+	\subsection*{6. Transform the simple returns into log returns. Compute the sample mean, variance, skewness, excess kurtosis, minimum, and maximum of the daily log returns.}
+	
+	\begin{verbatim}
+		BTC.USD      LTC.USD      NMC.USD      PPC.USD      FTC.USD     Dogecoin
+		nobs        3060.000000 3060.000000 3060.000000 3060.000000 3060.000000 3060.000000
+		NAs         0.000000    0.000000    0.000000    0.000000    0.000000    0.000000
+		Minimum    -46.473018  -44.906163 -115.982753  -66.466986 -100.285752  -50.707234
+		Maximum     22.511895   51.141737   75.032045   56.742370   85.532930  147.910384
+		1. Quartile -1.307872   -2.166049   -2.771321   -2.824355   -3.844205   -2.368154
+		3. Quartile  1.733196    2.297196    2.706733    2.551081    3.822231    2.179364
+		Mean         0.166803    0.109832    0.036022    0.003406   -0.028552    0.234752
+		Median       0.141146    0.033077   -0.037559   -0.159807   -0.234971   -0.046896
+		Sum         510.417677  336.084710  110.227934   10.421554  -87.369658  718.342399
+		SE Mean      0.066868    0.095995    0.148279    0.119960    0.178940    0.127251
+		LCL Mean     0.035693   -0.078390   -0.254715   -0.231804   -0.379406   -0.014753
+		UCL Mean     0.297914    0.298053    0.326759    0.238616    0.322302    0.484258
+		Variance    13.682240   28.198042   67.279417   44.034413   97.979441   49.549730
+		Stdev        3.698951    5.310183    8.202403    6.635843    9.898457    7.039157
+		Skewness    -0.680460    0.285713   -0.573914    0.008843    0.037497    4.008463
+		Kurtosis    11.767107   11.474260   25.079314   12.433801   11.515795   75.954414
+	\end{verbatim}
+	
+	\subsection*{7. Let $\mu$ be the mean log return of exchange rates. Test $H_0$ : $\mu$ = 0 versus $H_1$ : $\mu$ = 0. Compute the test statistic, its p-value and draw your conclusion. Are the sample means of log returns statistically different from zero? Use the 5\% significance level to draw your conclusion and discuss their practical implications.}
+	
+	\begin{verbatim}
+		Cryptocurrency t_statistic    p_value
+		1              BTC.USD  2.49451657 0.01266526
+		2              LTC.USD  1.14413841 0.25265576
+		3              NMC.USD  0.24293486 0.80807215
+		4              PPC.USD  0.02839067 0.97735242
+		5              FTC.USD -0.15956309 0.87323579
+		6             Dogecoin  1.84480362 0.06516272
+	\end{verbatim}
+	
+	\begin{itemize}
+		\item \textbf{Hypotheses:}
+		\begin{itemize}
+			\item Null Hypothesis ($ H_0: \mu = 0 $): The mean log return is zero.
+			\item Alternative Hypothesis ($ H_a: \mu \neq 0 $): The mean log return is not zero.
+		\end{itemize}
+		
+		\item \textbf{Conclusion:} At a 5\% significance level:
+		\begin{itemize}
+			\item Only BTC.USD has a p-value (0.01266526) less than 0.05. Thus, we reject the null hypothesis for BTC.USD and conclude that its sample mean of log returns is statistically different from zero.
+		\end{itemize}
+		\item \textbf{Practical Implications:}
+		\begin{itemize}
+			\item The only company to have a non-zero return at the 5\% confidence level is BTC.USD
+		\end{itemize}
+	\end{itemize}
+	
+	\subsection*{8. Plot the Histogram of daily simple and log returns of the above data. Compare them with normal distributions that have the same mean and standard deviation.}
+	
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=0.8\linewidth]{../../../labs/ftsa/plots/question8}
+		\caption{}
+	\end{figure}
+	
+	General Observations:
+	
+	\begin{itemize}
+		\item The histograms of both simple and log returns are not perfectly normal.
+		\item They tend to be more peaked (leptokurtic) and have heavier tails compared to the normal distribution.
+	\end{itemize}
+	
+	\subsection*{Generate 5000 random samples from a normal distribution that has the same mean and standard deviation as the NSE data log return. Obtain a density plot for the simulated returns. Compare the density with that of NSE data log return and comments on the similarities and differences between the two densities.}
+	
+	\begin{itemize}
+		\item \textbf{Observations:}
+		\begin{itemize}
+			\item The density plot compares the empirical distribution of BTC log returns to a simulated normal distribution with the same mean and standard deviation.
+			\item The log returns distribution has a higher peak and heavier tails than the normal distribution. This indicates that the data is leptokurtic and has more extreme values than would be expected under normality.
+		\end{itemize}
+	\end{itemize}
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=0.8\linewidth]{../../../labs/ftsa/plots/question9}
+		\caption{}
+	\end{figure}
+	
+	\subsection*{Test the null hypothesis that the log returns is normally distributed. You may use the Jarque-Bera test or any other normality test.}
+	
+	(Results from the Jarque-Bera test as performed on the log returns data)
+	
+	\begin{itemize}
+		\item \textbf{Hypotheses:}
+		\begin{itemize}
+			\item Null Hypothesis ($ H_0 $): The log returns are normally distributed.
+			\item Alternative Hypothesis ($ H_a $): The log returns are not normally distributed.
+		\end{itemize}
+		\item \textbf{Conclusion:}
+		\begin{itemize}
+			\item All log returns rejects the null hipothesis and they are not normally distributed.
+		\end{itemize}
+		\item \textbf{Test Procedure (Jarque-Bera):}
+		\begin{itemize}
+			\item Calculate the skewness (S) and kurtosis (K) of the sample data.
+			\item Compute the Jarque-Bera test statistic:
+			\[
+			JB = \frac{n}{6} \left(S^2 + \frac{(K-3)^2}{4}\right)
+			\]
+			where *n* is the sample size.
+			\item Compare the test statistic to a Chi-squared distribution with 2 degrees of freedom.
+			\item Make a decision based on the p-value.
+		\end{itemize}
+	\end{itemize}
+	
+	\section*{Lab 2 Question 1}
+	\subsection*{1. Plot the log returns of all five exchange rates in one plot... Comment about the comparison of the plots.}
+	
+	The plots visually show the time series of log returns for the five cryptocurrencies. Visual inspection reveals:
+	
+	\begin{itemize}
+		\item Volatility clusters are visible across all series, indicating periods of high and low volatility.
+		\item Some series exhibit larger spikes (extreme returns) than others, suggesting different levels of risk.
+		\item General trends or co-movements might be discernible, indicating potential correlations between the cryptocurrencies.
+	\end{itemize}
+	(\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=0.8\linewidth]{../../../labs/ftsa/plots/lab2q1.png}
+		\caption{}
+	\end{figure}
+	
+	\subsection*{2. Express the five log returns in percentages and compute the following basic summary statistics... Discuss and comment on the values obtained.}
+	
+	\begin{verbatim}
+Crypto        Mean       SD     Skewness Kurtosis        Min       Max t_statistic    p_value
+BTC.USD  0.166803162 3.698951 -0.680459920 11.76711  -46.47302  22.51190  2.49451657 0.01266526
+Dogecoin  0.234752418 7.039157  4.008462667 75.95441  -50.70723 147.91038  1.84480362 0.06516272
+FTC.USD -0.028552176 9.898457  0.037497413 11.51579 -100.28575  85.53293 -0.15956309 0.87323579
+LTC.USD  0.109831605 5.310183  0.285712875 11.47426  -44.90616  51.14174  1.14413841 0.25265576
+NMC.USD  0.036022201 8.202403 -0.573913927 25.07931 -115.98275  75.03205  0.24293486 0.80807215
+PPC.USD  0.003405737 6.635843  0.008843155 12.43380  -66.46699  56.74237  0.02839067 0.97735242
+	\end{verbatim}
+	
+	\begin{itemize}
+		\item \textbf{Means:} Most cryptocurrencies have positive mean log returns, but FTC.USD has a negative mean log return.
+		\item \textbf{Standard Deviations:} Large standard deviations indicate high volatility in all cryptocurrencies.
+		\item \textbf{Skewness:} Dogecoin has a high positive skewness, while BTC.USD and NMC.USD have negative skewness.
+		\item \textbf{Kurtosis:} All exhibit high excess kurtosis, indicating heavy tails (leptokurtic distribution) compared to the normal distribution.
+		\item \textbf{t-tests:} The p-value for BTC.USD (0.01266526) is the only one below the 5\% significance level. Therefore, the sample mean of BTC.USD log returns is statistically different from zero.
+	\end{itemize}
+	
+	\subsection*{3. Plot the Histogram of daily simple and log returns of the above data. Compare them with normal distributions that have the same mean and standard deviation.}
+	
+	Histograms are plotted for simple and log returns of each cryptocurrency, overlaid with normal distributions having the same mean and standard deviation.
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=0.8\linewidth]{../../../labs/ftsa/plots/lab2ques13.png}
+		\caption{}
+	\end{figure}
+	
+	\subsection*{4. Generate 4600 (same as the length of the dataset downloaded) random samples from a normal distribution that has the same mean and standard deviation as the USD/KES exchange rate log return. Obtain a density plot for the simulated returns. Compare the density with that of USD/KES exchange rate log return and comments on the similarities and differences between the two densities.}
+	
+	The density plot shows both the actual USD/KES (approximated by BTC.USD) log returns and the simulated normal returns. Visual inspection shows:
+	
+	\begin{itemize}
+		\item The simulated normal distribution is symmetrical and bell-shaped.
+		\item The actual returns are more peaked (leptokurtic) and have heavier tails than the normal distribution.
+	\end{itemize}
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=0.8\linewidth]{../../../labs/ftsa/plots/Lab2que1part4.png}
+		\caption{}
+	\end{figure}
+	
+	\subsection*{5. Test the null hypothesis that the log returns is normally distributed. You may use the Jarque-Bera test or any other normality test. Explain the hypothesis testing procedure used including the test statistic.}
+	
+	\begin{verbatim}
+		Jarque Bera Test
+		
+		data:  usd_log_returns
+		X-squared = 17920, df = 2, p-value < 2.2e-16
+	\end{verbatim}
+	
+	The Jarque-Bera test is used to test for normality.
+	
+	\begin{itemize}
+		\item \textbf{Hypotheses:}
+		\begin{itemize}
+			\item Null Hypothesis ($ H_0 $): The data is normally distributed.
+			\item Alternative Hypothesis ($ H_a $): The data is not normally distributed.
+		\end{itemize}
+		\item \textbf{Test Statistic:} The Jarque-Bera test statistic is calculated as:
+		\[
+		JB = \frac{n}{6} \left( S^2 + \frac{(K-3)^2}{4} \right)
+		\]
+		where *n* is the sample size, *S* is the sample skewness, and *K* is the sample kurtosis.
+		\item \textbf{Decision:} The p-value from the test is less than 2.2e-16, which is far below the 5\% significance level. Therefore, we reject the null hypothesis and conclude that the log returns are not normally distributed.
+	\end{itemize}
+	
+	\section*{Question 2}
+	
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.8\linewidth]{../../../labs/ftsa/plots/question2 lab2.png}
+	\caption{}
+\end{figure}
+	
+	Each of the two plots contains:
+	\begin{itemize}
+		\item Original random walk with drift (blue line)
+		\item Fitted regression line (red line)
+		\item Mean function (green line)
+	\end{itemize}
+	(Plots not included)
+	The fitted line attempts to capture the upward trend caused by the drift, but individual realizations of the random walk can deviate significantly from the mean function. Also, note that the slope parameter will be significantly different from the expected slope $/sigma$ = 0.01.
+	
+	\subsection*{Dickey-Fuller Augmented test}
+	
+	(a) Specify the test design of the simple Dickey-Fuller t-test. Thereby, refer to the terms ‘pure random walk’, ‘random walk with drift’, and ‘random walk with drift and trend’
+	
+	The Dickey-Fuller test design varies depending on the assumed underlying process:
+	
+	\begin{itemize}
+		\item \textbf{Pure Random Walk:} The test equation is $$ \Delta y_t = \rho y_{t-1} + \epsilon_t $$. The null hypothesis is $$ \rho = 0 $$, indicating a unit root.
+		\item \textbf{Random Walk with Drift:} The test equation includes an intercept: $$ \Delta y_t = \alpha + \rho y_{t-1} + \epsilon_t $$. The null hypothesis is still $$ \rho = 0 $$, but the inclusion of the intercept allows for a non-zero mean.
+		\item \textbf{Random Walk with Drift and Trend:} The test equation includes both an intercept and a trend: $$ \Delta y_t = \alpha + \beta t + \rho y_{t-1} + \epsilon_t $$. The null hypothesis remains $$ \rho = 0 $$, but the equation accounts for both a non-zero mean and a time trend.
+	\end{itemize}
+	
+	\section*{Question 3}
+	
+	\subsection*{i) Perform an ADF test with 8 lags including both intercept and trend, and report the p- value.}
+	
+	ADF Test Result:
+	\begin{verbatim}
+		Augmented Dickey-Fuller Test
+		
+		data:  diff_series
+		Dickey-Fuller = -32.429, Lag order = 8, p-value = 0.01
+		alternative hypothesis: stationary
+	\end{verbatim}
+	
+	The p-value is 0.01, which is less than 0.05. Therefore, we reject the null hypothesis of a unit root, and the series is considered stationary.
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=0.8\linewidth]{../../../labs/ftsa/plots/quetion5lab2.png}
+		\caption{}
+	\end{figure}
+	
+	\subsection*{ii) Test whether we have included enough lags in part (i) by considering only the first 20 lags of the residuals. Do you believe we have included enough lags in (i)?}
+	\begin{verbatim}
+		Box-Ljung test
+		
+		data:  arima_model$residuals
+		X-squared = 438.96, df = 20, p-value < 2.2e-16
+	\end{verbatim}
+	There is a very strong serial correlation in the model therefore we need to include more models.
+	
+	\subsection*{iii) Now we would like to find a good ARMA model for your stocks returns. Do this manually to start with, and then use the auto.arima function to compare your best model to the best automatically generated model. How many AR terms are included in the ARMA model calculated using auto.arima?}
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=0.8\linewidth]{../../../labs/ftsa/plots/ques3lab2par3.png}
+		\caption{}
+	\end{figure}
+	
+	Based on the \texttt{auto.arima} output:
+	\begin{verbatim}
+		Series: log_returns_df$BTC.USD
+		ARIMA(0,0,2) with non-zero mean
+	\end{verbatim}
+	
+	There are 0 AR terms in the ARMA model calculated using \texttt{auto.arima}.
+	
+	\subsection*{iv) How many MA terms are included in the ARMA model calculated using auto.arima from part (iii)?}
+	
+	There are 2 MA terms included in the ARMA model calculated using \texttt{auto.arima}.
+	
+	\subsection*{v) Now check whether the model described in (iv) appears to suffer from conditional heteroskedasticity at the 5\% level by considering the first 10 lags, and then every lag that is a multiple of 5 up to 40 lags. Based on this alone, does the model:}
+	
+	Based on the ARCH LM test output:
+	\begin{verbatim}
+		ARCH LM-test; Null hypothesis: no ARCH effects
+		
+		data:  residuals_arma
+		Chi-squared = 118.37, df = 10, p-value < 2.2e-16
+	\end{verbatim}
+	(A) Display conditional heteroskedasticity
+	
+	\section*{Lab 3 Question 1}
+	
+	\subsection*{1. Is there any serial correlation in the log return series? How do you check using ACF and PACF plots and the Ljung-Box statistics?}
+	
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=0.8\linewidth]{../../../labs/ftsa/plots/lab3question1.png}
+		\caption{}
+	\end{figure}
+	
+	Yes, there is serial correlation in the log return series.
+	
+	\begin{itemize}
+		\item \textbf{ACF and PACF plots:} These plots can visually indicate serial correlation. If the ACF plot shows significant spikes at multiple lags, it suggests serial correlation. The PACF helps determine the order of autoregressive (AR) terms needed to remove this correlation.
+		\item \textbf{Ljung-Box Statistics:} The Ljung-Box test on the LTC log returns shows a Chi-squared statistic of 38.743 with 20 degrees of freedom and a p-value of 0.007174. Since the p-value is less than 0.05, we reject the null hypothesis of no serial correlation. Similarly, the test on PPC returns also show a p-value of 0.01083 and serial correlation is rejected.
+	\end{itemize}
+	
+	\subsection*{2. Is there any ARCH effect in the daily log returns? Which tests do you use? Read and understand The Ljung-Box Test, Lagrange Multiplier (LM) test for ARCH effects}
+	
+	Yes, there is an ARCH effect in the daily log returns.
+	
+	\begin{itemize}
+		\item \textbf{Ljung-Box Test on Squared Returns:} This test applied to the squared BTC log returns yields a Chi-squared statistic of 145.13 with 20 degrees of freedom and a p-value < 2.2e-16. This strongly suggests ARCH effects.
+		\item \textbf{ARCH LM Test:} The ARCH LM test on BTC log returns results in a Chi-squared statistic of 86.752 with 10 degrees of freedom and a p-value of 2.353e-14, which is also highly significant, confirming the presence of ARCH effects.
+	\end{itemize}
+	
+	\subsection*{3. Details about Analysis of Variance (ANOVA) table}
+	
+	The ANOVA performed on log returns of multiple cryptocurrencies reveals:
+	
+	\begin{itemize}
+		\item The F-value is 0.631, with a p-value of 0.676. Since the p-value is greater than 0.05, there's no significant difference in the means of the log returns across different cryptocurrencies.
+		\item The Df for Crypto is 5, and for Residuals is 18354.
+	\end{itemize}
+	
+	\subsection*{4. Jarque-Bera Test, Shapiro-Wilk Test}
+	
+	\begin{itemize}
+		\item \textbf{Jarque-Bera Test:} Applied to BTC log returns, results in a Chi-squared statistic of 17920 with 2 degrees of freedom and a p-value < 2.2e-16. This overwhelmingly rejects the null hypothesis of normality.
+		\item \textbf{Shapiro-Wilk Test:} Applied to BTC log returns, the test statistic W is 0.90998 with a p-value < 2.2e-16. This also strongly rejects the null hypothesis of normality.
+	\end{itemize}
+	
+	\subsection*{5. Information Creterion Statistics: AIC, BIC, SIC, HQIC}
+	
+	\begin{itemize}
+		\item \textbf{AIC} from the ARIMA model is 17882.61
+		\item \textbf{BIC} from the ARIMA model is 17900.69
+		\item \textbf{AIC from the GARCH(1,1)} is 5.291303
+		\item \textbf{BIC from the GARCH(1,1)} is 5.299180
+		\item \textbf{SIC from the GARCH(1,1)} are 5.291300
+		\item \textbf{HQIC from the GARCH(1,1)} is 5.294134
+	\end{itemize}
+
+	\section*{(Lab 5)Question 1: Currency Exchange Rates Analysis}
+	
+	\subsection*{1. Is the mean of the log return zero?}
+	
+	No, the mean of the log return is not zero. The t-test result shows a mean of 0.1668 with a 95\% confidence interval of [0.0357, 0.2979], and a p-value of 0.01267. Since the p-value is less than 0.05, we reject the null hypothesis that the mean is zero.
+	
+	\subsection*{2. Is the distribution of the log return skewed?}
+	
+	The skewness test result is 0.0088. Without a formal statistical test comparing this value to a critical value, we cannot definitively say if it's significantly skewed. However, a skewness close to zero suggests a relatively symmetric distribution.
+	
+	\subsection*{3. Does the distribution of the log returns have heavy tails?}
+	
+	Yes, the distribution has heavy tails. The kurtosis test result is 14.4837. Since normal distribution has kurtosis of 3, this high kurtosis value indicates that the distribution has heavier tails than a normal distribution.
+	
+	\subsection*{4. Is there any ARCH effect in the daily log returns?}
+	
+	Yes, there is an ARCH effect. The ARCH LM test has a Chi-squared statistic of 117.45 with 10 degrees of freedom and a p-value < 2.2e-16. Because the p-value is less than 0.05, we reject the null hypothesis of no ARCH effects.
+	
+	\subsection*{5. Fit an ARCH model. Is the volatility persistent?}
+	
+	The fitted ARCH(1,0) model is: $ \mu $  = 0.11158, $ \omega $  = 23.24257, $ \alpha_1 $ = 0.19298
+
+	
+	Volatility is not highly persistent. In an ARCH(1) model, persistence is determined by $ \alpha_1 $. A value of 0.19298 suggests moderate, but not high, persistence.
+	
+	\subsection*{6. Fit a GARCH(1,1) model with Gaussian innovations. Is the volatility persistent?}
+	
+	The fitted GARCH(1,1) model is: $ \mu $ = 0.029244,  $\omega$ = 1.125438, $ \alpha_1 $ = 0.072797, $ \beta_1 $ = 0.888989
+
+	
+	Volatility is persistent. In a GARCH(1,1) model, persistence is determined by $ \alpha_1 + \beta_1 $. Here, $ 0.072797 + 0.888989 = 0.961786 $. A value close to 1 indicates high volatility persistence.
+	
+	\subsection*{7. Fit a GARCH(1,1) model with Student-t innovations. Test H0: v=5. Write down the fitted model.}
+	
+	The fitted GARCH(1,1) model with Student-t innovations is: $ \mu $ = 0.040564, $ \omega $ = 0.468629, $ \alpha_1 $ = 0.154278, $ \beta_1 $ = 0.882052, shape = 2.878232  (degrees of freedom, v)
+
+	To test $ H_0: v = 5 $ versus $ H_a: v \neq 5 $, we would perform a likelihood ratio test or a Wald test. The provided output doesn't directly give the test statistic, but we can see the estimated shape parameter (degrees of freedom) is 2.878232. Comparing the log-likelihoods of the model with the shape parameter fixed at 5 and the model with the estimated shape parameter would allow us to perform the likelihood ratio test. Since the shape parameter is far from 5, we would likely reject the null hypothesis.
+	
+	\subsection*{8. Fit a GARCH(1,1) model with skew Student-t innovations. Is the distribution skew?}
+	
+	The fitted GARCH(1,1) model with skew Student-t innovations is: $ \mu $ = 0.031643, $ \omega $ = 0.469537, $ \alpha_1 $ = 0.154546, $ \beta_1 $ = 0.881859, skew = 0.995161 and shape = 2.878671
+	
+	The distribution is skew. The skew parameter is 0.995161. If the skew parameter is statistically different from 1, the distribution is skewed. Here the skew parameter is closse to 1 but without further tests is difficult to define the statistical signifficance of it.
+	
+	\subsection*{9. Compare the three volatility models. Which one do you prefer?}
+	
+	Based on AIC and BIC:
+	\begin{verbatim}
+		Model                    AIC       BIC
+		GARCH-Gaussian           6.016058  6.023935
+		GARCH-Student-t          5.724990  5.734837
+		GARCH-Skew-Student-t     5.725628  5.737444
+	\end{verbatim}
+	
+	The GARCH(1,1) model with Student-t innovations is preferred because it has the lowest AIC and BIC values. Lower AIC and BIC indicate a better trade-off between model fit and complexity.
+	
+	\section*{Question 2: Daily Log Returns Analysis}
+	
+	\subsection*{1. Is there any serial correlation in the log return series?}
+	
+	Yes, there is serial correlation. The Ljung-Box test has a Chi-squared statistic of 38.743 with 20 degrees of freedom and a p-value of 0.007174. Since the p-value is less than 0.05, we reject the null hypothesis of no serial correlation.
+	
+	\subsection*{2. Fit an MA model for the mean equation.}
+	
+	The fitted MA model is:
+	\[
+	r_t = 0.1098 - 0.0201 \cdot e_{t-1} + e_t
+	\]
+	
+	The residual variance is 28.18.
+	
+	\subsection*{3. Fit a GARCH(1,1) model with Gaussian distribution.}
+	
+	The fitted GARCH(1,1) model is:
+	\begin{align*}
+		\text{Mean Equation: } r_t &= 0.029244 + e_t \\
+		\text{Variance Equation: } \sigma_t^2 &= 1.125438 + 0.072797 \cdot e_{t-1}^2 + 0.888989 \cdot \sigma_{t-1}^2
+	\end{align*}
+	
+	\subsection*{4. Is the fitted GARCH(1,1) model adequate?}
+	
+	Except for normality, the fitted GARCH(1,1) model appears adequate. The Ljung-Box test on standardized residuals has a p-value of 0.5635, and the ARCH test has a p-value of 0.9996, indicating no remaining serial correlation or ARCH effects. However, the Jarque-Bera test and Shapiro-Wilk test strongly reject normality, suggesting the Gaussian distribution might not be the best choice.
+	
+	\subsection*{5. Fit a GARCH(1,1)-M model to check for risk premium.}
+	
+	The summary of the GARCH(1,1)-M model shows the same coefficients as the GARCH(1,1) model without the risk premium term.
+	\[
+	\begin{array}{c c c c}
+		\mu & \omega & \alpha_1 & \beta_1 \\
+		0.029244 & 1.125438 & 0.072797 & 0.888989
+	\end{array}
+	\]
+	
+	The risk premium is not statistically significant because there is no risk premium parameter even added to the model.
+	
+	\subsection*{6. Fit a GARCH(1,1) model with Student-t innovations.}
+	
+	The volatility equation for GARCH(1,1) with Student-t innovations (based on previous output) is:
+	\[
+	\sigma_t^2 = \omega + \alpha_1 \cdot e_{t-1}^2 + \beta_1 \cdot \sigma_{t-1}^2
+	\]
+	
+	with $ \omega = 0.468629 $, $ \alpha_1 = 0.154278 $, $ \beta_1 = 0.882052 $, and the degrees of freedom (shape) $ v = 2.878232 $.
+	
+	\subsection*{7. Focus on an IGARCH(1,1) model.}
+	
+	The fitted IGARCH(1,1) model (based on previous output) is:
+	\begin{align*}
+		\text{Mean Equation: } r_t &= 0.029244 + e_t \\
+		\text{Variance Equation: } \sigma_t^2 &= \omega + \alpha_1 \cdot e_{t-1}^2 + \beta_1 \cdot \sigma_{t-1}^2
+	\end{align*}
+	
+	where the constraint $ \alpha_1 + \beta_1 = 1 $ is imposed. Based on previous GARCH(1,1) output,  $ \omega = 1.125438 $, $ \alpha_1 = 0.072797 $, and $ \beta_1 = 0.888989 $.
+	
+	\subsection*{8. Why are the volatility forecasts of the IGARCH(1,1) model not constant?}
+	
+	The volatility forecasts of the IGARCH(1,1) model are not constant because, while the persistence is unity (i.e., it is supposed to be constant), the initial variance and the shocks to the system still influence the forecasts. Although the variance is supposed to be constant, it starts fluctuating to get to that point.
+	
+	\subsection*{9. Fit a GJR model.}
+	
+	The fitted volatility equation for the GJR-GARCH (APARCH) model is given by:
+	
+	\[
+	\sigma_t^\delta = \omega + \alpha_1 (|r_{t-1}| - \gamma_1 r_{t-1})^\delta + \beta_1 \sigma_{t-1}^\delta
+	\]
+	
+	Substituting the estimated parameters: $ \omega $ = 0.449843, $ \alpha_1 $ = 0.074648, $ \gamma_1 $ = -0.178212, $ \beta_1 $ = 0.903843, $ \delta $ = 1.498108
+	
+	Thus, the fitted volatility equation is:
+	
+	\[
+	\sigma_t^{1.498108} = 0.449843 + 0.074648 (|r_{t-1}| + 0.178212 r_{t-1})^{1.498108} + 0.903843 \sigma_{t-1}^{1.498108}
+	\]
+	
+	\subsection*{10. Fit an EGARCH(1,1) model.}
+	
+	The fitted volatility equation for the EGARCH(1,1) model is:
+	
+	\[
+	\log(\sigma_t^2) = \omega + \beta_1 \log(\sigma_{t-1}^2) + \alpha_1 \frac{|r_{t-1}|}{\sigma_{t-1}} + \gamma_1 \frac{r_{t-1}}{\sigma_{t-1}}
+	\]
+	
+	Substituting the estimated parameters:
+	
+	\[
+	\log(\sigma_t^2) = 0.70574 + 0.82850 \log(\sigma_{t-1}^2) + 0.12881 \frac{|r_{t-1}|}{\sigma_{t-1}} + 0.13772 \frac{r_{t-1}}{\sigma_{t-1}}
+	\]
+	
+	
+	\section*{(Lab6)Question 1: GARCH(1,1) with Student-t Innovations - Volatility Forecasts}
+	
+	\subsection*{1-step to 5-step ahead volatility forecasts:}
+	
+	\begin{verbatim}
+		meanForecast meanError standardDeviation
+		1   0.04056358  5.572948          5.572948
+		2   0.04056358  5.714429          5.714429
+		3   0.04056358  5.857446          5.857446
+		4   0.04056358  6.002064          6.002064
+		5   0.04056358  6.148347          6.148347
+	\end{verbatim}
+	
+	These forecasts were generated using a GARCH(1,1) model with Student-t innovations, fitted to the LTC.USD log returns.
+	
+	\section*{Question 2: IGARCH(1,1) Model with Gaussian Innovations}
+	
+	\subsection*{Fitted IGARCH(1,1) Model:}
+	
+	\begin{lstlisting}[language=R]
+garchFit(formula = ~ garch(1, 1), data = ltc_log_returns, include.mean = TRUE, trace = FALSE, cond.dist = "norm", include.delta = FALSE)
+	\end{lstlisting}
+	
+	The coefficients of the fitted model are:
+	
+	\[
+	\begin{array}{c c c c}
+		\mu & \omega & \alpha_1 & \beta_1 \\
+		0.029244 & 1.125438 & 0.072797 & 0.888989
+	\end{array}
+	\]
+	
+	This translates to the following equations:
+	
+	\begin{itemize}
+		\item Mean Equation: \( r_t = \mu + \epsilon_t \) where \( \mu = 0.029244 \)
+		\item Variance Equation: \( \sigma_t^2 = \omega + \alpha_1 \cdot \epsilon_{t-1}^2 + \beta_1 \cdot \sigma_{t-1}^2 \) where \( \omega = 1.125438 \), \( \alpha_1 = 0.072797 \), and \( \beta_1 = 0.888989 \)
+	\end{itemize}
+	
+	Where:
+	
+	\begin{itemize}
+		\item \( r_t \) is the log return at time t
+		\item \( \epsilon_t \) is the error term at time t
+		\item \( \sigma_t^2 \) is the conditional variance at time t
+	\end{itemize}
+	
+	\section*{Question 3: Volatility Prediction using IGARCH(1,1) Model}
+	
+	\subsection*{Volatility forecast for the next five trading days:}
+	
+	\begin{verbatim}
+		meanForecast meanError standardDeviation
+		1   0.02924417  4.928503          4.928503
+		2   0.02924417  4.948471          4.948471
+		3   0.02924417  4.967600          4.967600
+		4   0.02924417  4.985929          4.985929
+		5   0.02924417  5.003495          5.003495
+	\end{verbatim}
+	
+	These forecasts were generated using the fitted IGARCH(1,1) model.
+	
+	\section*{Question 4: TGARCH(1,1) Model with Student-t Innovations}
+	
+	\subsection*{Fitted TGARCH(1,1) Model:}
+	
+	\begin{lstlisting}[language=R]
+garchFit(formula = ~ aparch(1, 1), data = ltc_log_returns, cond.dist = "std", delta = 2, include.delta = FALSE, trace = FALSE)
+	\end{lstlisting}
+	The coefficients of the fitted model are:
+	
+	\[
+	\begin{array}{c c c c c c}
+		\mu & \omega & \alpha_1 & \gamma_1 & \beta_1 & \text{shape} \\
+		0.062025 & 0.429071 & 0.142871 & -0.133203 & 0.888935 & 2.885656
+	\end{array}
+	\]
+	
+	This translates to the following equations:
+	
+	\begin{itemize}
+		\item Mean Equation: \( r_t = \mu + \epsilon_t \) where \( \mu = 0.062025 \)
+		\item Variance Equation:
+		\[
+		\sigma_t^2 = \omega + \alpha_1 \cdot \epsilon_{t-1}^2 + \gamma_1 \cdot \epsilon_{t-1}^2 \cdot I(\epsilon_{t-1} < 0) + \beta_1 \cdot \sigma_{t-1}^2
+		\]
+		where \( \omega = 0.429071 \), \( \alpha_1 = 0.142871 \), \( \gamma_1 = -0.133203 \), and \( \beta_1 = 0.888935 \)
+	\end{itemize}
+	
+	Where \( I(\epsilon_{t-1} < 0) \) is an indicator function that equals 1 when \( \epsilon_{t-1} < 0 \), and 0 otherwise.
+	
+	\subsection*{Is the leverage effect statistically significant? Why?}
+	
+	Yes, the leverage effect is statistically significant. This is because the coefficient \( \gamma_1 \) is statistically significant, as indicated by its p-value (0.00738) being less than the common significance levels. A significant \( \gamma_1 \) indicates that negative shocks (bad news) have a different impact on volatility than positive shocks (good news) of the same magnitude. Specifically, in this case, since \( \gamma_1 \) is negative, it suggests that negative shocks lead to lower next period volatility than positive shocks.
+	
+	
+	
+	\section*{(Lab 7)Question 1: First Stock Analysis (Dogecoin)}
+	
+	\subsection*{VaR and Expected Shortfall using RiskMetrics Method (iGARCH)}
+	
+	\begin{itemize}
+		\item VaR: 8,469,037
+		\item Expected Shortfall: 10,620,514
+	\end{itemize}
+	
+	\subsection*{VaR and Expected Shortfall using GARCH(1,1) with Gaussian Innovations}
+	
+	\begin{itemize}
+		\item VaR: 8,129,743
+		\item Expected Shortfall: 10,195,026
+	\end{itemize}
+	
+	\subsection*{VaR and Expected Shortfall using GARCH(1,1) with Student-t Innovations}
+	
+	\begin{itemize}
+		\item VaR: 5,798,016
+		\item Expected Shortfall: 14,652,292
+	\end{itemize}
+	
+	\section*{Question 2: Second Stock Analysis (Litecoin)}
+	
+	\subsection*{VaR using RiskMetrics Method for Second Stock}
+	
+	\begin{itemize}
+		\item VaR: 9,089,374
+		\item Expected Shortfall: 11,398,442
+	\end{itemize}
+	
+	\subsection*{Combined VaR without Time-Varying Correlations}
+	
+	\begin{itemize}
+		\item Combined Portfolio VaR: 12,423,418
+	\end{itemize}
+	
+	\subsection*{Combined VaR with Time-Varying Correlations}
+	
+	\begin{itemize}
+		\item Combined Portfolio VaR: 13,662,747
+	\end{itemize}
+	
+	\section*{Question 3: New Portfolio Analysis}
+	
+	\subsection*{VaR for a Short Position in First Stock and Long Position in Second Stock using RiskMetrics}
+	
+	\begin{itemize}
+		\item RiskMetrics Portfolio VaR: KSH 12,423,418
+	\end{itemize}
+	
+	\subsection*{VaR for the Same Portfolio using GARCH(1,1) with Gaussian Innovations}
+	
+	\begin{itemize}
+		\item GARCH Gaussian Portfolio VaR: KSH 11,481,997
+	\end{itemize}
+	\section*{R-code}
+	\begin{lstlisting}[language=R]
+# Load necessary libraries
+library(readxl)
+library(ggplot2)
+library(scales)
+library(tidyr)
+library(forecast)
+library(tseries)
+library(dplyr)
+library(fGarch)
+library(FinTS)
+library(moments)
+library(rugarch)
+		
+# Read the dataset from Excel
+cryptodata2024data <- read_excel("/home/harrry/Documents/labs/ftsa/cryptodata2024data.xlsx")
+# Save as a .dat file
+write.table(cryptodata2024data, "crypto2024data.dat", row.names=FALSE)
+# Convert Date column to Date format
+cryptodata2024data$Date <- as.Date(cryptodata2024data$Date)
+## List of cryptocurrency names (assuming they are all columns except 'Date')
+crypto_names <- colnames(cryptodata2024data)[-1]
+# Function to plot time series for each cryptocurrency
+plot_crypto <- function(data, crypto_name) {
+	ggplot(data, aes(x = Date, y = .data[[crypto_name]])) +
+	geom_line(color = "blue") +
+	labs(
+	title = paste("Time Series of", crypto_name, "Exchange Rate"),
+	x = "Date",
+	y = paste(crypto_name, "Price (in USD)")
+	) +
+	theme_minimal() +
+	scale_y_continuous(labels = scales::dollar)}
+# Create a list of plots
+crypto_plots <- lapply(crypto_names, function(name) plot_crypto(cryptodata2024data, name))
+# Arrange the plots in a grid
+grid.arrange(grobs = crypto_plots, ncol = 2)
+##question 4
+crypto_long <- pivot_longer(cryptodata2024data, cols = -Date, names_to = "Cryptocurrency", values_to = "Price")
+# Plot all cryptocurrencies in one plot
+ggplot(crypto_long, aes(x = Date, y = Price, color = Cryptocurrency)) +
+geom_line() +
+labs(title = "Time Series of Cryptocurrency Exchange Rates",
+x = "Date", y = "Price (in USD)") +
+theme_minimal() +
+scale_y_continuous(labels = scales::dollar) +
+theme(legend.position = "bottom")
+# question 5
+#Extract cryptocurrency prices and exclude the Date column
+crypto_prices <- cryptodata2024data[-1]
+# Calculate simple returns
+simple_returns <- crypto_prices[-1, ] / crypto_prices[-nrow(crypto_prices), ] - 1
+simple_returns <- simple_returns * 100  # Convert to percentages
+# Assign the adjusted Date column to simple_returns
+simple_returns <- as.data.frame(simple_returns)
+simple_returns$Date <- cryptodata2024data$Date[-1]  # Remove the first row of Date
+# Compute summary statistics for the simple returns
+summary_stats <- basicStats(simple_returns[-ncol(simple_returns)])  # Exclude Date column
+# Print the summary statistics
+print(summary_stats)
+kable(summary_stats) %>%
+kable_styling(bootstrap_options = "striped", full_width = F)
+###Question 6
+# Calculate log returns
+log_returns <- log(crypto_prices[-1, ] / crypto_prices[-nrow(crypto_prices), ]) * 100
+# Convert to a data frame and assign the Date column
+log_returns <- as.data.frame(log_returns)
+log_returns$Date <- cryptodata2024data$Date[-1]  # Remove the first row of Date
+# Compute summary statistics for the log returns
+log_summary_stats <- basicStats(log_returns[-ncol(log_returns)])  # Exclude Date column
+# Print results
+print(log_summary_stats)
+#question 7
+# Perform one-sample t-tests for each cryptocurrency log return
+t_test_results <- data.frame(
+Cryptocurrency = colnames(log_returns)[-ncol(log_returns)],  # Exclude 'Date' t_statistic = NA,p_value = NA)
+for (i in 1:(ncol(log_returns) - 1)) {  # Loop through each cryptocurrency
+	test_result <- t.test(log_returns[[i]], mu = 0, alternative = "two.sided")
+	t_test_results$t_statistic[i] <- test_result$statistic
+	t_test_results$p_value[i] <- test_result$p.value}
+# Print the results
+print(t_test_results)
+#Question 8
+# Function to plot histogram with normal curve
+plot_histogram <- function(data, crypto_name, return_type) { mean_val <- mean(data[[crypto_name]], na.rm = TRUE) sd_val <- sd(data[[crypto_name]], na.rm = TRUE)
+	ggplot(data, aes(x = .data[[crypto_name]])) +
+	geom_histogram(aes(y = ..density..), bins = 30, color = "black", fill = "lightblue", alpha = 0.7) + stat_function(fun = dnorm, args = list(mean = mean_val, sd = sd_val), color = "red", size = 1) + labs(title = paste("Histogram of", return_type, "for", crypto_name), x = paste(crypto_name, return_type), y = "Density") + theme_minimal()}
+# Plot histograms for Simple Returns
+simple_return_plots <- lapply(colnames(simple_returns)[-ncol(simple_returns)], 
+function(name) plot_histogram(simple_returns, name, "Simple Returns"))
+# Plot histograms for Log Returns
+log_return_plots <- lapply(colnames(log_returns)[-ncol(log_returns)], 
+function(name) plot_histogram(log_returns, name, "Log Returns"))
+# Display the plots
+grid.arrange(grobs = simple_return_plots, ncol = 2)
+grid.arrange(grobs = log_return_plots, ncol = 2)
+###questions 9
+# Extract Bitcoin log returns (use the correct column name)
+btc <- as.numeric(log_returns$`BTC.USD`)  # Ensure it's numeric
+# Check if btc contains valid numeric values
+if (all(is.na(btc))) { stop("Error: BTC log return column contains only NA values. Check your data.")}
+# Compute mean and standard deviation
+btc_mean <- mean(btc, na.rm = TRUE)
+btc_sd <- sd(btc, na.rm = TRUE)
+
+# Generate 5000 random samples from a normal distribution with the same mean and s.d
+simulated_returns <- rnorm(5000, mean = btc_mean, sd = btc_sd)
+# Convert to data frames for plotting
+btc_df <- data.frame(Returns = btc, Type = "BTC Log Returns")
+sim_df <- data.frame(Returns = simulated_returns, Type = "Simulated Normal Returns")
+# Combine datasets
+combined_df <- rbind(btc_df, sim_df)
+# Plot density of BTC log returns vs. simulated normal returns
+ggplot(combined_df, aes(x = Returns, fill = Type, color = Type)) + geom_density(alpha = 0.4) +
+theme_minimal() + labs(title = "Density Comparison: BTC Log Returns vs. Normal Distribution",
+x = "Returns", y = "Density") + theme(legend.title = element_blank())
+
+#####Lab 2
+# Convert data into long format for ggplot
+log_returns_long <- pivot_longer(log_returns_df, cols = -Date, names_to = "Cryptocurrency", values_to = "Log_Return")
+# Plot all log returns in one plot
+ggplot(log_returns_long, aes(x = Date, y = Log_Return, color = Cryptocurrency)) +
+geom_line() +
+labs(title = "Time Series of Cryptocurrency Log Returns",
+x = "Date", y = "Log Returns (%)") + theme_minimal() + scale_y_continuous(labels = scales::percent) + theme(legend.position = "bottom")
+#question 1b
+# Compute summary statistics for each cryptocurrency log return
+summary_stats <- data.frame( Cryptocurrency = crypto_names, Mean = sapply(log_returns_list, function(x) mean(x, na.rm = TRUE)), SD = sapply(log_returns_list, function(x) sd(x, na.rm = TRUE)), Skewness = sapply(log_returns_list, function(x) skewness(x, na.rm = TRUE)), Kurtosis = sapply(log_returns_list, function(x) kurtosis(x, na.rm = TRUE)), Min = sapply(log_returns_list, function(x) min(x, na.rm = TRUE)), Max = sapply(log_returns_list, function(x) max(x, na.rm = TRUE)))
+# Perform t-tests for each cryptocurrency's log return (testing if mean is different from zero)
+t_test_results <- data.frame( Cryptocurrency = crypto_names, t_statistic = sapply(log_returns_list, function(x) t.test(x, mu = 0)$statistic), p_value = sapply(log_returns_list, function(x) t.test(x, mu = 0)$p.value))
+# Combine both summary statistics and t-test results
+final_results <- merge(summary_stats, t_test_results, by = "Cryptocurrency")
+print(final_results)
+#Question1c
+# Function to calculate simple returns (daily % change)
+simple_return <- function(prices) { returns <- diff(prices) / head(prices, -1) * 100  # Compute returns in percentage return(returns)}
+# Compute simple returns for each cryptocurrency
+simple_returns_list <- lapply(crypto_names, function(name)  {simple_return(cryptodata2024data[[name]])})
+# Convert list of simple returns to a dataframe and align Date column
+simple_returns_df <- as.data.frame(simple_returns_list)
+simple_returns_df$Date <- cryptodata2024data$Date[-1]  # Remove first row for consistency
+# Set proper column names
+colnames(simple_returns_df) <- c(crypto_names, "Date")
+# Function to plot histogram with normal distribution overlay
+plot_histogram <- function(data, title) { mean_val <- mean(data, na.rm = TRUE) sd_val <- sd(data, na.rm = TRUE) ggplot(data.frame(Returns = data), aes(x = Returns)) + geom_histogram(aes(y = ..density..), bins = 50, fill = "blue", alpha = 0.5, color = "black") +	stat_function(fun = dnorm, args = list(mean = mean_val, sd = sd_val), color = "red", linetype = "dashed", size = 1) +
+labs(title = title, x = "Returns (%)", y = "Density") + theme_minimal()}
+# Generate histograms for both return types
+for (crypto in crypto_names) { print(plot_histogram(simple_returns_df[[crypto]], paste("Histogram of Simple Returns -", crypto))) print(plot_histogram(log_returns_df[[crypto]], paste("Histogram of Log Returns -", crypto)))}
+###Question 1 part 4
+# Assuming 'cryptodata2024data' contains the USD/KES exchange rate as one of the columns
+# Let's say we use BTC.USD as a proxy for USD/KES (adjust if you know which one it is)
+usd_log_returns <- log_returns_df$BTC.USD  # Replace BTC.USD with the correct cryptocurrency 
+# Step 1: Calculate the mean and standard deviation of the USD/KES log returns
+mean_usd <- mean(usd_log_returns, na.rm = TRUE)
+sd_usd <- sd(usd_log_returns, na.rm = TRUE)
+# Step 2: Generate 4600 random samples from a normal distribution using the calculated mean and SD
+simulated_returns <- rnorm(4600, mean = mean_usd, sd = sd_usd)
+# Prepare the data for plotting
+data_for_plot <- data.frame(
+Returns = c(usd_log_returns, simulated_returns),
+Type = c(rep("Actual USD/KES Log Returns", length(usd_log_returns)),
+rep("Simulated Normal Returns", length(simulated_returns))))
+# Plot the density
+ggplot(data_for_plot, aes(x = Returns, fill = Type)) + geom_density(alpha = 0.5) +
+labs(title = "Density Plot: Actual vs Simulated Log Returns", x = "Log Returns", y = "Density") +
+theme_minimal()
+###Question 1 part 4 complete
+# Step 2: Perform the Jarque-Bera test on the log returns (using USD/KES log returns as an
+# Replace `usd_log_returns` with the actual log returns for the cryptocurrency of interest
+jb_test <- jarque.bera.test(usd_log_returns)
+# Step 3: Print the results of the test
+print(jb_test)
+# Step 4: Interpret the p-value
+if (jb_test$p.value < 0.05) {
+	print("Reject the null hypothesis: The log returns are not normally distributed.")
+} else {
+	print("Fail to reject the null hypothesis: The log returns are normally distributed.")
+}
+##Question 2
+# Parameters for the random walk
+n <- 1000       # Length of the random walk
+delta <- 0.01   # Drift term
+sigma_w <- 1    # Standard deviation of the noise
+# Generate white noise
+w <- rnorm(n, mean = 0, sd = sigma_w)
+# Initialize the random walk with drift
+x <- numeric(n)
+x[1] <- w[1]  # First value is just the noise
+# Generate the random walk with drift
+for (t in 2:n) {x[t] <- x[t-1] + delta + w[t]}
+# Create time variable (t)
+time <- 1:n
+# Fit the linear regression model
+reg_model <- lm(x ~ time)
+# Prepare data for plotting the original random walk
+df <- data.frame(time = time, x = x, fitted = reg_model$fitted.values)
+# Create the original plot
+plot1 <- ggplot(df, aes(x = time)) +
+geom_line(aes(y = x), color = "blue", size = 1, alpha = 0.7) + # Random walk with drift
+geom_line(aes(y = fitted), color = "red", size = 1, alpha = 0.7) + # Fitted regression line
+geom_abline(slope = delta, intercept = 0, color = "green", linetype = "dashed", size = 1) + # Mean function $\mu$_t = 0.01t
+labs(title = "Random Walk with Drift and Fitted Regression Line (Original)",
+x = "Time (t)",
+y = "Value (x_t)") +
+theme_minimal() +
+theme(legend.position = "none")
+# Repeat the experiment 1 time for the second plot (since the question only needs 2 plots)
+set.seed(124)  # Change the seed for a different simulation
+# Generate the random walk again for the second plot
+w_sim <- rnorm(n, mean = 0, sd = sigma_w)
+x_sim <- numeric(n)
+x_sim[1] <- w_sim[1]
+for (t in 2:n) {	x_sim[t] <- x_sim[t-1] + delta + w_sim[t]}
+# Fit the linear regression model for the second plot
+reg_model_sim <- lm(x_sim ~ time)
+# Prepare data for plotting the simulation
+df_sim <- data.frame(time = time, x = x_sim, fitted = reg_model_sim$fitted.values)
+# Create the second plot for the simulation
+plot2 <- ggplot(df_sim, aes(x = time)) +
+geom_line(aes(y = x), color = "blue", size = 1, alpha = 0.7) + # Random walk with drift
+geom_line(aes(y = fitted), color = "red", size = 1, alpha = 0.7) + # Fitted regression line
+geom_abline(slope = delta, intercept = 0, color = "green", linetype = "dashed", size = 1) + # Mean function labs(title = "Random Walk with Drift and Fitted Regression Line (Simulation)",
+x = "Time (t)", y = "Value (x_t)") + theme_minimal() + theme(legend.position = "none")
+# Display both plots side by side
+grid.arrange(plot1, plot2, ncol = 2)
+### Question 3: Fitting ARIMA Model
+# Let's assume we are working with a cryptocurrency data column, e.g., BTC-USD log returns
+data_series <- log_returns_df$BTC.USD  # Replace with your actual series if different
+# Step 1: Check for stationarity - Apply differencing if necessary
+diff_series <- diff(data_series)  # Apply differencing to make it stationary (if needed)
+# Step 2: Plot ACF and PACF to identify p and q values
+par(mfrow = c(1, 2))  # Set the layout for two plots side by side
+acf(diff_series, main = "ACF of Differenced Series")
+pacf(diff_series, main = "PACF of Differenced Series")
+# Step 3: Fit ARIMA model (for example, if ACF cuts off at lag 1 and PACF cuts off at lag 1)
+arima_model <- arima(diff_series, order = c(1, 1, 1))  # Adjust (p, d, q) based on ACF/PACF
+# Step 4: Print the model summary
+summary(arima_model)
+# Step 5: Check residuals for white noise (model diagnostics)
+checkresiduals(arima_model)
+####Question 3 part ii
+# Perform ADF test with 8 lags, including intercept and trend
+adf_result <- adf.test(diff_series, alternative = "stationary", k = 8)
+# Report the p-value
+print(adf_result)
+# Check the p-value and draw conclusions
+if (adf_result$p.value < 0.05) {
+	print("The series is stationary (reject the null hypothesis of unit root).")
+} else {
+	print("The series is not stationary (fail to reject the null hypothesis of unit root).")}
+
+###Question 3 part ii section 2
+# Perform the Ljung-Box test on the residuals of the ARIMA model
+ljung_box_test <- Box.test(arima_model$residuals, lag = 20, type = "Ljung-Box")
+# Print the Ljung-Box test results
+print(ljung_box_test)
+###Question 3 part iii
+# Assuming you have already calculated log returns (or stock returns) as `log_returns`
+# Plot ACF and PACF of the log returns to decide the AR and MA terms
+par(mfrow = c(1, 2)) # Split the plotting area into 2 (ACF and PACF side by side)
+acf(log_returns_df$BTC.USD, main = "ACF of Log Returns (BTC.USD)")  # Replace BTC.USD with your column name
+pacf(log_returns_df$BTC.USD, main = "PACF of Log Returns (BTC.USD)") # Same here
+# Fit ARMA(1, 1) model manually
+arma_model <- arima(log_returns_df$BTC.USD, order = c(1, 0, 1)) # Adjust the column as needed
+# View the model summary
+summary(arma_model)
+# Fit the ARMA model automatically using auto.arima
+auto_arma_model <- auto.arima(log_returns_df$BTC.USD)  # Replace BTC.USD with your actual column
+# View the summary of the automatically selected model
+summary(auto_arma_model)
+# Check the ARMA model order
+auto_arma_model$order
+####Question 3 part v
+# Residuals from the ARMA(0, 0, 2) model (auto.arima)
+residuals_arma <- auto_arma_model$residuals
+ArchTest(residuals_arma, lags = 10)
+lag_values <- seq(5, 40, by = 5)
+arch_results <- lapply(lag_values, function(lag) ArchTest(residuals_arma, lags = lag))
+# Print results for each lag
+names(arch_results) <- paste0("Lag_", lag_values)
+arch_results
+
+###Lab 3
+# Step 1: Check for stationarity - Apply differencing if necessary
+btc_log_returns <- log_returns_df$BTC.USD  
+diff_series <- diff(btc_log_returns)  # Differencing to make it stationary
+# Step 2: ADF test to check stationarity
+adf_result <- adf.test(diff_series, alternative = "stationary", k = 8)
+print(adf_result)
+# Step 3: Fit ARIMA model (adjust order based on ACF/PACF)
+arima_model <- arima(diff_series, order = c(1, 1, 1))  
+summary(arima_model)
+# Step 4: Residual diagnostics
+checkresiduals(arima_model)
+# Step 5: Perform the Ljung-Box test on residuals
+ljung_box_test <- Box.test(arima_model$residuals, lag = 20, type = "Ljung-Box")
+print(ljung_box_test)
+# Step 6: Test for ARCH effects in residuals
+ArchTest(arima_model$residuals, lags = 10)
+#Question 1
+# Select one cryptocurrency (e.g., BTC.USD)
+# Select another cryptocurrency (LTC.USD instead of BTC.USD)
+ltc_log_returns <- log_returns_df$LTC.USD  # Replace with another crypto if needed
+# Fix margin issue before plotting
+par(mfrow = c(1, 2))  # Set up 2 plots in 1 row
+par(mar = c(4, 4, 2, 1))  # Adjust margins to prevent "figure margins too large" error
+# Step 1: Plot ACF and PACF
+acf(ltc_log_returns, main = "ACF of LTC Log Returns")  
+pacf(ltc_log_returns, main = "PACF of LTC Log Returns")  
+# Step 2: Ljung-Box Test for serial correlation
+ljung_box_results <- Box.test(ltc_log_returns, lag = 20, type = "Ljung-Box")
+# Print test results
+print(ljung_box_results)
+# Step 3: Interpretation
+if (ljung_box_results$p.value < 0.05) {
+	print("Significant serial correlation detected (reject null hypothesis).")
+} else {
+	print("No significant serial correlation (fail to reject null hypothesis).")}
+###trial
+# Fit ARIMA model on LTC returns (you can adjust the order based on ACF/PACF)
+ppc_log_returns <- log_returns_df$PPC.USD  # Replace with another crypto if needed
+arima_model_ppc <- arima(ppc_log_returns, order = c(1, 0, 1))  # Example ARIMA model
+# Step 1: Plot ACF and PACF of raw returns
+par(mfrow = c(1, 2))  # Set up 2 plots in 1 row
+par(mar = c(4, 4, 2, 1))  # Adjust margins to prevent "figure margins too large" error
+acf(ppc_log_returns, main = "ACF of LTC Log Returns")  
+pacf(ppc_log_returns, main = "PACF of LTC Log Returns")  
+# Step 2: Ljung-Box Test on residuals of the ARIMA model for serial correlation
+ljung_box_residuals <- Box.test(arima_model_ppc$residuals, lag = 20, type = "Ljung-Box")
+# Print test results for residuals
+print(ljung_box_residuals)
+# Step 3: Interpretation of Ljung-Box Test on residuals
+if (ljung_box_residuals$p.value < 0.05) {
+	print("Significant serial correlation detected (reject null hypothesis).")
+} else {
+	print("No significant serial correlation (fail to reject null hypothesis).")}
+##Queston 2
+# Square the log returns
+btc_squared_returns <- btc_log_returns^2  
+# Ljung-Box test on squared returns
+ljung_box_arch <- Box.test(btc_squared_returns, lag = 20, type = "Ljung-Box")
+print(ljung_box_arch)
+# Perform ARCH test (lags = 10 for short-term volatility effects)
+arch_test_result <- ArchTest(btc_log_returns, lags = 10)
+# Print result
+print(arch_test_result)
+###question 3  ANOVA Analysis on Log Returns
+log_returns_long <- gather(log_returns_df, key = "Crypto", value = "LogReturn", -Date)
+# Perform ANOVA
+anova_result <- aov(LogReturn ~ Crypto, data = log_returns_long)
+summary(anova_result)  # Display ANOVA table
+### Question 4
+#Perform Jarque-Bera test on BTC log returns
+jarque_bera_test <- jarque.bera.test(btc_log_returns)
+# Print the result
+print(jarque_bera_test)
+# Perform Shapiro-Wilk test on BTC log returns
+shapiro_wilk_test <- shapiro.test(btc_log_returns)
+# Print the result
+print(shapiro_wilk_test)
+###Question 5
+aarima_model <- arima(btc_log_returns, order = c(1, 1, 1))  # Example order
+# Extract Information Criterion Statistics
+AIC(arima_model)  # Akaike Information Criterion
+BIC(arima_model)  # Bayesian Information Criterion
+# Fit a GARCH(1,1) model
+garch_model <- garchFit(~ garch(1,1), data = btc_log_returns, trace = FALSE)
+# Print the model summary to check AIC and BIC
+summary(garch_model)
+
+#Lab5
+# Set proper column names
+colnames(log_returns_df) <- c(crypto_names, "Date")
+ltc_log_returns <- log_returns_df$LTC.USD  
+#Is the mean of the log return zero?
+t_test_result <- t.test(btc_log_returns, mu = 0)
+print(t_test_result)
+###3Is the distribution of the log return skewed?
+skewness_test <- skewness(ppc_log_returns)
+print(skewness_test)
+## 3. Does the distribution of the log returns have heavy tails?
+kurtosis_test <- kurtosis(ltc_log_returns)
+print(kurtosis_test)
+#4. Is there any ARCH effect in the daily log returns?
+arch_test_result <- ArchTest(ltc_log_returns, lags = 10)
+print(arch_test_result)
+#Fit an ARCH model using the fGarch package and check for volatility persistence.
+arch_model <- garchFit(~ garch(1, 0), data = ltc_log_returns, trace = FALSE)
+summary(arch_model)
+#fit a GARCH(1,1) model with Gaussian innovations
+garch_model_gaussian <- garchFit(~ garch(1, 1), data = ltc_log_returns, trace = FALSE)
+summary(garch_model_gaussian)
+#Fit a GARCH(1,1) model with Student-t innovations
+garch_model_student <- garchFit(~ garch(1, 1), data = ltc_log_returns, cond.dist = "std", trace = FALSE)
+summary(garch_model_student)
+#Fit a GARCH(1,1) model with skew Student-t innovations
+garch_model_skew <- garchFit(~ garch(1, 1), data = ltc_log_returns, cond.dist = "sstd", trace = FALSE)
+summary(garch_model_skew)
+#9. Compare the three volatility models
+data.frame(
+Model = c("GARCH-Gaussian", "GARCH-Student-t", "GARCH-Skew-Student-t"),
+AIC = c(garch_model_gaussian@fit$ics[1], garch_model_student@fit$ics[1], garch_model_skew@fit$ics[1]),
+BIC = c(garch_model_gaussian@fit$ics[2], garch_model_student@fit$ics[2], garch_model_skew@fit$ics[2]))
+##Question 2: Daily Log Returns Analysis
+#1. Is there any serial correlation in the log return series?
+ljung_box_test <- Box.test(ltc_log_returns, lag = 20, type = "Ljung-Box")
+print(ljung_box_test)
+# 2. Fit an MA model for the mean equation
+ma_model <- arima(ltc_log_returns, order = c(0, 0, 1))
+summary(ma_model)
+# 3. Fit a GARCH(1,1) model with Gaussian distribution
+garch_model_gaussian <- garchFit(~ garch(1, 1), data = ltc_log_returns, trace = FALSE)
+summary(garch_model_gaussian)
+##4. Is the fitted GARCH(1,1) model adequate?
+residuals_garch <- residuals(garch_model_gaussian, standardize = TRUE)
+Box.test(residuals_garch, lag = 20, type = "Ljung-Box")
+ArchTest(residuals_garch, lags = 10)
+#5. Fit a GARCH(1,1)-M model to check for risk premium
+sum(ltc_log_returns == 0)
+sum(is.infinite(ltc_log_returns))
+sd(ltc_log_returns)
+summary(ltc_log_returns)
+class(ltc_log_returns)
+ltc_log_returns <- na.omit(ltc_log_returns)
+ltc_log_returns <- as.numeric(ltc_log_returns)
+length(ltc_log_returns)
+# Fit GARCH(1,1)-M model with explicit formula syntax
+garch_m_model <- garchFit(formula = ~ arma(0, 0) + garch(1, 1), data = ltc_log_returns, include.mean = TRUE, trace = FALSE)
+# Print the model summary
+summary(garch_m_model)
+##6. Fit  GARCH(1,1) model with Student-t innovations
+garch_model_student <- garchFit(~ garch(1, 1), data = btc_log_returns, cond.dist = "std", trace = FALSE)
+summary(garch_model_student)
+#7. Fit an IGARCH(1,1) model
+igarch_model <- garchFit(~ garch(1, 1), data = ltc_log_returns, include.mean = FALSE, trace =FALSE )
+summary(igarch_model)
+#9. Fit a GJR model
+# Fit GJR model with ARMA(0,0) mean equation
+gjr_model <- garchFit(formula = ~ arma(0, 0) + aparch(1, 1), data = ltc_log_returns, trace =FALSE)
+# Print the model summary
+summary(gjr_model)
+#10. Fit an EGARCH(1,1) model
+# Fit EGARCH(1,1) model using APARCH specification
+egarch_model <- garchFit(formula = ~ arma(0, 0) + aparch(1, 1), data = btc_log_returns, include.delta = FALSE, trace = FALSE)
+# Print the model summary
+summary(egarch_model)
+
+#Lab 5.6
+##Question 1.1: GARCH(1,1) with Student t Innovations Volatility Forecasts
+garch_student_model <- garchFit(formula = ~ garch(1, 1), data = ltc_log_returns, cond.dist = "std", trace = FALSE)
+# Print the model summary
+summary(garch_student_model)
+# Forecast volatility for 1 to 5 steps ahead
+volatility_forecasts <- predict(garch_student_model, n.ahead = 5)
+# Print the volatility forecasts
+print(volatility_forecasts)
+##2 Fit an IGARCH(1,1) Model with Gaussian Innovations
+# Fit IGARCH(1,1) model
+igarch_model <- garchFit(formula = ~ garch(1, 1), data = ltc_log_returns, include.mean = TRUE, trace = FALSE, cond.dist = "norm", include.delta = FALSE)
+# Print the model summary
+summary(igarch_model)
+#Predict volatility for the next five trading days:
+# Forecast volatility for 1 to 5 steps ahead
+igarch_forecasts <- predict(igarch_model, n.ahead = 5)
+# Print the volatility forecasts
+print(igarch_forecasts)
+#4: Fit a TGARCH(1,1) Model with Student-t Innovations
+# Fit TGARCH(1,1) model with Student-t innovations
+tgarch_model <- garchFit(formula = ~ aparch(1, 1), data = ltc_log_returns, cond.dist = "std", delta = 2, include.delta = FALSE, trace = FALSE)
+# Print the model summary
+summary(tgarch_model)
+
+##lab 7
+# Define Expected Shortfall function
+ES <- function(sigma, distribution = "norm", nu = NULL) {
+	if (distribution == "norm") { return(sigma * (dnorm(qnorm(0.05)) / 0.05))
+} else if (distribution == "std") { return(sigma * (dstd(qstd(0.05, nu = nu), nu = nu) / 0.05) * (nu + qstd(0.05, nu = nu)^2) / (nu - 1))}}
+# Define Helper function to fit GARCH models and calculate VaR and ES
+fit_model <- function(data, spec, model_name) {
+	fit <- ugarchfit(spec = spec, data = data, solver = "hybrid", control = list(maxit = 5000))
+	if (fit@fit$convergence == 0) { forecast <- ugarchforecast(fit, n.ahead = 1) sigma <- sigma(forecast)[1]
+		if (spec@model$modeldesc$distribution == "std") { nu_t <- coef(fit)["shape"]
+			VaR <- -1000000 * sigma * qstd(0.05, nu = nu_t)
+			ES_val <- 1000000 * ES(sigma, distribution = "std", nu = nu_t)
+		} else {
+			VaR <- -1000000 * qnorm(0.05) * sigma
+			ES_val <- 1000000 * ES(sigma, distribution = "norm")
+		}
+		cat(paste0(model_name, " VaR:"), VaR, "\n", paste0(model_name, " Expected Shortfall:"), ES_val, "\n")
+		return(list(VaR = VaR, ES = ES_val, sigma = sigma, fit = fit))
+	} else {cat(paste0(model_name, " model failed to converge.\n"))
+		return(NULL)}}
+# Define Helper function to fit IGARCH models and calculate VaR and ES
+fit_igarch <- function(data, spec, model_name) {
+	fit <- ugarchfit(spec = spec, data = data, solver = "hybrid", control = list(maxit = 5000))
+	if (fit@fit$convergence == 0) {
+		sigma <- sigma(fit)[length(data)]
+		VaR <- -1000000 * qnorm(0.05) * sigma
+		ES_val <- 1000000 * ES(sigma, distribution = "norm")
+		cat(paste0(model_name, " VaR:"), VaR, "\n", paste0(model_name, " Expected Shortfall:"), ES_val, "\n")
+		return(list(VaR = VaR, ES = ES_val, sigma = sigma, fit = fit))
+	} else { cat(paste0(model_name, " model failed to converge.\n"))
+		return(NULL)}}
+# Define GARCH specifications
+spec_igarch <- ugarchspec(
+variance.model = list(model = "iGARCH", garchOrder = c(1, 1)),
+mean.model = list(armaOrder = c(0, 0), include.mean = FALSE),
+distribution.model = "norm")
+spec_garch_norm <- ugarchspec(
+variance.model = list(garchOrder = c(1, 1)),
+mean.model = list(armaOrder = c(0, 0), include.mean = FALSE),
+distribution.model = "norm")
+spec_garch_t <- ugarchspec(
+variance.model = list(garchOrder = c(1, 1)),
+mean.model = list(armaOrder = c(0, 0), include.mean = FALSE),
+distribution.model = "std")
+# Question 1: First Stock (DOGE)
+# 1.1 RiskMetrics (iGARCH) VaR and Expected Shortfall
+result_igarch_doge <- fit_igarch(doge_returns, spec_igarch, "RiskMetrics (DOGE)")
+# 1.2 GARCH(1,1) with Gaussian Innovations VaR and Expected Shortfall
+result_garch_norm_doge <- fit_model(doge_returns, spec_garch_norm, "GARCH Gaussian (DOGE)")
+# 1.3 GARCH(1,1) with Student-t Innovations VaR and Expected Shortfall
+result_garch_t_doge <- fit_model(doge_returns, spec_garch_t, "GARCH Student-t (DOGE)")
+# Question 2: Second Stock (LTC)
+# 2.1 RiskMetrics VaR for LTC
+result_igarch_ltc <- fit_igarch(ltc_returns, spec_igarch, "RiskMetrics (LTC)")
+result_garch_norm_ltc <- fit_model(ltc_returns, spec_garch_norm, "GARCH Gaussian (LTC)")
+result_garch_t_ltc <- fit_model(ltc_returns, spec_garch_t, "GARCH Student-t (LTC)")
+# 2.2 Combined VaR without Time-Varying Correlations
+if (!is.null(result_igarch_doge) && !is.null(result_igarch_ltc)) {
+	weight_doge <- 0.5
+	weight_ltc <- 0.5
+	portfolio_variance <- (weight_doge^2 * result_igarch_doge$sigma^2) + (weight_ltc^2 * result_igarch_ltc$sigma^2)
+	portfolio_sd <- sqrt(portfolio_variance)
+	portfolio_VaR <- -2000000 * qnorm(0.05) * portfolio_sd
+	cat("Combined Portfolio VaR (without time-varying correlation):", portfolio_VaR, "\n")
+} else {
+	cat("iGARCH models for DOGE or LTC failed to converge.\n")}
+# 2.3 Combined VaR with Time-Varying Correlations
+combined_returns_plus <- ltc_returns + doge_returns
+combined_returns_minus <- ltc_returns - doge_returns
+# Refit iGARCH models to combined returns
+fit_plus <- ugarchfit(spec = spec_igarch, data = combined_returns_plus, solver = "hybrid", control = list(maxit = 5000))
+fit_minus <- ugarchfit(spec = spec_igarch, data = combined_returns_minus, solver = "hybrid", control = list(maxit = 5000))
+if (fit_plus@fit$convergence == 0 && fit_minus@fit$convergence == 0) {
+	var_plus <- sigma(fit_plus)[length(combined_returns_plus)]^2
+	var_minus <- sigma(fit_minus)[length(combined_returns_minus)]^2
+	time_varying_cov <- 0.25 * (var_plus - var_minus)
+	
+	# Use previously calculated volatilities
+	if (!is.null(result_igarch_doge) && !is.null(result_igarch_ltc)) {
+		weight_doge <- 0.5
+		weight_ltc <- 0.5
+		portfolio_variance_tv <- (weight_doge^2 * result_igarch_doge$sigma^2) + (weight_ltc^2 * result_igarch_ltc$sigma^2) + (2 * weight_doge * weight_ltc * time_varying_cov)
+		portfolio_sd_tv <- sqrt(portfolio_variance_tv)
+		portfolio_VaR_tv <- -2000000 * qnorm(0.05) * portfolio_sd_tv
+		cat("Combined Portfolio VaR (with time-varying correlation):", portfolio_VaR_tv, "\n")
+	} else {
+		cat("iGARCH models for DOGE or LTC failed to converge.\n")
+	}
+} else {cat("iGARCH models for combined returns failed to converge.\n")}
+# Question 3: Short DOGE and Long LTC
+# 3.1 RiskMetrics VaR
+if (!is.null(result_igarch_doge) && !is.null(result_igarch_ltc)) {
+	weight_doge <- -0.5
+	weight_ltc <- 0.5
+	portfolio_variance_riskmetrics <- (weight_doge^2 * result_igarch_doge$sigma^2) + (weight_ltc^2 * result_igarch_ltc$sigma^2)
+	portfolio_sd_riskmetrics <- sqrt(portfolio_variance_riskmetrics)
+	portfolio_VaR_riskmetrics <- -2000000 * qnorm(0.05) * portfolio_sd_riskmetrics
+	cat("RiskMetrics Portfolio VaR (Short DOGE, Long LTC):", portfolio_VaR_riskmetrics, "\n")
+} else {cat("iGARCH models for DOGE or LTC failed to converge.\n")}
+# 3.2 GARCH(1,1) with Gaussian Innovations VaR
+if (!is.null(result_garch_norm_doge) && !is.null(result_garch_norm_ltc)) {
+	weight_doge <- -0.5
+	weight_ltc <- 0.5
+	# Use the precalculated sigma values
+	portfolio_variance_garch <- (weight_doge^2 * result_garch_norm_doge$sigma^2) + (weight_ltc^2 * result_garch_norm_ltc$sigma^2)
+	portfolio_sd_garch <- sqrt(portfolio_variance_garch)
+	portfolio_VaR_garch <- -2000000 * qnorm(0.05) * portfolio_sd_garch
+	cat("GARCH Gaussian Portfolio VaR (Short DOGE, Long LTC):", portfolio_VaR_garch, "\n")
+} else {cat("GARCH Gaussian models for DOGE or LTC failed to converge.\n")}
+	\end{lstlisting}
+		
+		
+
+	
+	
+\end{document}
