@@ -23,6 +23,7 @@
 \contentsline {section}{\numberline {3.2}Generalized Linear Models}{15}{section.32}%
 \contentsline {subsection}{\numberline {3.2.1}Components of Generalized Linear Models}{16}{subsection.34}%
 \contentsline {subsection}{\numberline {3.2.2}The Exponential Family of Distribution}{17}{subsection.38}%
+\contentsline {subsection}{\numberline {3.2.3}Tweedie Generalized Linear Model}{18}{subsection.46}%
 \contentsline {section}{\numberline {3.3}Parameter Estimation of the Fitted Model}{22}{section.62}%
 \contentsline {section}{\numberline {3.4}Selecting the most Fitting Distribution}{23}{section.68}%
 \contentsline {subsection}{\numberline {3.4.1}Alkaike Information Criterion}{23}{subsection.69}%

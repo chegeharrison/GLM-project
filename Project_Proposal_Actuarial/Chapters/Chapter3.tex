@@ -84,25 +84,25 @@ Equating equation (3.2.9) to zero, we get the mean:
 \begin{equation}
 	E(y) = b'(\theta)
 \end{equation}
-\subsubsection*{Tweedie distribution}
-The Tweedie distribution is a special case of the exponential dispersion model (EDM) and is often used as the distribution for generalized linear models. In probability theory and statistics, the Tweedie distribution is a family of probability distributions that includes the purely continuous normal, gamma, and inverse Gaussian distributions, the purely discrete scalar Poisson distribution, and the class of compound Poisson-gamma distributions that have positive mass at zero but are otherwise continuous.  It is characterized as an EDM with a power parameter $ p $ that determines the relationship between the mean ($\mu$) and the variance of the distribution, expressed as Var($ x $)=$ \phi \mu^{p} $, where $\phi$ is the dispersion parameter. The power parameter $ p $ dictates the specific subclass of distributions within the Tweedie family; for instance, $ p $ = 0 corresponds to the Normal distribution, $ p $ = 1 to the Poisson distribution, $ 1 < $ p $ < 2 $ to the compound Poisson-Gamma distribution (especially relevant for modeling pure premium), $ p $ = 2 to the Gamma distribution, and $ p $ = 3 to the Inverse Gaussian distribution. Given that it is a composite distribution, a random variable $ X $ can be described as:
-
-\noindent Composite Distribution:
+\subsection{Tweedie Generalized Linear Model}
+The Tweedie Generalized Linear Model (GLM) extends the classical GLM framework to accommodate the unique structure of insurance claims data, which often exhibit a large proportion of zeros (no claims) and positively skewed continuous outcomes (claim amounts). In this model, the response variable $Y$ (aggregate claim amount) is assumed to follow a Tweedie distribution, parameterized by the mean $\mu$, dispersion parameter $\phi$, and power parameter $p$. When $1 < p < 2$, the Tweedie distribution exhibits a compound Poisson-Gamma structure, aligning naturally with the collective risk model in insurance. Specifically, the total claim amount $Y$ can be represented as:
 \begin{equation}
-	X=
+	Y =
 	\begin{cases}
-		0 & \text{M=0}\\
-		\sum_{i=1}^{M}C_i & \text{M$ > $0}
+		0 & \text{if } N = 0 \\
+		\sum_{i=1}^{N} Z_i & \text{if } N > 0
 	\end{cases}
 \end{equation}
-where $M \sim \text{Poisson}(\lambda)$ and $C_i \sim \text{Gamma}(n, \zeta)$, $M$ independently of $C_i$
+where $N \sim \text{Poisson}(\lambda)$ denotes the claim frequency and $Z_i \sim \text{Gamma}(\alpha, \beta)$ represents the individual claim severity, with $N$ independent of $\{Z_i\}$.
+The Tweedie GLM links the mean response to covariates $\mathbf{X}$ via a log-link function $ \log(\mu) = \mathbf{X} \boldsymbol{\beta} $ and models the variance as $ \mathrm{Var}(Y) = \phi \mu^p $ which captures the overdispersion commonly observed in insurance data.
 
-
-\noindent Probability Density Function (PDF):
+The probability density function (PDF) of the Tweedie distribution does not have a closed-form in general, but can be expressed as:
 \begin{equation}
-	f(x | \mu, \phi,p) = \alpha(x, \phi,p) \cdot exp \left[ \frac{1}{\phi} \left( x\cdot\frac{\mu^{1-p}}{1-p} - \frac{\mu^{2-p}}{2-p} \right) \right]
+	f(y | \mu, \phi,p) = \alpha(y, \phi,p) \cdot exp \left[ \frac{1}{\phi} \left( y\cdot\frac{\mu^{1-p}}{1-p} - \frac{\mu^{2-p}}{2-p} \right) \right]
 \end{equation}
-where $\alpha(x, \phi, p)$ is a normalisation constant to ensure that this is a valid probability density function.
+where $\alpha(y, \phi, p)$ is a normalization constant.
+
+This modeling approach is particularly advantageous for auto insurance claims, as it enables simultaneous modeling of claim frequency and severity in a unified framework, improving predictive accuracy and interpretability over traditional methods that treat these components separately.
 
 \begin{table}[h]
 	\centering
@@ -122,7 +122,6 @@ where $\alpha(x, \phi, p)$ is a normalisation constant to ensure that this is a 
 
 \subsubsection*{The Normal Distribution within the Tweedie Family}
 As part of the Tweedie family of distributions, the normal distribution is a special case when the power parameter $p$ is equal to 0. It is a purely continuous distribution characterized by its mean ($\mu$) and variance ($\sigma^2$). While the Tweedie distribution is often used for claim frequency and severity, it's essential to understand that the normal distribution, a fundamental distribution in statistics, can be expressed within the Tweedie EDM framework.
-
 The normal distribution arises when $p = 0$ in the Tweedie EDM. In this case, the variance function V($\mu$) is equal to 1, and the mean is $\mu$.
 
 The PDF can be expressed as:
@@ -135,7 +134,7 @@ Where $\mu$ is the mean and $\sigma$ is the standard deviation.
 
 \subsubsection*{The Gamma Distribution within the Tweedie Family}
 
-The Gamma distribution is a continuous probability distribution that models right-skewed data, making it suitable for modeling claim severity in insurance contexts. It is a two-parameter family of continuous probability distributions and a member of the exponential family. As a part of the Tweedie family of distributions, the Gamma distribution is a special case that arises when the power parameter $p$ is equal to 2.
+The Gamma distribution is a continuous probability distribution that models right-skewed data, making it suitable for modeling claim severity in insurance contexts. It is a two-parameter family of continuous probability distributions and a member of the exponential family. As a part of the Tweedie family of distributions, the the Gamma distribution arises as a special case when the power parameter $p$ is equal to 2.
 
 The probability density function (PDF) of the Gamma distribution is given by:
 
@@ -143,15 +142,7 @@ The probability density function (PDF) of the Gamma distribution is given by:
 	f(y; \lambda, \alpha) = \frac{\lambda^\alpha}{\Gamma(\alpha)} y^{\alpha-1} \exp(-\lambda y), \quad \lambda > 0, \alpha > 0, y > 0
 \end{equation}
 
-where $\lambda$ is the rate parameter and $\alpha$ is the shape parameter. In this parameterization, the mean is given by:
-
-\begin{equation}
-	E(Y) = \frac{\alpha}{\lambda}
-\end{equation}
-
-Within the framework of the exponential family, the Gamma distribution has the following form: $\phi = \alpha$, $\theta = \frac{-\alpha}{\lambda}$, $a(\phi) = -1$, $b(\theta) = -\log(-\theta)$, and $c(y; \phi) = -\log\Gamma(\phi) + (\phi - 1)\log(y) - \phi\log(\lambda) - \lambda y$.
-
-While the Gamma distribution is useful for modeling claim severity on its own, it is especially relevant in the context of Tweedie GLMs because it forms a component of the compound Poisson-Gamma distribution (when $1 < p < 2$). In that case, a Tweedie distribution can be thought of as a combination of a Poisson distribution (modeling the number of claims) and a Gamma distribution (modeling the severity of each claim).
+where $\lambda$ is the rate parameter and $\alpha$ is the shape parameter. In this parameterization, the mean is given by $ E(Y) = \frac{\alpha}{\lambda} $. Within the framework of the exponential family, the Gamma distribution has the following form: $\phi = \alpha$, $\theta = \frac{-\alpha}{\lambda}$, $a(\phi) = -1$, $b(\theta) = -\log(-\theta)$, and $c(y; \phi) = -\log\Gamma(\phi) + (\phi - 1)\log(y) - \phi\log(\lambda) - \lambda y$. While the Gamma distribution is useful for modeling claim severity on its own, it is especially relevant in the context of Tweedie GLMs because it forms a component of the compound Poisson-Gamma distribution (when $1 < p < 2$). In that case, a Tweedie distribution can be thought of as a combination of a Poisson distribution (modeling the number of claims) and a Gamma distribution (modeling the severity of each claim).
 
 \subsubsection*{The Inverse Gaussian Distribution within the Tweedie Family}
 
