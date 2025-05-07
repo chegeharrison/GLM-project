@@ -3,7 +3,7 @@
 \lhead{Chapter 3. \emph{Methodology}} 
 %----------------------------------------------------------------------------------------
 \section{Introduction}
-This chapter present a detailed description of the the methodology. Section 3.2. looks at generalized linear models, the assumptions and fundamental concepts. Section 3.3 focuses on parameter estimation through the maximum likelihood estimation method, and 3.4 the selection of most fitting distribution using AIC and BIC methods. Section 3.5 is dedicated to model adequacy of the fitted model's goodness of fit, employing the $\chi^2$ goodness of fit method and Wald test. Section 3.6, focus on prediction using the fitted model and 3.7 the accuracy of the predicted claims where it covers the mean square error, mean absolute error and residual analysis. Lastly, section 3.8 gives the data source and a detailed description of the data.
+This chapter presents a detailed proposed description of the methodology. Section 3.2 discusses generalized linear models, including their assumptions, components of the generalized linear models, exponential family of distribution and introduces the Tweedie Generalized Linear Model in Section 3.2.3 and tweedie distributions family. Section 3.3 focuses on parameter estimation using the maximum likelihood estimation method. Section 3.4 addresses the selection of the most appropriate distribution through model selection criteria such as the Akaike Information Criterion (AIC) and the Bayesian Information Criterion (BIC). Section 3.5 evaluates the adequacy of the fitted model using goodness-of-fit measures, including the $\chi^2$ test and the Wald test. Section 3.6 covers prediction using the fitted model, while Section 3.7 evaluates the accuracy of predicted claims using metrics such as Mean Squared Error (MSE), Mean Absolute Error (MAE), and residual analysis. Lastly, Section 3.8 provides the data source and a detailed description of the dataset used in this study.
 \section{Generalized Linear Models}
 Generalized Linear Models (GLMs) provide a flexible framework for modeling
 response variables that do not necessarily follow a normal distribution. In this study, GLMs
@@ -22,20 +22,20 @@ The effectiveness of generalized linear models depends on specific assumptions t
 \subsection{Components of Generalized Linear Models}
 The general linear models are normally expressed as a function of 3 components namely, the random component, linear predictor and the link function.
 
-\subsubsection*{The Random Component}
+\subsubsection*{Random Component}
 The random component in a Generalized Linear Model specifies the probability distribution of the
 response variable, denoted by $ Y_i $ , which is often a member of the exponential family of distributions.
 The response variable is conditioned on $ X_i $s, which are the explanatory variables. The distribution of
 $ Y_i $ belongs to the exponential family, which means $ Y_i $ has a specific form.
 
-\subsubsection*{The Linear Predictor}
+\subsubsection*{Linear Predictor}
 The linear predictor is one of the three components of GLM, along with the link function and the probability distribution. The linear predictor is the quantity that merges the information about the independent variables into the model. It is a linear combination of the explanatory variables and the regression coefficients.
 \begin{equation}
 	\eta = \beta_0 + \beta_1 X_1 + \cdots + \beta_p X_p + \varepsilon
 \end{equation}
 The linear predictor is a linear combination of unknown parameters. It has a familiar structure as the linear model.
  
- \subsubsection*{The Link Function}
+ \subsubsection*{Link Function}
  The link function in a generalized linear model is a mathematical function that connects the linear predictor to the mean of the response variable.
  \begin{equation}
  	g(\mu) = \eta
@@ -272,7 +272,7 @@ The Bayesian Information Criterion (BIC) is another widely used criterion for mo
 	BIC = -2 \log(\hat{L}) + k \log(n)
 \end{equation}
 where $\hat{L}$ is the maximized value of the likelihood function for the model, $k$ is the number of parameters in the model, and $n$ is the sample size, which represents the number of observations in the data.
-\section{The Adequacy of the Fitted Model}
+\section{Adequacy of the Fitted Model}
 Model adequacy tests evaluate how well a model fits the data by measuring residuals. These tests assess the variation between predicted and observed values. This section outlines the Chi-squared goodness-of-fit test and the Wald test, which are employed to assess the model's adequacy. These tests were selected because they provide complementary perspectives on model fit and the significance of individual predictors, respectively. The hypotheses are:
 
 Under $ H_0 $: The model fits the data well, and there is no evidence of a lack of fit.
@@ -281,7 +281,7 @@ Under $ H_1 $: The model does not fit the data well, and there is evidence of a 
 
 
 
-\subsection{The Chi-Squared Goodness-of-Fit Test}
+\subsection{Chi-Squared Goodness-of-Fit Test}
 The chi-square goodness of fit test assesses how closely the observed data align with the fitted model. It serves as a statistical hypothesis test to ascertain if a variable conforms to a specified distribution.
 
 The test statistic is calculated as:
@@ -290,7 +290,7 @@ The test statistic is calculated as:
 \end{equation}
 
 where $O_i$ represents the observed values, and $E_i$ represents the expected values. Under $ H_0 $, the calculated test statistic approximately follows a $\chi^2$ distribution with $n-1$ degrees of freedom, denoted as $\chi^2_{(n-1)}$. If the calculated Chi-Squared statistic exceeds the critical value at a predetermined significance level, there is substantial evidence to reject the null hypothesis. This indicates a significant deviation between observed and expected values, suggesting that the model does not adequately fit the data.
-\subsection{The Wald Test}
+\subsection{Wald Test}
 The Wald test is a hypothesis test conducted on parameters obtained through maximum likelihood estimation, aiming to determine if the true input parameters possess the same likelihood as the estimated parameters.
 The hypotheses are:
 
@@ -320,9 +320,9 @@ The log-link function is used, so the predicted mean is given by:
 	\mu_i = \exp\left( \hat{\beta_0} + \sum_{j=1}^{p} \hat{\beta_j} X_{ij} \right)
 \end{equation}
 This predicted value $\mu_i$ corresponds to the expected aggregate claim cost (pure premium) for each policyholder. 
-\section{The Accuracy of Predicted Expected Aggregate Claim Costs}
+\section{Accuracy of Predicted Expected Aggregate Claim Costs}
 To assess the performance of the fitted Tweedie Generalized Linear Model, the accuracy of its predictions for the expected aggregate claim amount (pure premium) is evaluated. Since the Tweedie model jointly models both claim frequency and severity through its compound Poisson-Gamma structure, the predictive target is the expected total claim cost per policyholder, rather than frequency and severity as separate components. Model accuracy is assessed using multiple evaluation metrics including Mean Squared Error (MSE), Mean Absolute Error (MAE), and a residual analysis. Using multiple evaluation criteria provides a comprehensive assessment of model adequacy and robustness in predicting real-world insurance claims.
-\subsection{The Mean Square Error}
+\subsection{Mean Square Error}
 The Mean Squared Error (MSE) quantifies the degree of inaccuracies in statistical models by evaluating the average of the squared differences between observed and predicted values. It is alternatively referred to as the mean squared deviation. Ideally, the observed and predicted values should exhibit a high degree of proximity to each other. Mathematically, the Mean Squared Error is expressed as follows:
 \begin{equation}
 MSE = \frac{1}{n} \sum_{i=1}^{n} (Y_i - \hat{Y_i})^2
@@ -338,5 +338,5 @@ MAE is less sensitive to outliers compared to MSE, providing a more robust measu
 Residual analysis involves examining the differences between the observed and predicted values (residuals) to assess the model’s assumptions and identify potential issues. Common residual plots include residuals versus fitted values, which checks for heteroscedasticity (non-constant variance) and non-linear patterns, and normal Q-Q plots, which assess whether the residuals are normally distributed, a key assumption of many statistical models. Deviations from a random, normally distributed pattern in the residual plots indicate that the model’s assumptions are violated, and the model may need refinement.
 \section{Data Source and Description}
 
-The dataset used in this study was obtained from \url{https://www2.math.uconn.edu/~valdez/data.html}. This dataset comprises 100,000 policies, incorporating a blend of driver information, claims experience, classical risk variables, and telematics-related variables. The dataset includes a total of 24 variables including driving behavior, demographic factors,telematics and 2 response variables. The demographic factors include duration, insured driver's age, insured sex, vehicle age, marital status, car use, credit score, region, annual miles driven, years without claims, and territory. The telematics features include annualized percentage of time on the road, total miles driven, average percentage of driving during the week, average percentage of driving within 4 hours , average percentage of driving during weekdays, average percentage of driving during weekends, average percentage of driving during rush hours , mean number of days used per week , average number of sudden accelerations per 1000 miles, average number of sudden brakes per 1000 miles, and average number of turns per 1000 miles with intensity between 8 and 12. The two response (dependent) variables for this study are the number of claims and the aggregated amount of claims, while the remaining variables are independent variables used to predict these responses.
+The dataset used in this study was obtained from \url{https://www2.math.uconn.edu/~valdez/data.html}. It consists of 100,000 auto insurance policies and includes a comprehensive mix of driver characteristics, claims history, and telematics-based behavioral data. In total, the dataset contains 24 variables, comprising demographic attributes, telematics features, and two response variables. The demographic variables include policy duration, insured driver's age, sex, vehicle age, marital status, car use, credit score, geographic region, annual miles driven, years without claims, and territory. The telematics variables capture various aspects of driving behavior, such as the annualized percentage of time on the road, total miles driven, average percentage of driving during the week, within four hours, on weekdays, weekends, and during rush hours. They also include the mean number of active driving days per week, the average number of sudden accelerations and sudden brakes per 1,000 miles, and the average number of sharp turns per 1,000 miles with an intensity between 8 and 12. The two response (dependent) variables are the number of claims filed and the total aggregated amount of claims per policy. All other variables serve as independent predictors in modeling the frequency and severity of insurance claims.
 

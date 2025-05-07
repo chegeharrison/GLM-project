@@ -22,18 +22,18 @@
 \contentsline {section}{\numberline {3.1}Introduction}{13}{section.31}%
 \contentsline {section}{\numberline {3.2}Generalized Linear Models}{13}{section.32}%
 \contentsline {subsection}{\numberline {3.2.1}Components of Generalized Linear Models}{14}{subsection.34}%
-\contentsline {subsection}{\numberline {3.2.2}Exponential Family of Distribution}{14}{subsection.38}%
+\contentsline {subsection}{\numberline {3.2.2}Exponential Family of Distribution}{15}{subsection.38}%
 \contentsline {subsection}{\numberline {3.2.3}Tweedie Generalized Linear Model}{16}{subsection.46}%
 \contentsline {section}{\numberline {3.3}Parameter Estimation of the Fitted Tweedie Generalized Linear Model}{20}{section.62}%
 \contentsline {section}{\numberline {3.4}Selection of the Most Appropriate Distribution for Modeling Claims}{21}{section.68}%
 \contentsline {subsection}{\numberline {3.4.1}Alkaike Information Criterion}{21}{subsection.69}%
 \contentsline {subsection}{\numberline {3.4.2}Bayesian Information Criterion}{21}{subsection.71}%
-\contentsline {section}{\numberline {3.5}The Adequacy of the Fitted Model}{21}{section.73}%
-\contentsline {subsection}{\numberline {3.5.1}The Chi-Squared Goodness-of-Fit Test}{22}{subsection.74}%
-\contentsline {subsection}{\numberline {3.5.2}The Wald Test}{22}{subsection.76}%
+\contentsline {section}{\numberline {3.5}Adequacy of the Fitted Model}{21}{section.73}%
+\contentsline {subsection}{\numberline {3.5.1}Chi-Squared Goodness-of-Fit Test}{22}{subsection.74}%
+\contentsline {subsection}{\numberline {3.5.2}Wald Test}{22}{subsection.76}%
 \contentsline {section}{\numberline {3.6}Prediction of Aggregate Claim Costs Using the Fitted Tweedie Generalized Linear Model}{23}{section.78}%
-\contentsline {section}{\numberline {3.7}The Accuracy of Predicted Expected Aggregate Claim Costs}{23}{section.81}%
-\contentsline {subsection}{\numberline {3.7.1}The Mean Square Error}{24}{subsection.82}%
+\contentsline {section}{\numberline {3.7}Accuracy of Predicted Expected Aggregate Claim Costs}{23}{section.81}%
+\contentsline {subsection}{\numberline {3.7.1}Mean Square Error}{24}{subsection.82}%
 \contentsline {subsection}{\numberline {3.7.2}Mean Absolute Error}{24}{subsection.84}%
 \contentsline {subsection}{\numberline {3.7.3}Residual Analysis}{24}{subsection.86}%
 \contentsline {section}{\numberline {3.8}Data Source and Description}{25}{section.87}%
