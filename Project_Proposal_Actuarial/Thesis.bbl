@@ -46,53 +46,6 @@
     \field{year}{2024}
   \endentry
 
-  \entry{article}{article}{}
-    \name{author}{4}{}{%
-      {{hash=BJ}{%
-         family={Budhyanto},
-         familyi={B\bibinitperiod},
-         given={Johana},
-         giveni={J\bibinitperiod},
-      }}%
-      {{hash=SI}{%
-         family={Saputra},
-         familyi={S\bibinitperiod},
-         given={Ivanky},
-         giveni={I\bibinitperiod},
-      }}%
-      {{hash=MH}{%
-         family={Margaretha},
-         familyi={M\bibinitperiod},
-         given={Helena},
-         giveni={H\bibinitperiod},
-      }}%
-      {{hash=FV}{%
-         family={Ferry},
-         familyi={F\bibinitperiod},
-         given={Vincenttius},
-         giveni={V\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{BJ+1}
-    \strng{fullhash}{BJSIMHFV1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{labelyear}{2024}
-    \field{labeldatesource}{}
-    \field{sortinit}{B}
-    \field{sortinithash}{B}
-    \verb{doi}
-    \verb 10.12962/j27213862.v7i2.20447
-    \endverb
-    \field{pages}{2721\bibrangedash 3862}
-    \field{title}{Generalized Linear Mixed Models for Predicting Non-Life
-  Insurance Claims}
-    \field{volume}{7}
-    \field{journaltitle}{Inferensi}
-    \field{month}{07}
-    \field{year}{2024}
-  \endentry
-
   \entry{cheung2022glms}{article}{}
     \name{author}{3}{}{%
       {{hash=CWS}{%
@@ -206,49 +159,6 @@
     \field{year}{2021}
   \endentry
 
-  \entry{halder2022spatial}{inproceedings}{}
-    \name{author}{4}{}{%
-      {{hash=HA}{%
-         family={Halder},
-         familyi={H\bibinitperiod},
-         given={Aritra},
-         giveni={A\bibinitperiod},
-      }}%
-      {{hash=MS}{%
-         family={Mohammed},
-         familyi={M\bibinitperiod},
-         given={Shariq},
-         giveni={S\bibinitperiod},
-      }}%
-      {{hash=CK}{%
-         family={Chen},
-         familyi={C\bibinitperiod},
-         given={Kun},
-         giveni={K\bibinitperiod},
-      }}%
-      {{hash=DDK}{%
-         family={Dey},
-         familyi={D\bibinitperiod},
-         given={Dipak\bibnamedelima K},
-         giveni={D\bibinitperiod\bibinitdelim K\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{HA+1}
-    \strng{fullhash}{HAMSCKDDK1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{labelyear}{2022}
-    \field{labeldatesource}{}
-    \field{sortinit}{H}
-    \field{sortinithash}{H}
-    \field{booktitle}{Proceedings of International E-Conference on Mathematical
-  and Statistical Sciences: A Selcuk Meeting}
-    \field{title}{Spatial risk estimation in Tweedie double generalized linear
-  models}
-    \field{volume}{62}
-    \field{year}{2022}
-  \endentry
-
   \entry{jefersons2021practitioner}{article}{}
     \name{author}{3}{}{%
       {{hash=JT}{%
@@ -290,6 +200,34 @@
     \field{year}{2021}
   \endentry
 
+  \entry{kwizera2024determinants}{article}{}
+    \name{author}{1}{}{%
+      {{hash=KGSPA}{%
+         family={Kwizera},
+         familyi={K\bibinitperiod},
+         suffix={P.\bibnamedelima A.},
+         suffixi={P\bibinitperiod\bibinitdelim A\bibinitperiod},
+         given={Gakuru\bibnamedelima S.},
+         giveni={G\bibinitperiod\bibinitdelim S\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{KPAGS1}
+    \strng{fullhash}{KPAGS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2024}
+    \field{labeldatesource}{}
+    \field{sortinit}{K}
+    \field{sortinithash}{K}
+    \field{title}{Determinants of Claims in Motor Insurance in Rwanda}
+    \verb{url}
+    \verb https://www.ajol.info/index.php/BNRER/article/view/271367/256158
+    \endverb
+    \field{journaltitle}{Bahir Dar Natural Resources and Environment Research}
+    \field{year}{2024}
+    \warn{\item Invalid format of field 'month'}
+  \endentry
+
   \entry{liu2025telematics}{article}{}
     \name{author}{3}{}{%
       {{hash=LY}{%
@@ -329,6 +267,52 @@
     \field{volume}{29}
     \field{journaltitle}{North American Actuarial Journal}
     \field{year}{2025}
+  \endentry
+
+  \entry{peng2022advanced}{article}{}
+    \name{author}{4}{}{%
+      {{hash=PC}{%
+         family={Peng},
+         familyi={P\bibinitperiod},
+         given={Changgen},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=ZW}{%
+         family={Zhang},
+         familyi={Z\bibinitperiod},
+         given={Wei},
+         giveni={W\bibinitperiod},
+      }}%
+      {{hash=LX}{%
+         family={Liu},
+         familyi={L\bibinitperiod},
+         given={Xiaoqing},
+         giveni={X\bibinitperiod},
+      }}%
+      {{hash=WY}{%
+         family={Wang},
+         familyi={W\bibinitperiod},
+         given={Yujie},
+         giveni={Y\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {IEEE}%
+    }
+    \strng{namehash}{PC+1}
+    \strng{fullhash}{PCZWLXWY1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2022}
+    \field{labeldatesource}{}
+    \field{sortinit}{P}
+    \field{sortinithash}{P}
+    \field{pages}{123456\bibrangedash 123467}
+    \field{title}{Advanced Statistical Methods for Auto Insurance Claims
+  Prediction Using Tweedie GLMs}
+    \field{volume}{10}
+    \field{journaltitle}{IEEE Access}
+    \field{year}{2022}
   \endentry
 
   \entry{yin2024federated}{article}{}

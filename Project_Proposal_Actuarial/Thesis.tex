@@ -103,10 +103,8 @@ This is to certify that the project proposal entitled \textsl{\lq\ttitle\rq} sub
 {
  \textbf{AIC} & \textbf{A}kaike \textbf{I}nformation \textbf{C}riterion\\
  \textbf{BIC} & \textbf{B}ayesian \textbf{I}nformation \textbf{C}riterion\\
- \textbf{DGLMs} & \textbf{D}ouble \textbf{G}eneralized \textbf{L}inear \textbf{M}odels\\
  \textbf{EDM} & \textbf{E}xponential \textbf{D}ispersion \textbf{M}odel\\
  \textbf{GLMs} & \textbf{G}eneralized \textbf{L}inear \textbf{M}odels\\
- \textbf{GLMMs} & \textbf{G}eneralized \textbf{L}inear \textbf{M}ixed \textbf{M}odels\\
  \textbf{MAE} & \textbf{M}ean \textbf{A}bsolute \textbf{E}rror\\
  \textbf{MLE} & \textbf{M}aximum \textbf{L}ikelihood \textbf{E}stimator\\
  \textbf{MSE} & \textbf{M}ean \textbf{S}quared \textbf{E}rror\\
@@ -141,23 +139,23 @@ This is to certify that the project proposal entitled \textsl{\lq\ttitle\rq} sub
 	$f(y|\theta, \phi)$ & Probability mass function of the exponential family \\
 	$\theta$ & Canonical parameter \\
 	$\phi$ & Dispersion parameter \\
-	$a(\phi)$, $b(\theta)$, and $c(y, \phi)$ & Functions that define the specific distribution within the exponential family. \\
+	$a(\phi)$ & Function of the dispersion parameter in the exponential family \\
+	$b(\theta)$ & Cumulant function in the exponential family; defines mean and variance structure \\
+	$c(y, \phi)$ & Normalizing function in the exponential family density \\
 	$\alpha(x, \phi, p)$ & Normalisation constant to ensure a valid probability density function.\\
 	$l(\theta_i, \phi; y_i)$ & Log-likelihood function for an individual observation \\
 	$\mu_i$ & Expected value for the $i$-th observation \\
 	$E(\cdot)$ & Expectation operator \\
-	\text{var}$(\cdot)$ & Variance operator \\
-	$b'(\theta_i)$ & First derivative of $b(\theta_i)$ with respect to $\theta_i$ \\
-	$b''(\theta_i)$ & Second derivative of $b(\theta_i)$ with respect to $\theta_i$ \\ 
+	\text{var}$(\cdot)$ & Variance operator \\ 
 	$ \Gamma(\cdot) $ & \text{Gamma function (generalization of factorial for real and complex numbers)}\\
-	$\Gamma(n, \zeta)$ & Gamma function with parameters n and zeta \\
+	$\Gamma(\alpha, \beta)$ & Gamma function with parameters alpha and beta \\
 	$\sigma$ & Standard deviation \\
 	$\lambda$ & Rate parameter \\
 	}
 %\end{comment}
 \clearpage 
 \abstract{
-	Accurate prediction of auto insurance claims is essential for financial stability, pricing optimization, and equitable risk management within the insurance industry. Conventional actuarial models often prove inadequate due to their reliance on limited historical and demographic data, failing to capture the complexities of individual driving behaviors. To address this, our study propose to employ Tweedie Generalized Linear Models to enhance the accuracy of claim predictions. These models offer flexibility in accommodating diverse data types and distributional assumptions. Given the nature of auto insurance claims data, which often combines zero-inflated claim counts with continuous claim amounts, the Tweedie Generalized Linear Models framework is uniquely suited for simultaneously modeling both the frequency and severity of claims, a capability lacking in traditional methods. This study aims to select the random component from a spectrum of exponential family distributions within the Tweedie Generalized Linear Models framework, including Gamma, Poisson, and Normal distributions, coupled with appropriate link functions to model response variables effectively. To determine the most suitable model for claims prediction, various model selection methods, such as the Akaike Information Criterion and Bayesian Information Criterion, will be employed. The chosen model’s adequacy will be evaluated through statistical tests, including the chi-square and Wald tests, and predictive accuracy will be assessed using metrics such as the Mean Squared Error, Mean Absolute Error, and Residual analysis. The data was obtained from \url{https://www2.math.uconn.edu/~valdez/data.html}, comprises 100,000 policies with total of 24 variables, consisting of 11 traditional features, 11 aggregated telematics features and 2 response variables. The traditional features include duration, insured driver’s age, insured sex, vehicle age, marital status, car use, credit score, region, annual miles driven, years without claims, and territory while the telematics features include annualized percentage of time on the road, total miles driven, patterns of acceleration and braking, and other conventional and telematics measures. The two response variables are the number of claims and the aggregated amount of claims. The anticipated outcome of this research is the provision of more accurate and equitable claim predictions, enabling insurance providers to refine risk management practices and empowering policyholders to make well-informed decisions. Ultimately, this study aims to enhance sustainability within the auto insurance industry, benefiting all stakeholders.
+	Accurate prediction of auto insurance claims plays a critical role in supporting fair premium setting, effective risk management, and long-term financial stability in the insurance sector. However, the complexity of insurance claims data often characterized by a large number of zero claims and a few high-magnitude claim amounts poses a significant modeling challenge. This project aims to address this issue by developing a predictive framework that captures both the frequency and severity of claims within a unified statistical model. We propose the use of the Tweedie Generalized Linear Model (GLM), a member of the exponential dispersion family that is particularly well-suited for data where the response variable combines a discrete component (zero claims) with a continuous, positively skewed component (non-zero claim amounts). Unlike separate models that handle frequency and severity independently, the Tweedie GLM supports joint modeling, thereby improving estimation efficiency and interpretability. The modeling process involves identifying the optimal variance power parameter and appropriate link function, guided by model selection criteria such as the Akaike Information Criterion (AIC) and Bayesian Information Criterion (BIC). Further validation will be performed using chi-square and Wald tests for goodness-of-fit, and predictive performance will be assessed through metrics including Mean Squared Error (MSE), Mean Absolute Error (MAE), and residual analysis. The dataset employed in this research is obtained from https://www2.math.uconn.edu/~valdez/data.html, comprising 100,000 policies described by 24 variables, including driving behavior, demographic factors, and two response variables: claim count and total claim amount.
 }
 \mainmatter 
 \pagestyle{fancy}

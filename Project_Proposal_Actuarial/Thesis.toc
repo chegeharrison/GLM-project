@@ -10,34 +10,34 @@
 \contentsline {section}{\numberline {1.1}Introduction}{1}{section.15}%
 \contentsline {section}{\numberline {1.2}Background of the Study}{2}{section.16}%
 \contentsline {section}{\numberline {1.3}Statement of the Problem}{4}{section.17}%
-\contentsline {section}{\numberline {1.4}Justification of the Study}{5}{section.18}%
-\contentsline {section}{\numberline {1.5}Objectives of the Study}{6}{section.19}%
-\contentsline {subsection}{\numberline {1.5.1}General objective}{6}{subsection.20}%
-\contentsline {subsection}{\numberline {1.5.2}Specific objectives}{6}{subsection.21}%
-\contentsline {section}{\numberline {1.6}Significance of the Study}{6}{section.26}%
-\contentsline {chapter}{\numberline {2}Literature Review}{9}{chapter.27}%
-\contentsline {section}{\numberline {2.1}Introduction}{9}{section.28}%
-\contentsline {section}{\numberline {2.2}Empirical Review}{9}{section.29}%
-\contentsline {chapter}{\numberline {3}Methodology}{15}{chapter.30}%
-\contentsline {section}{\numberline {3.1}Introduction}{15}{section.31}%
-\contentsline {section}{\numberline {3.2}Generalized Linear Models}{15}{section.32}%
-\contentsline {subsection}{\numberline {3.2.1}Components of Generalized Linear Models}{16}{subsection.34}%
-\contentsline {subsection}{\numberline {3.2.2}The Exponential Family of Distribution}{17}{subsection.38}%
-\contentsline {subsection}{\numberline {3.2.3}Tweedie Generalized Linear Model}{18}{subsection.46}%
-\contentsline {section}{\numberline {3.3}Parameter Estimation of the Fitted Model}{22}{section.62}%
-\contentsline {section}{\numberline {3.4}Selecting the most Fitting Distribution}{23}{section.68}%
-\contentsline {subsection}{\numberline {3.4.1}Alkaike Information Criterion}{23}{subsection.69}%
-\contentsline {subsection}{\numberline {3.4.2}Bayesian Information Criterion}{23}{subsection.71}%
-\contentsline {section}{\numberline {3.5}The Adequacy of the Fitted Model}{23}{section.73}%
-\contentsline {subsection}{\numberline {3.5.1}The Chi-Squared Goodness-of-Fit Test}{24}{subsection.74}%
-\contentsline {subsection}{\numberline {3.5.2}The Wald Test}{24}{subsection.76}%
-\contentsline {section}{\numberline {3.6}Prediction using the Fitted Model}{25}{section.78}%
-\contentsline {section}{\numberline {3.7}The Accuracy of Predicted Claims}{25}{section.80}%
-\contentsline {subsection}{\numberline {3.7.1}The Mean Square Error}{25}{subsection.81}%
-\contentsline {subsection}{\numberline {3.7.2}Mean Absolute Error}{26}{subsection.83}%
-\contentsline {subsection}{\numberline {3.7.3}Residual Analysis}{26}{subsection.85}%
-\contentsline {section}{\numberline {3.8}Data Source and Description}{26}{section.86}%
-\contentsline {chapter}{References}{27}{dummy.87}%
-\contentsline {chapter}{\numberline {A}Appendix}{31}{appendix.89}%
-\contentsline {section}{\numberline {A.1}Proposed Budget}{31}{section.90}%
-\contentsline {section}{\numberline {A.2}Project Work Plan}{32}{section.92}%
+\contentsline {section}{\numberline {1.4}Justification of the Study}{4}{section.18}%
+\contentsline {section}{\numberline {1.5}Objectives of the Study}{5}{section.19}%
+\contentsline {subsection}{\numberline {1.5.1}General objective}{5}{subsection.20}%
+\contentsline {subsection}{\numberline {1.5.2}Specific objectives}{5}{subsection.21}%
+\contentsline {section}{\numberline {1.6}Significance of the Study}{5}{section.26}%
+\contentsline {chapter}{\numberline {2}Literature Review}{7}{chapter.27}%
+\contentsline {section}{\numberline {2.1}Introduction}{7}{section.28}%
+\contentsline {section}{\numberline {2.2}Empirical Review}{7}{section.29}%
+\contentsline {chapter}{\numberline {3}Methodology}{13}{chapter.30}%
+\contentsline {section}{\numberline {3.1}Introduction}{13}{section.31}%
+\contentsline {section}{\numberline {3.2}Generalized Linear Models}{13}{section.32}%
+\contentsline {subsection}{\numberline {3.2.1}Components of Generalized Linear Models}{14}{subsection.34}%
+\contentsline {subsection}{\numberline {3.2.2}Exponential Family of Distribution}{14}{subsection.38}%
+\contentsline {subsection}{\numberline {3.2.3}Tweedie Generalized Linear Model}{16}{subsection.46}%
+\contentsline {section}{\numberline {3.3}Parameter Estimation of the Fitted Tweedie Generalized Linear Model}{20}{section.62}%
+\contentsline {section}{\numberline {3.4}Selection of the Most Appropriate Distribution for Modeling Claims}{21}{section.68}%
+\contentsline {subsection}{\numberline {3.4.1}Alkaike Information Criterion}{21}{subsection.69}%
+\contentsline {subsection}{\numberline {3.4.2}Bayesian Information Criterion}{21}{subsection.71}%
+\contentsline {section}{\numberline {3.5}The Adequacy of the Fitted Model}{21}{section.73}%
+\contentsline {subsection}{\numberline {3.5.1}The Chi-Squared Goodness-of-Fit Test}{22}{subsection.74}%
+\contentsline {subsection}{\numberline {3.5.2}The Wald Test}{22}{subsection.76}%
+\contentsline {section}{\numberline {3.6}Prediction of Aggregate Claim Costs Using the Fitted Tweedie Generalized Linear Model}{23}{section.78}%
+\contentsline {section}{\numberline {3.7}The Accuracy of Predicted Expected Aggregate Claim Costs}{23}{section.81}%
+\contentsline {subsection}{\numberline {3.7.1}The Mean Square Error}{24}{subsection.82}%
+\contentsline {subsection}{\numberline {3.7.2}Mean Absolute Error}{24}{subsection.84}%
+\contentsline {subsection}{\numberline {3.7.3}Residual Analysis}{24}{subsection.86}%
+\contentsline {section}{\numberline {3.8}Data Source and Description}{25}{section.87}%
+\contentsline {chapter}{References}{25}{dummy.88}%
+\contentsline {chapter}{\numberline {A}Appendix}{29}{appendix.90}%
+\contentsline {section}{\numberline {A.1}Proposed Budget}{29}{section.91}%
+\contentsline {section}{\numberline {A.2}Project Work Plan}{30}{section.93}%
