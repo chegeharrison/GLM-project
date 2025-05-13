@@ -3,7 +3,7 @@
 \lhead{Chapter 3. \emph{Methodology}} 
 %----------------------------------------------------------------------------------------
 \section{Introduction}
-This chapter presents a detailed proposed description of the methodology. Section 3.2 discusses generalized linear models, including their assumptions, components of the generalized linear models, exponential family of distribution and introduces the Tweedie Generalized Linear Model in Section 3.2.3 and tweedie distributions family. Section 3.3 focuses on parameter estimation using the maximum likelihood estimation method. Section 3.4 addresses the selection of the most appropriate distribution through model selection criteria such as the Akaike Information Criterion (AIC) and the Bayesian Information Criterion (BIC). Section 3.5 evaluates the adequacy of the fitted model using goodness-of-fit measures, including the $\chi^2$ test and the Wald test. Section 3.6 covers prediction using the fitted model, while Section 3.7 evaluates the accuracy of predicted claims using metrics such as Mean Squared Error (MSE), Mean Absolute Error (MAE), and residual analysis. Lastly, Section 3.8 provides the data source and a detailed description of the dataset used in this study.
+This chapter presents a detailed proposed description of the methodology. Section 3.2 discusses generalized linear models, including their assumptions, components of the generalized linear models, exponential family of distribution and introduces the Tweedie Generalized Linear Model in Section 3.2.3 and tweedie distributions family. Section 3.3 focuses on parameter estimation using the maximum likelihood estimation method. Section 3.4 addresses the selection of the most appropriate distribution for modeling claims through selection criteria such as the Akaike Information Criterion (AIC) and the Bayesian Information Criterion (BIC). Section 3.5 evaluates the adequacy of the fitted model using Chi-Square goodness-of-fit $\chi^2$ test and the Wald test. Section 3.6 covers prediction of aggregate auto insurance claims using the fitted model, while Section 3.7 evaluates the accuracy of predicted claims using  Mean Squared Error (MSE). Lastly, Section 3.8 provides the data source and a detailed description of the dataset used in this study.
 \section{Generalized Linear Models}
 Generalized Linear Models (GLMs) provide a flexible framework for modeling
 response variables that do not necessarily follow a normal distribution. In this study, GLMs
@@ -224,36 +224,49 @@ The mean and variance of the Compound Poisson-Gamma distribution are:
 \section{Parameter Estimation of the Fitted Tweedie Generalized Linear Model}
 
 Parameter estimation involves calculating the most likely values of the parameters in the population, given the observed data. The parameters of a GLM are estimated using the maximum likelihood estimation (MLE) method. We aim to maximize the likelihood while estimating the parameters.
-
-The likelihood function can be written as:
-
+The likelihood function can be  written as 
 \begin{equation}
-	L(\theta, \phi) = \prod_{i=1}^{n} f_i(y_i; \theta, \phi)
+	L(\theta, \phi) = \prod_{i=1}^{n} f_i(\theta, \phi \mid y)
 \end{equation}
 
 The log-likelihood is given by:
 
 \begin{equation}
-	l(\beta, \phi) = \sum_{i=1}^{n} \left\{ \frac{y_i \theta_i - b(\theta_i)}{a(\phi)} + c(y_i, \phi) \right\}
+	l(\beta, \phi) = \sum_{i=1}^{n} \left( \frac{y_i \theta_i - b(\theta_i)}{a(\phi)} + c(y_i, \phi) \right)
 \end{equation}
 
-The maximum will be obtained by differentiating $l(\beta, \phi)$ with respect to $\beta_j$ and equating to zero:
+The maximum will be obtained by differentiating $l(\beta, \phi)$ with respect to $\beta_j$:
 
 \begin{equation}
 	\frac{\partial l(\beta, \phi)}{\partial \beta_j} = \sum_{i=1}^{n} \frac{\partial}{\partial \beta_j} \left\{ \frac{y_i \theta_i - b(\theta_i)}{a(\phi)} + c(y_i, \phi) \right\} = \sum_{i=1}^{n} \frac{1}{a(\phi)} \left[ y_i \frac{\partial \theta_i}{\partial \beta_j} - \frac{\partial b(\theta_i)}{\partial \beta_j} \right]
 \end{equation}
 
-Equating to zero to get the MLE:
+Differentiating equation (3.3.3) using the chain rule and equating to zero to get the MLE:
 
 \begin{equation}
-	\sum_{i=1}^{n} \left[ y_i \frac{\partial \theta_i}{\partial \beta_j} - \frac{\partial b(\theta_i)}{\partial \beta_j} \right] = 0
+	\frac{\partial l(\beta, \phi)}{\partial \beta_j} = \sum_{i=1}^{n} \frac{(y_i - \mu_i) x_{ij}}{a(\phi) b''(\theta_i) g'(\mu_i)}
 \end{equation}
 
-Taking the inverse of the derivative, $\frac{1}{\partial \theta_i/\partial \beta_j}$, and multiplying both sides:
+For parameters $\beta_j$, we assume:
 
 \begin{equation}
-	\hat{\beta_i} = \left( \sum_{i=1}^{n} y_i \frac{\partial \theta_i}{\partial \beta_i} \right) \left( \sum_{i=1}^{n} \frac{1}{\frac{\partial b(\theta_i)}{\partial \beta_i}} \right)
+	\phi_i = \frac{\phi}{a_i}
 \end{equation}
+
+where $\phi$ is a single dispersion parameter and $a_i$ are known prior weights. The estimating equations are then:
+
+\begin{equation}
+	\frac{\partial l(\beta, \phi)}{\partial \beta_j} = \sum_{i=1}^{n} a_i (y_i - \mu_i) V(\mu_i) x_{ij} g'(\mu_i) = 0
+\end{equation}
+
+which does not depend on $\phi$ (which may be unknown). A general method of solving score equations is the iterative algorithm Fisher's Method of Scoring (derived from a Taylor’s expansion of $s(\beta)$). In the $r$-th iteration, the new estimate $\beta^{(r+1)}$ is obtained from the previous estimate $\beta^{(r)}$ by:
+
+\begin{equation}
+	\beta^{(r+1)} = \beta^{(r)} + s(\beta^{(r)}) \mathbb{E} \left[ H(\beta^{(r)}) \right]^{-1}
+\end{equation}
+
+where $H$ is the Hessian matrix: the matrix of the second derivatives of the log-likelihood.
+
 
 
 
@@ -273,16 +286,19 @@ The Bayesian Information Criterion (BIC) is another widely used criterion for mo
 \end{equation}
 where $\hat{L}$ is the maximized value of the likelihood function for the model, $k$ is the number of parameters in the model, and $n$ is the sample size, which represents the number of observations in the data.
 \section{Adequacy of the Fitted Model}
-Model adequacy tests evaluate how well a model fits the data by measuring residuals. These tests assess the variation between predicted and observed values. This section outlines the Chi-squared goodness-of-fit test and the Wald test, which are employed to assess the model's adequacy. These tests were selected because they provide complementary perspectives on model fit and the significance of individual predictors, respectively. The hypotheses are:
-
-Under $ H_0 $: The model fits the data well, and there is no evidence of a lack of fit.
-
-Under $ H_1 $: The model does not fit the data well, and there is evidence of a lack of fit.
+Model adequacy tests evaluate how well a model fits the data by measuring residuals. These tests assess the variation between predicted and observed values. This section outlines the Chi-squared goodness-of-fit test and the Wald test, which are employed to assess the model's adequacy. These tests were selected because they provide complementary perspectives on model fit and the significance of individual predictors, respectively. 
 
 
 
 \subsection{Chi-Squared Goodness-of-Fit Test}
-The chi-square goodness of fit test assesses how closely the observed data align with the fitted model. It serves as a statistical hypothesis test to ascertain if a variable conforms to a specified distribution.
+The chi-square goodness of fit test assesses how closely the observed data align with the fitted model. It serves as a statistical hypothesis test to ascertain if a variable conforms to a specified distribution. The hypotheses are:
+\begin{equation}
+	\begin{aligned}
+		H_0 &: \text{The observed and expected values are identically distributed.} \\
+		H_1 &: \text{The observed and expected values are not identically distributed.}
+	\end{aligned}
+\end{equation}
+
 
 The test statistic is calculated as:
 \begin{equation}
@@ -294,16 +310,19 @@ where $O_i$ represents the observed values, and $E_i$ represents the expected va
 The Wald test is a hypothesis test conducted on parameters obtained through maximum likelihood estimation, aiming to determine if the true input parameters possess the same likelihood as the estimated parameters.
 The hypotheses are:
 
-$ H_0 $: $\beta_i = 0$
-
-$ H_1 $: $\beta_i \neq 0$
+\begin{equation}
+	\begin{aligned}
+		H_0 &: \beta_i = 0 \\
+		H_1 &: \beta_i \neq 0
+	\end{aligned}
+\end{equation}
 
 The Wald test statistic is:
 \begin{equation}
 WT = \frac{(\hat{\beta_i})^2}{var(\beta_i)}
 \end{equation}
-where $\hat{\beta_i}$ represents the maximum likelihood estimator. Under $ H_0 $, the calculated test statistic approximately follows a $\chi^2$ distribution. If the calculated test statistic exceeds the critical value at a predetermined significance level, there is sufficient evidence to reject the null hypothesis; otherwise, it is not rejected. If the null hypothesis is not rejected, it implies that removing the variable $\beta_i$ will not significantly impact the model’s fit.
-\section{Prediction of Aggregate Claim Costs Using the Fitted Tweedie Generalized Linear Model}
+where $\hat{\beta_i}$ represents the maximum likelihood estimator. Under $ H_0 $, the calculated test statistic approximately follows a $\chi^2_{(1)}$. distribution. If the calculated test statistic exceeds the critical value at a predetermined significance level, there is sufficient evidence to reject the null hypothesis; otherwise, it is not rejected. If the null hypothesis is not rejected, it implies that removing the variable $\beta_i$ will not significantly impact the model’s fit.
+\section{Prediction of Aggregate Auto Insurance Claims using the Fitted Tweedie Generalized Linear Model}
 The auto insurance dataset used in this study includes policyholder demographics, claims history, and telematics data. The goal is to predict the expected total claim cost per policyholder, denoted $Y_i$, using the Tweedie Generalized Linear Model (GLM). The response variable $Y_i$ represents the aggregate claim amount, which accounts for both the number of claims (frequency) and the size of each claim (severity). This aligns with the collective risk model, where:
 \[
 Y_i = \sum_{j=1}^{N_i} Z_j, \quad N_i \sim \text{Poisson}(\lambda_i), \quad Z_j \sim \text{Gamma}(\alpha, \beta)
@@ -320,22 +339,15 @@ The log-link function is used, so the predicted mean is given by:
 	\mu_i = \exp\left( \hat{\beta_0} + \sum_{j=1}^{p} \hat{\beta_j} X_{ij} \right)
 \end{equation}
 This predicted value $\mu_i$ corresponds to the expected aggregate claim cost (pure premium) for each policyholder. 
-\section{Accuracy of Predicted Expected Aggregate Claim Costs}
-To assess the performance of the fitted Tweedie Generalized Linear Model, the accuracy of its predictions for the expected aggregate claim amount (pure premium) is evaluated. Since the Tweedie model jointly models both claim frequency and severity through its compound Poisson-Gamma structure, the predictive target is the expected total claim cost per policyholder, rather than frequency and severity as separate components. Model accuracy is assessed using multiple evaluation metrics including Mean Squared Error (MSE), Mean Absolute Error (MAE), and a residual analysis. Using multiple evaluation criteria provides a comprehensive assessment of model adequacy and robustness in predicting real-world insurance claims.
+\section{The Accuracy of Predicted  Aggregate Auto Insurance Claims}
+To evaluate the performance of the fitted Tweedie Generalized Linear Model, this section assesses how accurately the model predicts the aggregate claim amount for each policyholder. Since the Tweedie distribution accommodates both claim frequency and severity within a single compound Poisson-Gamma framework, the model directly predicts the total expected claims. To quantify prediction performance, we employ the Mean Squared Error. This metric measures the average of the squared differences between actual and predicted claim amounts, providing insight into the model’s accuracy in estimating real-world insurance claims.
 \subsection{Mean Square Error}
 The Mean Squared Error (MSE) quantifies the degree of inaccuracies in statistical models by evaluating the average of the squared differences between observed and predicted values. It is alternatively referred to as the mean squared deviation. Ideally, the observed and predicted values should exhibit a high degree of proximity to each other. Mathematically, the Mean Squared Error is expressed as follows:
 \begin{equation}
 MSE = \frac{1}{n} \sum_{i=1}^{n} (Y_i - \hat{Y_i})^2
 \end{equation}
 The MSE measures how close the regression line is to a set of data points. A high MSE means that data points are spread out widely from their average, while a low MSE means that the data points are closely clustered around the average. A lower MSE is preferred because it signifies that our predictions are more accurate compared to a situation with a higher MSE. In the context of auto insurance claim frequency prediction, a lower MSE indicates that the model's predictions of the number of claims are closer to the actual observed claim frequencies, thus demonstrating better predictive accuracy.
-\subsection{Mean Absolute Error}
-The Mean Absolute Error (MAE) is a measure of the average absolute difference between the predicted and actual values. It is calculated as:
-\begin{equation}
-	MAE = \frac{1}{n} \sum_{i=1}^{n} |Y_i - \hat{Y_i}|
-\end{equation}
-MAE is less sensitive to outliers compared to MSE, providing a more robust measure of prediction accuracy. By not squaring the errors, MAE treats all errors equally, regardless of their magnitude. Both MSE and MAE provide different insights into the model's performance. MSE penalizes larger errors more heavily, making it useful when large deviations are particularly undesirable. MAE, on the other hand, provides a more balanced view of the average prediction error.
-\subsection{Residual Analysis}
-Residual analysis involves examining the differences between the observed and predicted values (residuals) to assess the model’s assumptions and identify potential issues. Common residual plots include residuals versus fitted values, which checks for heteroscedasticity (non-constant variance) and non-linear patterns, and normal Q-Q plots, which assess whether the residuals are normally distributed, a key assumption of many statistical models. Deviations from a random, normally distributed pattern in the residual plots indicate that the model’s assumptions are violated, and the model may need refinement.
+
 \section{Data Source and Description}
 
 The dataset used in this study was obtained from \url{https://www2.math.uconn.edu/~valdez/data.html}. It consists of 100,000 auto insurance policies and includes a comprehensive mix of driver characteristics, claims history, and telematics-based behavioral data. In total, the dataset contains 24 variables, comprising demographic attributes, telematics features, and two response variables. The demographic variables include policy duration, insured driver's age, sex, vehicle age, marital status, car use, credit score, geographic region, annual miles driven, years without claims, and territory. The telematics variables capture various aspects of driving behavior, such as the annualized percentage of time on the road, total miles driven, average percentage of driving during the week, within four hours, on weekdays, weekends, and during rush hours. They also include the mean number of active driving days per week, the average number of sudden accelerations and sudden brakes per 1,000 miles, and the average number of sharp turns per 1,000 miles with an intensity between 8 and 12. The two response (dependent) variables are the number of claims filed and the total aggregated amount of claims per policy. All other variables serve as independent predictors in modeling the frequency and severity of insurance claims.
