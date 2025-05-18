@@ -105,6 +105,7 @@ This is to certify that the project proposal entitled \textsl{\lq\ttitle\rq} sub
  \textbf{BIC} & \textbf{B}ayesian \textbf{I}nformation \textbf{C}riterion\\
  \textbf{EDM} & \textbf{E}xponential \textbf{D}ispersion \textbf{M}odel\\
  \textbf{GLMs} & \textbf{G}eneralized \textbf{L}inear \textbf{M}odels\\
+ \textbf{IRLS} & \textbf{I}teratively \textbf{L}east \textbf{S}quares\\
  \textbf{MAE} & \textbf{M}ean \textbf{A}bsolute \textbf{E}rror\\
  \textbf{MLE} & \textbf{M}aximum \textbf{L}ikelihood \textbf{E}stimator\\
  \textbf{MSE} & \textbf{M}ean \textbf{S}quared \textbf{E}rror\\
@@ -114,10 +115,7 @@ This is to certify that the project proposal entitled \textsl{\lq\ttitle\rq} sub
  \textbf{UBI} & \textbf{U}sage-\textbf{B}ased \textbf{I}nsurance\\
  \textbf{USA} & \textbf{U}nited \textbf{S}tates of \textbf{A}merica\\
  \textbf{WT} & \textbf{W}ald \textbf{T}est\\
- 
- 
- 
- 
+  
  
 }
 
@@ -155,7 +153,7 @@ This is to certify that the project proposal entitled \textsl{\lq\ttitle\rq} sub
 %\end{comment}
 \clearpage 
 \abstract{
-	Accurate prediction of auto insurance claims plays a critical role in supporting fair premium setting, effective risk management, and long-term financial stability in the insurance sector. However, the complexity of insurance claims data often characterized by a large number of zero claims and a few high-magnitude claim amounts poses a significant modeling challenge. This project aims to address this issue by developing a predictive framework that captures both the frequency and severity of claims within a unified statistical model. We propose the use of the Tweedie Generalized Linear Model (GLM), a member of the exponential dispersion family that is particularly well-suited for data where the response variable combines a discrete component (zero claims) with a continuous, positively skewed component (non-zero claim amounts). Unlike separate models that handle frequency and severity independently, the Tweedie GLM supports joint modeling, thereby improving estimation efficiency and interpretability. The modeling process involves identifying the optimal variance power parameter and appropriate link function, guided by model selection criteria such as the Akaike Information Criterion (AIC) and Bayesian Information Criterion (BIC). Further validation will be performed using chi-square and Wald tests for goodness-of-fit, and predictive performance will be assessed through metrics including Mean Squared Error (MSE), Mean Absolute Error (MAE), and residual analysis. The dataset employed in this research is obtained from https://www2.math.uconn.edu/~valdez/data.html, comprising 100,000 policies described by 24 variables, including driving behavior, demographic factors, and two response variables: claim count and total claim amount.
+	Accurate modeling of auto insurance claims is essential for insurers to establish fair premiums, manage risk, and ensure financial stability. The complexity of predicting claim costs arises from the dual nature of insurance data, which typically includes a high frequency of zero claims alongside heavily skewed positive losses. This study proposes to improve the accuracy of modeling aggregate auto insurance claims using the Tweedie Generalized Linear Model. This model is selected for its unique ability to handle both claim frequency and severity within a unified compound Poisson-Gamma framework. Parameter estimation will be performed using maximum likelihood methods via Iteratively Reweighted Least Squares. To identify the most appropriate model specification, selection criteria such as the Akaike Information Criterion and Bayesian Information Criterion will be applied. The fitted model’s adequacy will be assessed using diagnostic tests, including the chi-square and Wald tests. Predicted aggregate claim amounts will be generated using the final model, and the predictive accuracy will be evaluated using the Mean Squared Error. The data will be obtained from https://www2.math.uconn.edu/~valdez/data.html. It consists of 100,000 auto insurance policies and includes a comprehensive mix of driver characteristics, claims history, and telematics-based behavioral data. In total, the dataset contains 24 variables, comprising demographic attributes, telematics features, and two response variables. The two response (dependent) variables are the number of claims filed and the total aggregated amount of claims per policy. The expected outcome of this research is a more reliable and unified predictive framework for auto insurance claims. These improvements will assist insurers in making data-driven pricing and risk management decisions, ultimately promoting fairness and efficiency in the auto insurance sector.
 }
 \mainmatter 
 \pagestyle{fancy}

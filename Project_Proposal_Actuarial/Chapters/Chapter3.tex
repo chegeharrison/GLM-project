@@ -11,10 +11,11 @@ are employed to model key aspects of auto insurance claims data, which are
 characterized by a combination of discrete claim counts (frequency) and continuous claim amounts (severity). The general form of a GLM is
 
 \begin{equation}
-	g(\mu) = \beta_{0} + \beta_{1}X_{1} + \cdots + \beta_{p}X_{p} + \varepsilon
+	g(\mathbb{E}[y_i]) = \mathbf{x}_i^\top \boldsymbol{\beta}
+	\quad \text{with} \quad y_i \sim \text{Exponential}(\mu_i, \phi)
 \end{equation} 
  
-where $ g(\mu) $ is the link function , $ \beta_i $s are the coefficients of the model, $ X_i $s are the predictor variables and $ \varepsilon $ is denotes the random component.
+where $g(\cdot)$ is the link function , $ \beta $ is the vector of coefficients, $ \mathbf{x}_i $ is the vector predictor variables and $^\top$ is the transpose symbol.
 		
 \subsection*{Assumptions of the Generalized Linear Models}
 The effectiveness of generalized linear models depends on specific assumptions that set them apart from other modeling techniques. These assumptions must align with the data being modeled in order to yield precise outcomes. The assumptions for generalized linear models include: the response variables are independent and may not follow a normal distribution. The response variable assumes a distribution from the exponential family of distributions. Parameter estimation uses maximum likelihood estimate. The mean response changes with conditions but the functional shape of the distribution remains unchanged. The residuals are independent and may not follow a normal distribution.
@@ -29,33 +30,36 @@ The response variable is conditioned on $ X_i $s, which are the explanatory vari
 $ Y_i $ belongs to the exponential family, which means $ Y_i $ has a specific form.
 
 \subsubsection*{Linear Predictor}
-The linear predictor is one of the three components of GLM, along with the link function and the probability distribution. The linear predictor is the quantity that merges the information about the independent variables into the model. It is a linear combination of the explanatory variables and the regression coefficients.
+The linear predictor $\eta_i$ is one of the three components of GLM, along with the link function and the probability distribution. The linear predictor is the quantity that merges the information about the independent variables into the model. It is a linear combination of the explanatory variables and the regression coefficients.
 \begin{equation}
-	\eta = \beta_0 + \beta_1 X_1 + \cdots + \beta_p X_p + \varepsilon
+	\eta_i = \mathbf{x}_i^\top \boldsymbol{\beta} = \beta_0 + \beta_1 x_{i1} + \dots + \beta_p x_{ip}
 \end{equation}
 The linear predictor is a linear combination of unknown parameters. It has a familiar structure as the linear model.
  
  \subsubsection*{Link Function}
- The link function in a generalized linear model is a mathematical function that connects the linear predictor to the mean of the response variable.
+ The link function $g(\cdot)$ in a generalized linear model is a mathematical function that connects the linear predictor to the mean of the response variable. It relates the mean of the response variable $\mu_i = \mathbb{E}[Y_i]$ to the linear predictor
  \begin{equation}
- 	g(\mu) = \eta
+ 	g(\mu_i) = \eta_i \quad \Rightarrow \quad \mu_i = g^{-1}(\eta_i)
  \end{equation}
 The link function is used to transform the response variable so that it can be modeled as a linear function of the predictor variables. The choice of link function depends on the type of response variable and the distribution of the data.
 \begin{table}[htp]
 	\centering
-	\caption{Link  Functions used in Generalized Linear Models}
-	\begin{tabular}{ccc}
-		\hline
-		Distribution & Link Function & Formula\\
-		\hline
-		Normal & identity & $\mu$\\
-		Binomial & logit & $\ln\left(\frac{\mu}{1-\mu}\right)$\\
-		Poisson & log & $\ln\mu$\\
-		Gamma & inverse & $\frac{1}{\mu}$\\
-		Inverse Gaussian & inverse squared & $\frac{1}{\mu^2}$\\
-		\hline
+	\caption{Link Functions used in Generalized Linear Models}
+	\begin{tabular}{l l l}
+		\toprule
+		\textbf{Distribution} & \textbf{Link Function} & \textbf{Formula} \\
+		\midrule
+		Normal & Identity & $\mu$ \\
+		Binomial & Logit & $\ln\left(\frac{\mu}{1 - \mu}\right)$ \\
+		Poisson & Log & $\ln(\mu)$ \\
+		Gamma & Inverse & $\frac{1}{\mu}$ \\
+		Inverse Gaussian & Inverse squared & $\frac{1}{\mu^2}$ \\
+		Negative Binomial & Log & $\ln(\mu)$ \\
+		Tweedie & Log & $\ln(\mu)$ \\
+		\bottomrule
 	\end{tabular}
 \end{table}
+
 
 \subsection{Exponential Family of Distribution}
 The exponential family of distributions is a parametric set of probability distributions with a specific form. This family includes many commonly used distributions, such as the Gaussian, Poisson,gamma, and beta distributions. The general form of an exponential family distribution is given by:
@@ -87,7 +91,7 @@ Equating equation (3.2.9) to zero, we get the mean:
 \begin{equation}
 	E(y) = b'(\theta)
 \end{equation}
-\subsection{Tweedie Generalized Linear Model}
+\section{Tweedie Generalized Linear Model}
 This model  extends the classical GLM framework to accommodate the unique structure of insurance claims data, which often exhibit a large proportion of zeros (no claims) and positively skewed continuous outcomes (claim amounts). In this model, the response variable $Y$ (aggregate claim amount) is assumed to follow a Tweedie distribution, parameterized by the mean $\mu$, dispersion parameter $\phi$, and power parameter $p$. When $1 < p < 2$, the Tweedie distribution exhibits a compound Poisson-Gamma structure, aligning naturally with the collective risk model in insurance. Specifically, the total claim amount $Y$ can be represented as:
 \begin{equation}
 	Y =
@@ -109,86 +113,72 @@ This modeling approach is particularly advantageous for auto insurance claims, a
 
 \begin{table}[h]
 	\centering
-	\caption{Common members and parameters of the Tweedie distribution family}
-	\begin{tabular}{l c c c}
+	\caption{Summary of Tweedie Distribution family varying by power parameter $p$}
+	\begin{tabular}{l l l}
 		\toprule
-		{Distribution} & $p$ & {Variance Function} $V(\mu)$ & {Interpretation} \\
+		\textbf{Power Parameter $p$} & \textbf{Distribution Model} & \textbf{Characteristics and use case} \\
 		\midrule
-		{Normal} & 0 & $\phi$ & Continuous symmetric data \\
-		{Poisson} & 1 & $\mu$ & Count data (frequency modeling) \\
-		{Poisson-Gamma} & $1 < p < 2$ & $\mu^p$ & Combined frequency-severity\\
-		&&& (pure premium) \\
-		{Gamma} & 2 & $\mu^2$ & Continuous positive data \\
+		$p = 0$ & Normal & Symmetric, continuous data with \\ && constant variance \\
+		$p = 1$ & Poisson & Discrete count data \\
+		$1 < p < 2$ & Compound Poisson-Gamma  &  Zero-inflated, positive, continuous,\\ && skewed data \\
+		$p = 2$ & Gamma & Positive, continuous, and skewed data \\
+		$p = 3$ & Inverse Gaussian & Positive, continuous data, heavily \\ && right-skewed \\
 		\bottomrule
 	\end{tabular}
 \end{table}
 
-\subsubsection*{Normal Distribution within the Tweedie Family}
-As part of the Tweedie family of distributions, the normal distribution is a special case when the power parameter $p$ is equal to 0. It is a purely continuous distribution characterized by its mean ($\mu$) and variance ($\sigma^2$). While the Tweedie distribution is often used for claim frequency and severity, it's essential to understand that the normal distribution, a fundamental distribution in statistics, can be expressed within the Tweedie EDM framework.
-The normal distribution arises when $p = 0$ in the Tweedie EDM. In this case, the variance function V($\mu$) is equal to 1, and the mean is $\mu$.
 
-The PDF can be expressed as:
-
+\subsection*{Normal Distribution}
+Within the  Tweedie family of distributions, the normal distribution arises when the power parameter $p$ is equal to 0. It is a purely continuous distribution characterized by its mean ($\mu$) and variance ($\sigma^2$).It is appropriate for modeling claim severity
+when the data are continuous and symmetrically distributed around a mean. It is useful for scenarios where claim sizes vary but follow a bell-shaped curve, with equal dispersion around the mean. The PDF can be expressed as:
 \begin{equation}
-	f(x) = \frac{1}{\sqrt{2\pi\sigma^2}} e^{-\frac{(x-\mu)^2}{2\sigma^2}}
+	f(x \mid \mu, \sigma^2) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left( -\frac{(x - \mu)^2}{2\sigma^2} \right), \quad -\infty < x < \infty
 \end{equation}
 
-Where $\mu$ is the mean and $\sigma$ is the standard deviation.
+where $\mu$ is the mean and $\sigma^2$ is the variance.
 
-\subsubsection*{Gamma Distribution within the Tweedie Family}
+\subsection*{Gamma Distribution}
 
-The Gamma distribution is a continuous probability distribution that models right-skewed data, making it suitable for modeling claim severity in insurance contexts. It is a two-parameter family of continuous probability distributions and a member of the exponential family. As a part of the Tweedie family of distributions, the the Gamma distribution arises as a special case when the power parameter $p$ is equal to 2.
-
-The probability density function (PDF) of the Gamma distribution is given by:
-
+The Gamma distribution is a continuous probability distribution that models right-skewed data, making it suitable for modeling claim severity in insurance contexts. It is a two-parameter family of continuous probability distributions and a member of the exponential family. Within the Tweedie family of distributions, Gamma distribution arises when the power parameter $p$ is equal to 2. The PDF of Gamma distribution is given by:
 \begin{equation}
 	f(y; \lambda, \alpha) = \frac{\lambda^\alpha}{\Gamma(\alpha)} y^{\alpha-1} \exp(-\lambda y), \quad \lambda > 0, \alpha > 0, y > 0
 \end{equation}
 
-where $\lambda$ is the rate parameter and $\alpha$ is the shape parameter. In this parameterization, the mean is given by $ E(Y) = \frac{\alpha}{\lambda} $. Within the framework of the exponential family, the Gamma distribution has the following form: $\phi = \alpha$, $\theta = \frac{-\alpha}{\lambda}$, $a(\phi) = -1$, $b(\theta) = -\log(-\theta)$, and $c(y; \phi) = -\log\Gamma(\phi) + (\phi - 1)\log(y) - \phi\log(\lambda) - \lambda y$. While the Gamma distribution is useful for modeling claim severity on its own, it is especially relevant in the context of Tweedie GLMs because it forms a component of the compound Poisson-Gamma distribution (when $1 < p < 2$). In that case, a Tweedie distribution can be thought of as a combination of a Poisson distribution (modeling the number of claims) and a Gamma distribution (modeling the severity of each claim).
+where $\lambda$ is the rate parameter and $\alpha$ is the shape parameter. The mean and variance of Gamma distribution are as follows
+\[
+\mathbb{E}[y] = \frac{\alpha}{\lambda}
+\]
+\[
+\text{Var}(y) = \frac{\alpha}{\lambda^2}
+\]
 
-\subsubsection*{Inverse Gaussian Distribution within the Tweedie Family}
+\subsection*{Inverse Gaussian Distribution}
 
-The Inverse Gaussian distribution, also known as the Wald distribution, is a probability distribution over the non-negative real numbers. It is an exponential distribution with a single mode and long tail, used to model non-negative, positively skewed data. As part of the Tweedie family, the Inverse Gaussian distribution is special case that arises when the power parameter p is equal to 3. A random variable $Y$ following an Inverse Gaussian distribution with mean $\mu$ and shape parameter $\lambda$ has its probability density function given by:
+The Inverse Gaussian distribution, also known as the Wald distribution, is a probability distribution over the non-negative real numbers. It is an exponential distribution with a single mode and long tail, used to model non-negative, positively skewed data. Within the Tweedie family, the Inverse Gaussian distribution is special case that arises when the power parameter $ p $ is equal to 3. A random variable $ y $ following an Inverse Gaussian distribution with mean $\mu$ and shape parameter $\lambda$ has its PDF given by:
 
 \begin{equation}
 	f(y; \mu, \lambda) = \sqrt{\frac{\lambda}{2\pi y^3}} \exp\left\{ -\frac{\lambda(y - \mu)^2}{2\mu^2 y} \right\}, \quad y > 0
 \end{equation}
+The mean  and variance are as follows
+\[
+\mathbb{E}[y] =  \mu 
+\]
+\[
+\text{Var}(y) =  \frac{\mu^3}{\lambda} 
+\]
 
-The variable $Y_i$ follows an Inverse-Gaussian($\mu, \lambda w_i$) with $Y_i$s independent, and $\mu$ and $\lambda$ are unknown, has a likelihood of:
-
+\subsection*{Poisson Distribution}
+The Poisson distribution is a discrete probability distribution ideal for modeling count data where each event occurs independently and the mean rate of occurrence is constant. Within the Tweedie family, the Poisson distribution arises when the power parameter $ p $ is equal to 1. It is commonly used in insurance to model claim frequency. A random variable y is said to follow a Poisson distribution if its probability function is
+of the form:
 \begin{equation}
-	L(y; \mu, \lambda) = \left(\frac{\lambda}{2\pi}\right)^{\frac{n}{2}} \left(\prod_{i=1}^{n} \frac{w_i}{y_i^3}\right)^{\frac{1}{2}} \exp\left\{ -\frac{\lambda}{2\mu^2} \sum w_i y_i - \frac{\lambda}{\mu} \sum w_i - \lambda \sum \frac{w_i}{y_i} \right\}
+	f(y) = \frac{e^{-\mu} \mu^y}{y!}, \quad y = 0, 1, 2, \dots
+\end{equation}
+The expected value and the variance of the Poisson distribution is given by:
+\begin{equation}
+	 E(y) = Var(y) = \mu
 \end{equation}
 
-The form of the exponential family can be expressed as $\theta = \frac{\mu}{\lambda}$, $\phi =- \frac{1}{2\lambda}$, $a(\phi) = -\frac{1}{2\phi}$, $b(\theta) = -\frac{\theta^2}{4\phi}$, $c(y; \phi) = \frac{\log(\phi)}{2} - \frac{\log(2\pi)}{2} - \log(y^3)$
-
-
-The mean and shape parameter can be written as:
-
-\begin{equation}
-	\hat{\mu} = \frac{\sum_{i=1}^{n} w_i y_i}{\sum_{i=1}^{n} w_i}, \quad
-	\frac{1}{\hat{\lambda}} = \frac{1}{n} \left[ \sum_{i=1}^{n} w_i \left( \frac{1}{y_i} - \frac{1}{\mu} \right) \right]
-\end{equation}
-
-
-The variance is given by:
-
-\begin{equation}
-	Var(Y) = \frac{\mu^3}{\lambda}
-\end{equation}
-\subsubsection*{Poisson Distribution within the Tweedie Family}
-The Poisson distribution is a discrete probability distribution that expresses the probability of a given number of events occurring in a fixed interval of time or space if these events occur with a known constant mean rate and independently of the time since the last event. Within the Tweedie family, the Poisson distribution arises when the power parameter p is equal to 1. It is commonly used in insurance to model claim frequency. A random variable Y following a Poisson distribution with mean $\mu$ has its probability mass function (PMF) given by:
-\begin{equation}
-	P(Y = y) = \frac{e^{-\mu} \mu^y}{y!}, \quad y = 0, 1, 2, \dots
-\end{equation}
-where $Y$ represents the number of events and $y$ is the specific number of events for which we are calculating the probability. $\mu$ denotes the average rate of events while $e$ is the base of the natural logarithm, approximately 2.71828, and $y!$ is the factorial of $y$.
-The mean and variance of the Poisson distribution are:
-\begin{equation}
-	E(Y) = Var(Y) = \mu
-\end{equation}
-
-\subsubsection*{Compound Poisson-Gamma Distribution within the Tweedie Family}
+\subsection*{Compound Poisson-Gamma Distribution }
 
 The Compound Poisson-Gamma distribution is a versatile distribution that arises within the Tweedie family when the power parameter $p$ falls between 1 and 2. It is particularly well-suited for modeling pure premium in insurance, where the number of claims (frequency) and the cost per claim (severity) are combined. The Compound Poisson-Gamma distribution combines a discrete Poisson process (for claim counts) with a continuous Gamma distribution (for claim severity).
 A random variable $X$ following a Compound Poisson-Gamma distribution can be represented as the sum of $N$ independent and identically distributed Gamma random variables, where $N$ follows a Poisson distribution:
@@ -268,28 +258,8 @@ which does not depend on $\phi$ (which may be unknown). A general method of solv
 where $H$ is the Hessian matrix: the matrix of the second derivatives of the log-likelihood.
 
 
-
-
-\section{Selection of the Most Appropriate Distribution for Modeling Claims}
-This section discusses the process of selecting the most appropriate probability distribution for modeling the response variable aggregate insurance claim amounts. The selection process is guided by information criteria such as the Akaike Information Criterion (AIC) and Bayesian Information Criterion (BIC).
-
-\subsection{Alkaike Information Criterion}
-The Akaike Information Criterion (AIC) is a commonly used metric for model selection, particularly when comparing multiple models fitted to the same dataset. It balances model goodness-of-fit with model complexity, penalizing models with more parameters to avoid overfitting. The AIC is defined as:
-\begin{equation}
-	AIC = 2k - 2 \log(\hat{L})
-\end{equation}
-where $k$ is the number of parameters in the model, and $\hat{L}$ is the maximized value of the likelihood function for the model. Lower AIC values indicate a better model fit.
-\subsection{Bayesian Information Criterion}
-The Bayesian Information Criterion (BIC) is another widely used criterion for model selection. While similar to AIC, BIC introduces a stronger penalty for model complexity based on sample size. It is calculated as:
-\begin{equation}
-	BIC = -2 \log(\hat{L}) + k \log(n)
-\end{equation}
-where $\hat{L}$ is the maximized value of the likelihood function for the model, $k$ is the number of parameters in the model, and $n$ is the sample size, which represents the number of observations in the data.
 \section{Adequacy of the Fitted Model}
-Model adequacy tests evaluate how well a model fits the data by measuring residuals. These tests assess the variation between predicted and observed values. This section outlines the Chi-squared goodness-of-fit test and the Wald test, which are employed to assess the model's adequacy. These tests were selected because they provide complementary perspectives on model fit and the significance of individual predictors, respectively. 
-
-
-
+To check the adequacy of the fitted model, this study will employ two statistical tests: the Chi-square goodness-of-fit test and the Wald test. These tests assess how well the model explains the observed data by measuring the variation between the predicted and actual values.
 \subsection{Chi-Squared Goodness-of-Fit Test}
 The chi-square goodness of fit test assesses how closely the observed data align with the fitted model. It serves as a statistical hypothesis test to ascertain if a variable conforms to a specified distribution. The hypotheses are:
 \begin{equation}
@@ -319,9 +289,28 @@ The hypotheses are:
 
 The Wald test statistic is:
 \begin{equation}
-WT = \frac{(\hat{\beta_i})^2}{var(\beta_i)}
+	W_T = \frac{(\hat{\beta_i})^2}{var(\beta_i)}
 \end{equation}
 where $\hat{\beta_i}$ represents the maximum likelihood estimator. Under $ H_0 $, the calculated test statistic approximately follows a $\chi^2_{(1)}$. distribution. If the calculated test statistic exceeds the critical value at a predetermined significance level, there is sufficient evidence to reject the null hypothesis; otherwise, it is not rejected. If the null hypothesis is not rejected, it implies that removing the variable $\beta_i$ will not significantly impact the model’s fit.
+
+
+
+\section{Selection of the Most Appropriate Distribution for Modeling Claims}
+This section discusses the process of selecting the most appropriate probability distribution for modeling the response variable aggregate insurance claim amounts. The selection process is guided by information criteria such as the Akaike Information Criterion (AIC) and Bayesian Information Criterion (BIC).
+
+\subsection{Alkaike Information Criterion}
+The Akaike Information Criterion (AIC) is a commonly used metric for model selection, particularly when comparing multiple models fitted to the same dataset. It balances model goodness-of-fit with model complexity, penalizing models with more parameters to avoid overfitting. The AIC is defined as:
+\begin{equation}
+	AIC = 2k - 2 \log(\hat{L})
+\end{equation}
+where $k$ is the number of parameters in the model, and $\hat{L}$ is the maximized value of the likelihood function for the model. Lower AIC values indicate a better model fit.
+\subsection{Bayesian Information Criterion}
+The Bayesian Information Criterion (BIC) is another widely used criterion for model selection. While similar to AIC, BIC introduces a stronger penalty for model complexity based on sample size. It is calculated as:
+\begin{equation}
+	BIC = -2 \log(\hat{L}) + k \log(n)
+\end{equation}
+where $\hat{L}$ is the maximized value of the likelihood function for the model, $k$ is the number of parameters in the model, and $n$ is the sample size, which represents the number of observations in the data.
+
 \section{Prediction of Aggregate Auto Insurance Claims using the Fitted Tweedie Generalized Linear Model}
 The auto insurance dataset used in this study includes policyholder demographics, claims history, and telematics data. The goal is to predict the expected total claim cost per policyholder, denoted $Y_i$, using the Tweedie Generalized Linear Model (GLM). The response variable $Y_i$ represents the aggregate claim amount, which accounts for both the number of claims (frequency) and the size of each claim (severity). This aligns with the collective risk model, where:
 \[
@@ -350,5 +339,5 @@ The MSE measures how close the regression line is to a set of data points. A hig
 
 \section{Data Source and Description}
 
-The dataset used in this study was obtained from \url{https://www2.math.uconn.edu/~valdez/data.html}. It consists of 100,000 auto insurance policies and includes a comprehensive mix of driver characteristics, claims history, and telematics-based behavioral data. In total, the dataset contains 24 variables, comprising demographic attributes, telematics features, and two response variables. The demographic variables include policy duration, insured driver's age, sex, vehicle age, marital status, car use, credit score, geographic region, annual miles driven, years without claims, and territory. The telematics variables capture various aspects of driving behavior, such as the annualized percentage of time on the road, total miles driven, average percentage of driving during the week, within four hours, on weekdays, weekends, and during rush hours. They also include the mean number of active driving days per week, the average number of sudden accelerations and sudden brakes per 1,000 miles, and the average number of sharp turns per 1,000 miles with an intensity between 8 and 12. The two response (dependent) variables are the number of claims filed and the total aggregated amount of claims per policy. All other variables serve as independent predictors in modeling the frequency and severity of insurance claims.
+The dataset used in this study was obtained from \url{https://www2.math.uconn.edu/~valdez/data.html}. It consists of 100,000 auto insurance policies and includes a comprehensive mix of driver characteristics, claims history, and telematics-based behavioral data. In total, the dataset contains 24 variables, comprising demographic attributes, telematics features, and two response variables. The demographic variables include policy duration, insured driver's age, sex, vehicle age, marital status, car use, credit score, geographic region, annual miles driven, years without claims, and territory. The telematics variables capture various aspects of driving behavior, such as the annualized percentage of time on the road, total miles driven, average percentage of driving during the week, within four hours, on weekdays, weekends, and during rush hours. They also include the mean number of active driving days per week, the average number of sudden accelerations and sudden brakes per 1,000 miles, and the average number of sharp turns per 1,000 miles with an intensity between 8 m/s and 12 m/s. The two response (dependent) variables are the number of claims filed and the total aggregated amount of claims per policy. All other variables serve as independent predictors in modeling the frequency and severity of insurance claims.
 
