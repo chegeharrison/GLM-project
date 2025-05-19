@@ -78,16 +78,41 @@
     \field{labeldatesource}{}
     \field{sortinit}{C}
     \field{sortinithash}{C}
-    \verb{doi}
-    \verb 10.3390/econometrics10020019
-    \endverb
     \field{number}{2}
-    \field{pages}{19}
+    \field{pages}{1\bibrangedash 19}
     \field{title}{Generalized Linear Models for Joint Modeling of Claim
   Frequency and Severity in Insurance}
     \field{volume}{10}
     \field{journaltitle}{Econometrics}
     \field{year}{2022}
+  \endentry
+
+  \entry{ge2024modeling}{article}{}
+    \name{author}{1}{}{%
+      {{hash=GZ}{%
+         family={Ge},
+         familyi={G\bibinitperiod},
+         given={Ziyu},
+         giveni={Z\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Elsevier}%
+    }
+    \strng{namehash}{GZ1}
+    \strng{fullhash}{GZ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2024}
+    \field{labeldatesource}{}
+    \field{sortinit}{G}
+    \field{sortinithash}{G}
+    \field{number}{1}
+    \field{pages}{15\bibrangedash 30}
+    \field{title}{Modeling Health Expenditures Using Generalized Linear Models}
+    \field{volume}{12}
+    \field{journaltitle}{Journal of Health Economics and Actuarial Science}
+    \field{year}{2024}
   \endentry
 
   \entry{gu2024dispersion}{article}{}
@@ -99,6 +124,9 @@
          giveni={Y\bibinitperiod},
       }}%
     }
+    \list{publisher}{1}{%
+      {arXiv}%
+    }
     \strng{namehash}{GY1}
     \strng{fullhash}{GY1}
     \field{labelnamesource}{author}
@@ -107,9 +135,12 @@
     \field{labeldatesource}{}
     \field{sortinit}{G}
     \field{sortinithash}{G}
+    \field{number}{3}
+    \field{pages}{1\bibrangedash 24}
     \field{title}{Dispersion Modeling in Zero-inflated Tweedie Models with
   Applications to Insurance Claim Data Analysis}
-    \field{journaltitle}{arXiv preprint arXiv:2405.14990}
+    \field{volume}{18}
+    \field{journaltitle}{arXiv preprint}
     \field{year}{2024}
   \endentry
 
@@ -151,9 +182,9 @@
     \field{labeldatesource}{}
     \field{sortinit}{G}
     \field{sortinithash}{G}
-    \field{pages}{107639}
-    \field{title}{Case study data for joint modeling of insurance claims and
-  lapsation}
+    \field{pages}{107639\bibrangedash 107647}
+    \field{title}{Case Study Data for Joint Modeling of Insurance Claims and
+  Lapsation}
     \field{volume}{39}
     \field{journaltitle}{Data in Brief}
     \field{year}{2021}
@@ -201,17 +232,24 @@
   \endentry
 
   \entry{kwizera2024determinants}{article}{}
-    \name{author}{1}{}{%
-      {{hash=KGSPA}{%
+    \name{author}{2}{}{%
+      {{hash=KPA}{%
          family={Kwizera},
          familyi={K\bibinitperiod},
-         suffix={P.\bibnamedelima A.},
-         suffixi={P\bibinitperiod\bibinitdelim A\bibinitperiod},
-         given={Gakuru\bibnamedelima S.},
-         giveni={G\bibinitperiod\bibinitdelim S\bibinitperiod},
+         given={P.\bibnamedelima A.},
+         giveni={P\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+      {{hash=GS}{%
+         family={Gakuru},
+         familyi={G\bibinitperiod},
+         given={S.},
+         giveni={S\bibinitperiod},
       }}%
     }
-    \strng{namehash}{KPAGS1}
+    \list{publisher}{1}{%
+      {Bahir Dar University}%
+    }
+    \strng{namehash}{KPA+1}
     \strng{fullhash}{KPAGS1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
@@ -219,11 +257,12 @@
     \field{labeldatesource}{}
     \field{sortinit}{K}
     \field{sortinithash}{K}
+    \field{number}{1}
+    \field{pages}{70\bibrangedash 85}
     \field{title}{Determinants of Claims in Motor Insurance in Rwanda}
-    \verb{url}
-    \verb https://www.ajol.info/index.php/BNRER/article/view/271367/256158
-    \endverb
-    \field{journaltitle}{Bahir Dar Natural Resources and Environment Research}
+    \field{volume}{6}
+    \field{journaltitle}{Bahir Dandar Natural Resources and Environment
+  Research}
     \field{year}{2024}
     \warn{\item Invalid format of field 'month'}
   \endentry
@@ -315,6 +354,119 @@
     \field{year}{2022}
   \endentry
 
+  \entry{qian2023tweedie}{article}{}
+    \name{author}{3}{}{%
+      {{hash=QW}{%
+         family={Qian},
+         familyi={Q\bibinitperiod},
+         given={Wei},
+         giveni={W\bibinitperiod},
+      }}%
+      {{hash=YY}{%
+         family={Yang},
+         familyi={Y\bibinitperiod},
+         given={Yi},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=ZH}{%
+         family={Zou},
+         familyi={Z\bibinitperiod},
+         given={Hui},
+         giveni={H\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Taylor \& Francis}%
+    }
+    \strng{namehash}{QW+1}
+    \strng{fullhash}{QWYYZH1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2023}
+    \field{labeldatesource}{}
+    \field{sortinit}{Q}
+    \field{sortinithash}{Q}
+    \field{number}{2}
+    \field{pages}{606\bibrangedash 625}
+    \field{title}{Tweedie's Compound Poisson Model with Grouped Elastic Net}
+    \field{volume}{25}
+    \field{journaltitle}{Journal of Computational and Graphical Statistics}
+    \field{year}{2023}
+  \endentry
+
+  \entry{so2024zero}{article}{}
+    \name{author}{2}{}{%
+      {{hash=SB}{%
+         family={So},
+         familyi={S\bibinitperiod},
+         given={Banghee},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=VEA}{%
+         family={Valdez},
+         familyi={V\bibinitperiod},
+         given={Emiliano\bibnamedelima A.},
+         giveni={E\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Springer}%
+    }
+    \strng{namehash}{SB+1}
+    \strng{fullhash}{SBVEA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2024}
+    \field{labeldatesource}{}
+    \field{sortinit}{S}
+    \field{sortinithash}{S}
+    \field{number}{2}
+    \field{pages}{45\bibrangedash 62}
+    \field{title}{Zero-inflated Tweedie Boosted Trees for Insurance Loss
+  Analytics}
+    \field{volume}{10}
+    \field{journaltitle}{Journal of Machine Learning in Insurance Analytics}
+    \field{year}{2024}
+  \endentry
+
+  \entry{wuthrich2023glm}{article}{}
+    \name{author}{2}{}{%
+      {{hash=WMV}{%
+         family={W{\"u}thrich},
+         familyi={W\bibinitperiod},
+         given={Mario\bibnamedelima V.},
+         giveni={M\bibinitperiod\bibinitdelim V\bibinitperiod},
+      }}%
+      {{hash=MM}{%
+         family={Merz},
+         familyi={M\bibinitperiod},
+         given={Michael},
+         giveni={M\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Springer International Publishing}%
+    }
+    \strng{namehash}{WMV+1}
+    \strng{fullhash}{WMVMM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2023}
+    \field{labeldatesource}{}
+    \field{sortinit}{W}
+    \field{sortinithash}{W}
+    \field{number}{1}
+    \field{pages}{111\bibrangedash 205}
+    \field{title}{Generalized Linear Models}
+    \field{volume}{1}
+    \list{location}{1}{%
+      {Cham}%
+    }
+    \field{journaltitle}{Statistical Foundations of Actuarial Learning and its
+  Applications}
+    \field{year}{2023}
+  \endentry
+
   \entry{yin2024federated}{article}{}
     \name{author}{5}{}{%
       {{hash=YT}{%
@@ -348,6 +500,9 @@
          giveni={H\bibinitperiod},
       }}%
     }
+    \list{publisher}{1}{%
+      {Tech Science Press}%
+    }
     \strng{namehash}{YT+1}
     \strng{fullhash}{YTPCTWXDTH1}
     \field{labelnamesource}{author}
@@ -357,10 +512,11 @@
     \field{sortinit}{Y}
     \field{sortinithash}{Y}
     \field{number}{1}
+    \field{pages}{923\bibrangedash 946}
     \field{title}{Federated Learning Model for Auto Insurance Rate Setting
-  Based on Tweedie Distribution.}
+  Based on Tweedie Distribution}
     \field{volume}{138}
-    \field{journaltitle}{CMES-Computer Modeling in Engineering \& Sciences}
+    \field{journaltitle}{CMES - Computer Modeling in Engineering \& Sciences}
     \field{year}{2024}
   \endentry
 \enddatalist

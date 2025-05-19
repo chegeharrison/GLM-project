@@ -18,24 +18,24 @@
 \contentsline {chapter}{\numberline {2}Literature Review}{7}{chapter.27}%
 \contentsline {section}{\numberline {2.1}Introduction}{7}{section.28}%
 \contentsline {section}{\numberline {2.2}Empirical Review}{7}{section.29}%
-\contentsline {chapter}{\numberline {3}Methodology}{11}{chapter.30}%
-\contentsline {section}{\numberline {3.1}Introduction}{11}{section.31}%
-\contentsline {section}{\numberline {3.2}Generalized Linear Models}{11}{section.32}%
-\contentsline {subsection}{\numberline {3.2.1}Components of Generalized Linear Models}{12}{subsection.34}%
-\contentsline {subsection}{\numberline {3.2.2}Exponential Family of Distribution}{13}{subsection.38}%
-\contentsline {section}{\numberline {3.3}Tweedie Generalized Linear Model}{14}{section.46}%
-\contentsline {section}{\numberline {3.4}Parameter Estimation of the Fitted Tweedie Generalized Linear Model}{17}{section.59}%
-\contentsline {section}{\numberline {3.5}Adequacy of the Fitted Model}{19}{section.67}%
-\contentsline {subsection}{\numberline {3.5.1}Chi-Squared Goodness-of-Fit Test}{19}{subsection.68}%
-\contentsline {subsection}{\numberline {3.5.2}Wald Test}{19}{subsection.71}%
-\contentsline {section}{\numberline {3.6}Selection of the Most Appropriate Distribution for Modeling Claims}{20}{section.74}%
-\contentsline {subsection}{\numberline {3.6.1}Alkaike Information Criterion}{20}{subsection.75}%
-\contentsline {subsection}{\numberline {3.6.2}Bayesian Information Criterion}{20}{subsection.77}%
-\contentsline {section}{\numberline {3.7}Prediction of Aggregate Auto Insurance Claims using the Fitted Tweedie Generalized Linear Model}{21}{section.79}%
-\contentsline {section}{\numberline {3.8}The Accuracy of Predicted Aggregate Auto Insurance Claims}{21}{section.82}%
-\contentsline {subsection}{\numberline {3.8.1}Mean Square Error}{22}{subsection.83}%
-\contentsline {section}{\numberline {3.9}Data Source and Description}{22}{section.85}%
-\contentsline {chapter}{References}{22}{dummy.86}%
-\contentsline {chapter}{\numberline {A}Appendix}{25}{appendix.88}%
-\contentsline {section}{\numberline {A.1}Proposed Budget}{25}{section.89}%
-\contentsline {section}{\numberline {A.2}Project Work Plan}{26}{section.91}%
+\contentsline {chapter}{\numberline {3}Methodology}{13}{chapter.30}%
+\contentsline {section}{\numberline {3.1}Introduction}{13}{section.31}%
+\contentsline {section}{\numberline {3.2}Generalized Linear Models}{13}{section.32}%
+\contentsline {subsection}{\numberline {3.2.1}Components of Generalized Linear Models}{14}{subsection.34}%
+\contentsline {subsection}{\numberline {3.2.2}Exponential Family of Distribution}{15}{subsection.38}%
+\contentsline {section}{\numberline {3.3}Tweedie Generalized Linear Model}{16}{section.46}%
+\contentsline {section}{\numberline {3.4}Parameter Estimation of the Fitted Tweedie Generalized Linear Model}{19}{section.59}%
+\contentsline {section}{\numberline {3.5}Adequacy of the Fitted Model}{21}{section.67}%
+\contentsline {subsection}{\numberline {3.5.1}Chi-Squared Goodness-of-Fit Test}{21}{subsection.68}%
+\contentsline {subsection}{\numberline {3.5.2}Wald Test}{21}{subsection.71}%
+\contentsline {section}{\numberline {3.6}Selection of the Most Appropriate Distribution for Modeling Claims}{22}{section.74}%
+\contentsline {subsection}{\numberline {3.6.1}Alkaike Information Criterion}{22}{subsection.75}%
+\contentsline {subsection}{\numberline {3.6.2}Bayesian Information Criterion}{22}{subsection.77}%
+\contentsline {section}{\numberline {3.7}Prediction of Aggregate Auto Insurance Claims using the Fitted Tweedie Generalized Linear Model}{23}{section.79}%
+\contentsline {section}{\numberline {3.8}The Accuracy of Predicted Aggregate Auto Insurance Claims}{23}{section.82}%
+\contentsline {subsection}{\numberline {3.8.1}Mean Square Error}{24}{subsection.83}%
+\contentsline {section}{\numberline {3.9}Data Source and Description}{24}{section.85}%
+\contentsline {chapter}{References}{24}{dummy.86}%
+\contentsline {chapter}{\numberline {A}Appendix}{27}{appendix.88}%
+\contentsline {section}{\numberline {A.1}Proposed Budget}{27}{section.89}%
+\contentsline {section}{\numberline {A.2}Project Work Plan}{28}{section.91}%
