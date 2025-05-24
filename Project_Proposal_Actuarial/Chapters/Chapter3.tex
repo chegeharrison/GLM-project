@@ -3,25 +3,23 @@
 \lhead{Chapter 3. \emph{Methodology}} 
 %----------------------------------------------------------------------------------------
 \section{Introduction}
-This chapter presents a detailed proposed description of the methodology. Section 3.2 discusses generalized linear models, including their assumptions, components of the generalized linear models, exponential family of distribution and introduces the Tweedie Generalized Linear Model in Section 3.2.3 and tweedie distributions family. Section 3.3 focuses on parameter estimation using the maximum likelihood estimation method. Section 3.4 addresses the selection of the most appropriate distribution for modeling claims through selection criteria such as the Akaike Information Criterion (AIC) and the Bayesian Information Criterion (BIC). Section 3.5 evaluates the adequacy of the fitted model using Chi-Square goodness-of-fit $\chi^2$ test and the Wald test. Section 3.6 covers prediction of aggregate auto insurance claims using the fitted model, while Section 3.7 evaluates the accuracy of predicted claims using  Mean Squared Error (MSE). Lastly, Section 3.8 provides the data source and a detailed description of the dataset used in this study.
+This chapter presents a detailed proposed description of the methodology. Section 3.2 discusses generalized linear models, including their assumptions, components of the generalized linear models, exponential family of distribution and introduces the Tweedie Generalized Linear Model in Section 3.2.3 and tweedie distributions family. Section 3.3 focuses on parameter estimation using the maximum likelihood estimation method. Section 3.4 addresses the selection of the most appropriate distribution for modeling claims through selection criteria such as the Akaike Information Criterion  and the Bayesian Information Criterion. Section 3.5 evaluates the adequacy of the fitted model using Chi-Square goodness-of-fit $\chi^2$ test and the Wald test. Section 3.6 covers prediction of aggregate auto insurance claims using the fitted model, while Section 3.7 evaluates the accuracy of predicted claims using  Mean Squared Error. Lastly, Section 3.8 provides the data source and a detailed description of the dataset used in this study.
 \section{Generalized Linear Models}
 Generalized Linear Models (GLMs) provide a flexible framework for modeling
 response variables that do not necessarily follow a normal distribution. In this study, GLMs
 are employed to model key aspects of auto insurance claims data, which are
 characterized by a combination of discrete claim counts (frequency) and continuous claim amounts (severity). The general form of a GLM is
-
 \begin{equation}
 	g(\mathbb{E}[y_i]) = \mathbf{x}_i^\top \boldsymbol{\beta}
 	\quad \text{with} \quad y_i \sim \text{Exponential}(\mu_i, \phi)
 \end{equation} 
- 
-where $g(\cdot)$ is the link function , $ \beta $ is the vector of coefficients, $ \mathbf{x}_i $ is the vector predictor variables and $^\top$ is the transpose symbol.
+where $g(\cdot)$ is the link function, $ \beta $ is the vector of coefficients, $ \mathbf{x}_i $ is the vector predictor variables and $^\top$ is the transpose symbol.
 		
 \subsection*{Assumptions of the Generalized Linear Models}
-The effectiveness of generalized linear models depends on specific assumptions that set them apart from other modeling techniques. These assumptions must align with the data being modeled in order to yield precise outcomes. The assumptions for generalized linear models include: the response variables are independent and may not follow a normal distribution. The response variable assumes a distribution from the exponential family of distributions. Parameter estimation uses maximum likelihood estimate. The mean response changes with conditions but the functional shape of the distribution remains unchanged. The residuals are independent and may not follow a normal distribution.
+The performance of Generalized Linear Models  relies on a set of core assumptions that distinguish them from other statistical modeling techniques. For GLMs to produce reliable and interpretable results, these assumptions must be compatible with the characteristics of the data. GLMs assumes that, the response variables are independent and follow a distribution from the exponential family. The relationship between the mean of the response variable and the linear predictor is specified via a link function. Parameters are estimated using maximum likelihood estimation.The functional form of the distribution remains consistent even as the mean response changes. The residuals are independent and may not follow a normal distribution.
 
 \subsection{Components of Generalized Linear Models}
-The general linear models are normally expressed as a function of 3 components namely, the random component, linear predictor and the link function.
+The general linear models are normally expressed as a function of three components namely, the random component, linear predictor and the link function.
 
 \subsubsection*{Random Component}
 The random component in a Generalized Linear Model specifies the probability distribution of the
@@ -62,34 +60,37 @@ The link function is used to transform the response variable so that it can be m
 
 
 \subsection{Exponential Family of Distribution}
-The exponential family of distributions is a parametric set of probability distributions with a specific form. This family includes many commonly used distributions, such as the Gaussian, Poisson,gamma, and beta distributions. The general form of an exponential family distribution is given by:
+The exponential family of distributions is a broad class of probability distributions that share a common functional form. A distribution belongs to this family if its probability density (or mass) function can be expressed as:
 \begin{equation}
-	f(y; \theta, \phi) = \exp\left(\frac{y\theta - b(\theta)}{a(\phi)} + c(y, \phi)\right), \quad y > 0	
+f(y; \theta) = h(y) \exp\left( \eta(\theta) T(y) - A(\theta) \right)
 \end{equation}
+where $y$ is the response variable, $\theta$ is the canonical parameter, $\eta(\theta)$ is the natural (canonical) parameter, $T(y)$ is the sufficient statistic, $A(\theta)$ is the log-partition function (normalizing constant), and $h(y)$ is the base measure. The commonly used  distributions, such as Gaussian,Poisson and Gamma are part of the exponential family because their probability functions can be rewritten to match the general exponential family structure.
 
-where $\theta$ is a conical parameter that depends on regressors, $\phi$ is the dispersion parameter, and functions $a(\cdot)$, $b(\cdot)$, and $c(\cdot)$ are known. The likelihood function is:
+ The PDF of the exponential family distribution is:
+\begin{equation}
+	f(y; \theta, \phi) = \exp\left(\frac{y\theta - b(\theta)}{a(\phi)} + c(y, \phi)\right), \quad y > 0
+\end{equation}
+where $\theta$ is the canonical parameter (linked to predictors via $\theta = \mathbf{X}\beta$ in GLMs), $\phi$ is the dispersion parameter (constant across observations), $b(\theta)$is the cumulant function generating moments of the distribution and $a(\phi)$, $c(y, \phi)$ are normalization terms ensuring valid probability distribution The likelihood function is:
 \begin{equation}
 	L(y; \theta, \phi) = \prod_{i=1}^{n} \exp\left(\frac{y_i\theta - b(\theta)}{a(\phi)} + c(y_i, \phi)\right)
 \end{equation}
-The log-likelihood of the equation is given by:
+The log-likelihood of  equation (3.2.6) is given by:
 \begin{equation}
-	\log(L(y; \theta, \phi)) = \sum_{i=1}^{n} \left(\frac{y\theta - b(\theta)}{a(\phi)} + c(y, \phi)\right)	
+	\log L(\theta, \phi) = \sum_{i=1}^n \left(\frac{y_i\theta_i - b(\theta_i)}{a(\phi)} + c(y_i, \phi)\right)
 \end{equation}
-Differentiating equation (3.2.6) with respect to $\theta$:
+Differentiating equation (3.2.7) with respect to $\theta$ gives the score function
 \begin{equation}
 	\frac{\partial \log(L(y; \theta, \phi))}{\partial \theta} = \frac{y - b'(\theta)}{a(\phi)}
 \end{equation}
-Taking expectations on both sides of equation (3.2.7):
+Setting the expectation of the score function to zero to get the mean
 \begin{equation}
-	E\left[\frac{\partial \log(L(y; \theta, \phi))}{\partial \theta}\right] = E\left[\frac{y - b'(\theta)}{a(\phi)}\right]
+	\mathbb{E}\left[\frac{\partial \log(L(y; \theta, \phi))}{\partial \theta}\right] = \frac{\mathbb{E}[y] - b'(\theta)}{a(\phi)} = 0 \implies \mathbb{E}[y] = b'(\theta)
 \end{equation}
 
+Similarly, the variance can be obtained by taking the second derivative of the
+log-likelihood
 \begin{equation}
-	=\frac{E(y) - b'(\theta)}{a(\phi)}	
-\end{equation}
-Equating equation (3.2.9) to zero, we get the mean:
-\begin{equation}
-	E(y) = b'(\theta)
+	{Var}(y) = b''(\theta) \cdot a(\phi)
 \end{equation}
 \section{Tweedie Generalized Linear Model}
 This model  extends the classical GLM framework to accommodate the unique structure of insurance claims data, which often exhibit a large proportion of zeros (no claims) and positively skewed continuous outcomes (claim amounts). In this model, the response variable $Y$ (aggregate claim amount) is assumed to follow a Tweedie distribution, parameterized by the mean $\mu$, dispersion parameter $\phi$, and power parameter $p$. When $1 < p < 2$, the Tweedie distribution exhibits a compound Poisson-Gamma structure, aligning naturally with the collective risk model in insurance. Specifically, the total claim amount $Y$ can be represented as:

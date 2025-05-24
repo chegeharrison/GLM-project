@@ -35,7 +35,7 @@
 \contentsline {section}{\numberline {3.8}The Accuracy of Predicted Aggregate Auto Insurance Claims}{23}{section.82}%
 \contentsline {subsection}{\numberline {3.8.1}Mean Square Error}{24}{subsection.83}%
 \contentsline {section}{\numberline {3.9}Data Source and Description}{24}{section.85}%
-\contentsline {chapter}{References}{24}{dummy.86}%
-\contentsline {chapter}{\numberline {A}Appendix}{27}{appendix.88}%
-\contentsline {section}{\numberline {A.1}Proposed Budget}{27}{section.89}%
-\contentsline {section}{\numberline {A.2}Project Work Plan}{28}{section.91}%
+\contentsline {chapter}{References}{25}{dummy.86}%
+\contentsline {chapter}{\numberline {A}Appendix}{29}{appendix.88}%
+\contentsline {section}{\numberline {A.1}Proposed Budget}{29}{section.89}%
+\contentsline {section}{\numberline {A.2}Project Work Plan}{30}{section.91}%
