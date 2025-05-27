@@ -87,7 +87,7 @@ This is to certify that the project proposal entitled \textsl{\lq\ttitle\rq} sub
 %\dedicatory{Dedicated to ....} 
 %\addtocontents{toc}
 
-\clearpage 
+%\clearpage 
 \pagestyle{fancy} 
 \lhead{\emph{Contents}} 
 \tableofcontents 
@@ -96,30 +96,30 @@ This is to certify that the project proposal entitled \textsl{\lq\ttitle\rq} sub
 \lhead{\emph{List of Tables}}
 \listoftables 
 
-\clearpage
+%\clearpage
 \setstretch{1.5} 
 \lhead{\emph{Abbreviations}} 
 \listofsymbols{ll} 
 {
- \textbf{AIC} & \textbf{A}kaike \textbf{I}nformation \textbf{C}riterion\\
- \textbf{BIC} & \textbf{B}ayesian \textbf{I}nformation \textbf{C}riterion\\
- \textbf{EDM} & \textbf{E}xponential \textbf{D}ispersion \textbf{M}odel\\
- \textbf{GLMs} & \textbf{G}eneralized \textbf{L}inear \textbf{M}odels\\
- \textbf{IRLS} & \textbf{I}teratively \textbf{L}east \textbf{S}quares\\
- \textbf{MAE} & \textbf{M}ean \textbf{A}bsolute \textbf{E}rror\\
- \textbf{MLE} & \textbf{M}aximum \textbf{L}ikelihood \textbf{E}stimator\\
- \textbf{MSE} & \textbf{M}ean \textbf{S}quared \textbf{E}rror\\
- \textbf{PDF} & \textbf{P}robability \textbf{D}ensity \textbf{F}unction\\
- \textbf{PMF} & \textbf{P}robability \textbf{M}ass \textbf{F}unction\\
- \textbf{RMSE} & \textbf{R}oot \textbf{M}ean \textbf{S}quared \textbf{E}rror\\
- \textbf{UBI} & \textbf{U}sage-\textbf{B}ased \textbf{I}nsurance\\
- \textbf{USA} & \textbf{U}nited \textbf{S}tates of \textbf{A}merica\\
- \textbf{WT} & \textbf{W}ald \textbf{T}est\\
+	 \textbf{AIC}&\textbf{A}kaike \textbf{I}nformation \textbf{C}riterion\\
+	 \textbf{BIC}&\textbf{B}ayesian \textbf{I}nformation \textbf{C}riterion\\
+	 \textbf{EDM}&\textbf{E}xponential \textbf{D}ispersion \textbf{M}odel\\
+	 \textbf{GLMs}&\textbf{G}eneralized \textbf{L}inear \textbf{M}odels\\
+	 \textbf{IRLS}&\textbf{I}teratively \textbf{L}east \textbf{S}quares\\
+	 \textbf{MAE}&\textbf{M}ean \textbf{A}bsolute \textbf{E}rror\\
+	 \textbf{MLE}&\textbf{M}aximum \textbf{L}ikelihood \textbf{E}stimator\\
+	 \textbf{MSE}&\textbf{M}ean \textbf{S}quared \textbf{E}rror\\
+	 \textbf{PDF}&\textbf{P}robability \textbf{D}ensity \textbf{F}unction\\
+	 \textbf{PMF}&\textbf{P}robability \textbf{M}ass \textbf{F}unction\\
+	 \textbf{RMSE}&\textbf{R}oot \textbf{M}ean \textbf{S}quared \textbf{E}rror\\
+	 \textbf{UBI}&\textbf{U}sage-\textbf{B}ased \textbf{I}nsurance\\
+	 \textbf{WT}&\textbf{W}ald \textbf{T}est\\
+	 
   
  
 }
 
-\clearpage 
+%\clearpage 
 \lhead{\emph{Symbols}} 
 \listofnomenclature{lll} 
 {
@@ -151,9 +151,9 @@ This is to certify that the project proposal entitled \textsl{\lq\ttitle\rq} sub
 	$\lambda$ & Rate parameter \\
 	}
 %\end{comment}
-\clearpage 
+%\clearpage 
 \abstract{
-	Accurate modeling of auto insurance claims is essential for insurers to establish fair premiums, manage risk, and ensure financial stability. The complexity of predicting claim costs arises from the dual nature of insurance data, which typically includes a high frequency of zero claims alongside heavily skewed positive losses. This study proposes to improve the accuracy of modeling aggregate auto insurance claims using the Tweedie Generalized Linear Model. This model is selected for its unique ability to handle both claim frequency and severity within a unified compound Poisson-Gamma framework. Parameter estimation will be performed using maximum likelihood methods via Iteratively Reweighted Least Squares. To identify the most appropriate model specification, selection criteria such as the Akaike Information Criterion and Bayesian Information Criterion will be applied. The fitted model’s adequacy will be assessed using diagnostic tests, including the chi-square and Wald tests. Predicted aggregate claim amounts will be generated using the final model, and the predictive accuracy will be evaluated using the Mean Squared Error. The data will be obtained from https://www2.math.uconn.edu/~valdez/data.html. It consists of 100,000 auto insurance policies and includes a comprehensive mix of driver characteristics, claims history, and telematics-based behavioral data. In total, the dataset contains 24 variables, comprising demographic attributes, telematics features, and two response variables. The two response (dependent) variables are the number of claims filed and the total aggregated amount of claims per policy. The expected outcome of this research is a more reliable and unified predictive framework for auto insurance claims. These improvements will assist insurers in making data-driven pricing and risk management decisions, ultimately promoting fairness and efficiency in the auto insurance sector.
+	Accurate prediction of auto insurance claim costs is crucial for insurers to ensure fair premium pricing, effective risk management, and financial sustainability. Traditional approaches often model claim frequency and severity separately, which may lead to suboptimal predictions by failing to capture the inherent relationship between how often claims occur and how costly they are. This study proposes the use of the Tweedie Generalized Linear Model to jointly model the total claim amount, which naturally incorporates both the number of claims and the associated costs. This model selected for its suitability in handling insurance data characterized by a high proportion of zero claims and positively skewed non-zero outcomes. The methodology involves formulating the Tweedie Generalized Linear Model under the exponential family, estimating parameters using maximum likelihood estimation, and applying the Newton-Raphson method for iterative solution. Model adequacy will be assessed using statistical tests including the Chi-Square goodness-of-fit test and the Wald test. To identify the most suitable distributional assumptions, model selection criteria such as the Akaike Information Criterion and the Bayesian Information Criterion will be used. Predictions of claim amounts will be derived from the fitted model using policyholder-specific predictors, and the accuracy of these predictions will be evaluated using Mean Squared Error and Mean Absolute Error. The dataset used in this study is obtained from the University of Connecticut’s website and comprises 100,000 auto insurance policies. It contains 24 variables, including demographic characteristics, telematics-based driving behavior, and claim-related information. The total aggregated claim amount per policy serves as the response variable, while all other features are used as predictors. This research propose to provide a more robust and unified modeling approach for auto insurance claims, ultimately supporting more equitable and data-driven premium setting in the insurance industry.
 }
 \mainmatter 
 \pagestyle{fancy}

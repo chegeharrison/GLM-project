@@ -1,68 +1,69 @@
 \documentclass[twoside,a4paper,12pt]{article}
 
-\usepackage{fancyhdr,times,geometry,amsmath}
+\usepackage{fancyhdr,times,geometry,amsmath,hyperref,amssymb}
 \usepackage{color}
 \geometry{a4paper, top=0.75in, bottom=0.75in, left=0.75in, right=0.75in}
-
 
 \begin{document}
 	
 	\begin{flushleft} 
-			\large{\bf{Name: Mary John       Registration Number: S030-01-1400/2019\\
-					   Name: Mary John       Registration Number: S030-01-1401/2019\\}} \vspace*{0.75in}
+		\large{\bf{Name: Harrison Chege Registration Number: S030-01-1809/2020 \\
+				Name: Dennis Nyinyi Registration Number: S030-01-1797/2020 \\}} \vspace*{0.75in}
 	\end{flushleft}
 	
-	\begin{center} \Large{ \bf{Title of my Concept Paper}} \end{center}	
-
-
-\section*{Introduction} briefly tells us about the area of your proposed interest and why such area is of significance to study. Justify why such an area is of utmost importance to do research about ( not more than 3 paragraphs).
-\begin{table}[htb]\centering
-	\caption{My table}
-	\begin{tabular}{||c||c||}
-		\hline
-		\textbf{\underline{A}} & \textbf{\underline{B}} \\
-		\hline
-		33 & 44 \\
-		\hline
-	\end{tabular}
-\end{table}
-
-
-
-\section*{Problem statement} Briefly state what the problem under investigation will be for the proposed study. Give evidence of the magnitude of the problem by either giving the statistics where applicable or citations. Remember your problem can be theoretical or practical and whichever you opt to address, make sure you have ‘convicted’ the problem (\textit{two paragraphs}).
-\section*{Research Objectives} Formulate the key questions which your study intends to explore. The questions should be in harmony with the formulated objectives and any hypotheses if any; given the natural relationships among the three. Not more than 4 research questions/ objectives should be formulated
-\section*{Literature review} Briefly review the current literature about the proposed area of research. Use journal sources and primary sources like dissertations within your area of specialization. At this level, you can show how current you are aware of the debates and developments within your chosen area of research ( \emph{not more than a page would be adequate})
-\section*{Methodology} Finally, you should briefly describe the methodology you intend to follow in conducting the proposed research. You need to show in this methodology the research orientation in terms of research paradigm; qualitative, quantitative or both.
-
-\begin{equation}
-X_t=\alpha_0+\alpha_1 X_{t-1}
-\end{equation}
-
-\begin{center}
-	$ y_{i}=mx_{2} +c +x^{2} +\frac{2}{3}+\dfrac{2}{3}+\sqrt{x}$
-\end{center}
-
-\begin{equation}
-\label{eq_line}
-y_{i}=mx_{2} +c +x^{2} +\frac{2}{3}+\dfrac{2}{3}+\sqrt{x}
-\end{equation}
-
-\begin{equation}
-\label{eq_line1}
-y_{i}=mx_{2} +c +x^{2} +\frac{2}{3}+\dfrac{2}{3}+\sqrt{x}
-\end{equation}
-
-\begin{equation}
-\label{eq_line2}
- y_{i}=mx_{2} +c +x^{2} +\frac{2}{3}+\dfrac{2}{3}+\sqrt{x}
-\end{equation}
-
-\begin{equation*}
- y_{i}=mx_{2} +c +x^{2} +\frac{2}{3}+\dfrac{2}{3}+\sqrt{x}
-\end{equation*}
-
-From Equation \ref{eq_line1} above, it can be noted that .......
-
-\section*{References} The last part of your concept paper should be a list of references (all works cited in the text) and ensure you follow the American Psychological association style of referencing (APA). Its guidelines are available on the World Wide Web. 
-
+	\begin{center} \Large{ \bf{Modeling Auto Insurance Claims using Tweedie Generalized Linear Model}} \end{center} 
+	
+	\section*{Introduction}
+	Accurately predicting auto insurance claim frequency is essential for insurers to manage risk, optimize pricing strategies, and maintain financial stability. Traditionally, risk assessment has relied on demographic factors and historical claims data to estimate the likelihood of future claims. However, advancements in telematics technology have introduced a new dimension to risk evaluation by capturing detailed driving behavior data. This wealth of granular information—such as driving speed, braking patterns, and mileage—offers a deeper understanding of risk beyond conventional methods. By integrating both traditional risk factors and telematics data, this project seeks to enhance the precision of claim frequency prediction, ultimately improving underwriting decisions and fostering a more data-driven, fair, and efficient insurance industry.
+	
+	\section*{Problem Statement}
+	Auto insurance companies continuously face the challenge of accurately assessing risk and setting premiums that fairly reflect the likelihood of future claims. Traditional risk models primarily rely on demographic factors and historical claims data, which, while useful, often fail to capture the dynamic and multifaceted nature of driving risk. These models overlook critical behavioral aspects such as sudden acceleration, harsh braking, time of travel, and road conditions, all of which significantly influence claim frequency. The rise of telematics technology presents an opportunity to bridge this gap by providing real-time, high-resolution data on driving patterns, vehicle usage, and environmental factors. However, despite its potential, effectively integrating telematics data into risk modeling remains a complex task, requiring robust analytical approaches to extract meaningful insights. This study aims to address these challenges by leveraging both traditional and telematics-based risk factors to enhance the accuracy of claim frequency prediction, ultimately leading to more precise risk assessment and fairer premium pricing.
+	
+	\subsection*{General Objective:}
+	The general objective of the study is to predict auto insurance claims frequency using the generalized linear model.
+	
+	\subsection*{Specific Objectives:}
+	\begin{enumerate}
+		\renewcommand{\labelenumi}{\roman{enumi}.}
+		\item To fit generalized linear model.
+		\item To assess the adequacy of the fitted model.
+		\item Predict the frequency of auto insurance claims using the fitted model.
+		\item To test the accuracy of the prediction.
+	\end{enumerate}
+	
+	\section*{Methodology}
+	
+	The Generalized Linear Model is a statistical model that enables the study of dependent variables. In our case, claim frequency is a count variable with excess  policies have zero claims, so we will explore Poisson, Negative Binomial, and Zero-Inflated distributions. The generalized linear model equation has the following general form:
+	
+	\begin{equation}
+		g(\mu) = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \dots + \beta_n X_n \label{eq:glm}
+	\end{equation}
+	
+	where:
+	
+	\begin{itemize}
+		\item $\mu$: represents the expected frequency of insurance claims.
+		\item $g(\mu)$: represents the link function applied to the expected frequency (typically a log link for count data to ensure non-negative predictions).
+		\item $X_1, X_2, \dots, X_n$: represents the factors influencing claim frequency, including traditional variables  and telematics variables.
+		\item $\beta_0$: represents the intercept term.
+		\item $\beta_1, \beta_2, \dots, \beta_n$: represents coefficients of the factors influencing claim frequency.
+	\end{itemize}
+	
+	
+	
+	
+	\section*{Data Source and Description}
+	
+	The dataset was obtained from \url {https://www2.math.uconn.edu/~valdez/data.html}. It contains 100,000 observations and 21 variables, encompassing both traditional risk factors and telematics-based driving behavior data relevant to auto insurance claims. The traditional risk factors include insured age, credit score, car age, annual miles driven, and years without claims, which provide insights into policyholder risk profiles. The telematics-based variables capture driving behavior patterns, including Aggregated amount of claims during observation, total miles driven, percentage of annual miles driven, proportion of driving during morning and evening rush hours, geographical territory, weekday and weekend driving distribution, average driving days per week, braking intensity over short distances, and percentage of trips lasting more than two and three hours. The target variable for prediction is number of claims during observation, filed by a policyholder. 
+	
+	
+	\begin{thebibliography}{9}
+		\bibitem{Abdel} 
+		Ayuso, M., Genest, C., Painchaud, G.,  Plante, J.-F. (2015). Usage-based auto insurance: The effects of telematics on driving behaviour. ASTIN Bulletin, 45(2), 375-404.
+		\bibitem{Aziz2006} 
+		Debiasi, M.,  Cummins, J. D. (2019). Telematics data in automobile insurance: Use of generalized additive models for location-based pricing. Risk Management and Insurance Review, 22(1), 7-31
+		\bibitem{LiFaff2019} 
+		Jefersons, T., Santana, F., McGilchrist, C. (2021). A practitioner’s guide to Tweedie GLMs for insurance ratemaking. Australian Actuarial Journal, 13(1), 1-34.
+	\end{thebibliography}
 \end{document}
+

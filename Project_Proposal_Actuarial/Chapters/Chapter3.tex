@@ -3,9 +3,9 @@
 \lhead{Chapter 3. \emph{Methodology}} 
 %----------------------------------------------------------------------------------------
 \section{Introduction}
-This chapter presents a detailed proposed description of the methodology. Section 3.2 discusses generalized linear models, including their assumptions, components of the generalized linear models, exponential family of distribution and introduces the Tweedie Generalized Linear Model in Section 3.2.3 and tweedie distributions family. Section 3.3 focuses on parameter estimation using the maximum likelihood estimation method. Section 3.4 addresses the selection of the most appropriate distribution for modeling claims through selection criteria such as the Akaike Information Criterion  and the Bayesian Information Criterion. Section 3.5 evaluates the adequacy of the fitted model using Chi-Square goodness-of-fit $\chi^2$ test and the Wald test. Section 3.6 covers prediction of aggregate auto insurance claims using the fitted model, while Section 3.7 evaluates the accuracy of predicted claims using  Mean Squared Error. Lastly, Section 3.8 provides the data source and a detailed description of the dataset used in this study.
+This chapter presents a detailed proposed description of the methodology. Section 3.2 discusses generalized linear models, including their assumptions, components of the generalized linear models, exponential family of distribution and introduces the Tweedie Generalized Linear Model in Section 3.3 and tweedie distributions family. Section 3.3 focuses on parameter estimation using the maximum likelihood estimation method and Newton-Raphson method. Section 3.5 evaluates the adequacy of the fitted model using Chi-Square goodness-of-fit $\chi^2$ test and the Wald test.Section 3.6 addresses the selection of the most appropriate distribution for modeling claims through selection criteria such as the Akaike Information Criterion  and the Bayesian Information Criterion. Section 3.7 covers prediction of  auto insurance claims frequency and severity, while Section 3.8 evaluates the checking the accuracy of predictions claims using  Mean Squared Error and Mean Absolute Error. Lastly, Section 3.9 provides the data source and a detailed description of the dataset used in this study.
 \section{Generalized Linear Models}
-Generalized Linear Models (GLMs) provide a flexible framework for modeling
+Generalized Linear Models  provide a flexible framework for modeling
 response variables that do not necessarily follow a normal distribution. In this study, GLMs
 are employed to model key aspects of auto insurance claims data, which are
 characterized by a combination of discrete claim counts (frequency) and continuous claim amounts (severity). The general form of a GLM is
@@ -93,28 +93,20 @@ log-likelihood
 	{Var}(y) = b''(\theta) \cdot a(\phi)
 \end{equation}
 \section{Tweedie Generalized Linear Model}
-This model  extends the classical GLM framework to accommodate the unique structure of insurance claims data, which often exhibit a large proportion of zeros (no claims) and positively skewed continuous outcomes (claim amounts). In this model, the response variable $Y$ (aggregate claim amount) is assumed to follow a Tweedie distribution, parameterized by the mean $\mu$, dispersion parameter $\phi$, and power parameter $p$. When $1 < p < 2$, the Tweedie distribution exhibits a compound Poisson-Gamma structure, aligning naturally with the collective risk model in insurance. Specifically, the total claim amount $Y$ can be represented as:
+The Tweedie Generalized Linear Model  is a specialized case within the broader GLM framework that is particularly suited for modeling insurance claim data, especially when the response variable displays both a high frequency of zero outcomes and a right-skewed continuous distribution for non-zero outcomes. Such data characteristics are common in auto insurance, where many policyholders file no claims, while a few file high-cost claims. GLMs model a target variable $Y$ from the exponential family of distributions, linking the mean $\mu$ of the response to explanatory variables $\mathbf{X}$ through a link function. The Tweedie distribution, which is a member of the exponential family, allows for a variance function of the form:
 \begin{equation}
-	Y =
-	\begin{cases}
-		0 & \text{if } N = 0 \\
-		\sum_{i=1}^{N} Z_i & \text{if } N > 0
-	\end{cases}
+	\mathrm{Var}(Y) = \phi \mu^p
 \end{equation}
-where $N \sim \text{Poisson}(\lambda)$ denotes the claim frequency and $Z_i \sim \text{Gamma}(\alpha, \beta)$ represents the individual claim severity, with $N$ independent of $\{Z_i\}$.
-The Tweedie GLM links the mean response to covariates $\mathbf{X}$ via a log-link function $ \log(\mu) = \mathbf{X} \boldsymbol{\beta} $ and models the variance as $ \mathrm{Var}(Y) = \phi \mu^p $ which captures the overdispersion commonly observed in insurance data.
-
-The probability density function (PDF) of the Tweedie distribution does not have a closed-form in general, but can be expressed as:
+where $\phi > 0$ is the dispersion parameter, and $p$ is the power parameter. The random component of the Tweedie GLM uses  $ \log(\mu) = \mathbf{X} \boldsymbol{\beta} $ as log-link function. This formulation ensures that the predicted mean is strictly positive and enables multiplicative effects of the predictors common in insurance pricing models. Although the Tweedie PDF does not have a closed-form expression, it is defined via its cumulant function and belongs to the exponential dispersion model family:
 \begin{equation}
-	f(y | \mu, \phi,p) = \alpha(y, \phi,p) \cdot exp \left[ \frac{1}{\phi} \left( y\cdot\frac{\mu^{1-p}}{1-p} - \frac{\mu^{2-p}}{2-p} \right) \right]
+	f(y|\mu, \phi, p) = a(y, \phi, p) \cdot \exp \left( \frac{1}{\phi} \left( y \cdot \frac{\mu^{1-p}}{1 - p} - \frac{\mu^{2-p}}{2 - p} \right) \right) \quad \text{where } y > 0,\, p \in (1, 3)
 \end{equation}
-where $\alpha(y, \phi, p)$ is a normalization constant.
-
-This modeling approach is particularly advantageous for auto insurance claims, as it enables simultaneous modeling of claim frequency and severity in a unified framework, improving predictive accuracy and interpretability over traditional methods that treat these components separately.
+where $a(y, \phi, p)$ is a normalization constant that ensures the function integrates to one. The specific form of the Tweedie distribution depends on the value of $p$, which determines the specific type of distribution it represents. The Tweedie family includes five distributionswhich are Normal, Poisson, Gamma, Inverse Gaussian, and the Compound Poisson-Gamma. The behavior of the Tweedie distribution is influenced by the power parameter $p$, which determines the specific member of the exponential dispersion family it represents. Different values of $p$ correspond to different distributions, each suited for particular types of data. Table~\ref{tab:tweedie-family} summarizes the key distributions within the Tweedie family and their typical use cases based on the value of $p$.
 
 \begin{table}[h]
 	\centering
 	\caption{Summary of Tweedie Distribution family varying by power parameter $p$}
+	\label{tab:tweedie-family}
 	\begin{tabular}{l l l}
 		\toprule
 		\textbf{Power Parameter $p$} & \textbf{Distribution Model} & \textbf{Characteristics and use case} \\
@@ -181,92 +173,100 @@ The expected value and the variance of the Poisson distribution is given by:
 
 \subsection*{Compound Poisson-Gamma Distribution }
 
-The Compound Poisson-Gamma distribution is a versatile distribution that arises within the Tweedie family when the power parameter $p$ falls between 1 and 2. It is particularly well-suited for modeling pure premium in insurance, where the number of claims (frequency) and the cost per claim (severity) are combined. The Compound Poisson-Gamma distribution combines a discrete Poisson process (for claim counts) with a continuous Gamma distribution (for claim severity).
-A random variable $X$ following a Compound Poisson-Gamma distribution can be represented as the sum of $N$ independent and identically distributed Gamma random variables, where $N$ follows a Poisson distribution:
-
+The Compound Poisson-Gamma distribution arises when modeling aggregate claim amounts, where the number of claims follows a Poisson distribution and the claim sizes follow a Gamma distribution. This distribution is central to the Tweedie family when the power parameter $p$ lies between 1 and 2. It is particularly well-suited for modeling pure premiums in insurance, where both claim frequency and severity must be considered jointly. Let $N \sim \text{Poisson}(\lambda)$ represent the number of claims, and let $Z_i \sim \text{Gamma}(\alpha, \beta)$ be the claim amount for the $i$th claim. The aggregate claim amount $Y$ can then be modeled as:
 \begin{equation}
-	X = \sum_{i=1}^{N} Y_i
+	Y = \sum_{i=1}^{N} Z_i
 \end{equation}
-
-Where $N$ follows a Poisson distribution with parameter $\lambda$, each $Y_i$ follows a Gamma distribution with shape parameter $k$ and scale parameter $\theta$ and
-$N$ and $Y_i$ are independent.
-
-
-The probability density function of the Compound Poisson-Gamma distribution is complex and does not have a simple closed form. However, it can be expressed as an infinite sum:
-
+where $N$ and the $Z_i$ are independent. This model captures both the randomness in the number of claims and the variability in claim amounts.The PDF of $Y$ does not have a simple closed form but can be expressed as a compound distribution:
 \begin{equation}
-	f_X(x) =  e^{-\lambda} \sum_{n=1}^{\infty} \frac{\lambda^n}{n!} f_{Y}^{*n}(x)
+	f_Y(y) = \sum_{n=0}^{\infty} P(N = n) \cdot f_{Z_1} * f_{Z_2} * \cdots * f_{Z_n}(y)
 \end{equation}
-
-Where $\lambda$ is the poisson parameter and $f_{Y}^{*n}(x)$ is the n-fold convolution of the Gamma PDF with itself..
-
-
-The mean and variance of the Compound Poisson-Gamma distribution are:
-
+where $f_{Z_i}$ is the PDF of the Gamma distribution and $*$ denotes convolution. For a Gamma distribution with parameters $\alpha$ and $\beta$, the PDF is:
 \begin{equation}
-	E[X] = \lambda k \theta
+	f_Z(z) = \frac{\beta^\alpha}{\Gamma(\alpha)} z^{\alpha - 1} e^{-\beta z}, \quad z > 0
 \end{equation}
-
+The Poisson probability mass function is:
 \begin{equation}
-	Var[X] = \lambda k \theta^2 (1 + k)
+	P(N = k) = \frac{\lambda^k e^{-\lambda}}{k!}, \quad k = 0, 1, 2, \ldots
 \end{equation}
+Combining these, the PDF of the compound distribution becomes:
+\begin{equation}
+	f_Y(y) = \sum_{k=1}^{\infty} \frac{\lambda^k e^{-\lambda}}{k!} \left( \frac{\beta^{\alpha k} y^{\alpha k - 1} e^{-\beta y}}{\Gamma(\alpha k)} \right)
+\end{equation}
+The expected value of $Y$ is obtained using the law of total expectation:
+\[
+\mathbb{E}[Y] = \mathbb{E}\left[\sum_{i=1}^{N} Z_i \right] = \mathbb{E}[N] \cdot \mathbb{E}[Z_i] = \lambda \cdot \frac{\alpha}{\beta}
+\]
+where $\mathbb{E}[N] = \lambda$ and $\mathbb{E}[Z_i] = \alpha/\beta$ for the Gamma distribution.
+The variance is obtained using the law of total variance:
+\[
+\mathrm{Var}(Y) = \mathbb{E}[ \mathrm{Var}(Y | N)] + \mathrm{Var}( \mathbb{E}[Y | N] )
+\]
+Since $Y | N = n$ is the sum of $n$ i.i.d. Gamma random variables:
+\[
+\mathrm{Var}(Y) = \mathbb{E}[N] \cdot \mathrm{Var}[Z_i] + \mathrm{Var}(N) \cdot \left( \mathbb{E}[Z_i] \right)^2
+\]
+Substituting:
+\[
+\mathrm{Var}(Y) = \lambda \cdot \frac{\alpha}{\beta^2} + \lambda \cdot \left( \frac{\alpha}{\beta} \right)^2 = \lambda \left( \frac{\alpha}{\beta^2} + \frac{\alpha^2}{\beta^2} \right)
+\]
+The distribution is positively skewed, especially when $\lambda$ is small (many zeros) and $\alpha$ is small (heavier tails). It has a heavy right tail due to the convolution of positive continuous variables.
 
-
-\section{Parameter Estimation of the Fitted Tweedie Generalized Linear Model}
+\section{Parameter Estimation of the Fitted  Model}
 
 Parameter estimation involves calculating the most likely values of the parameters in the population, given the observed data. The parameters of a GLM are estimated using the maximum likelihood estimation (MLE) method. We aim to maximize the likelihood while estimating the parameters.
 The likelihood function can be  written as 
 \begin{equation}
-	L(\theta, \phi) = \prod_{i=1}^{n} f_i(\theta, \phi \mid y)
+	L(\theta, \phi) = \prod_{i=1}^{n} f(y_i \mid \theta_i, \phi)
 \end{equation}
+Taking the natural logarithm gives the log-likelihood function:
+\begin{equation}
+	\ell(\boldsymbol{\beta}, \phi) = \sum_{i=1}^{n} \left( \frac{y_i \theta_i(\boldsymbol{\beta}) - b(\theta_i)}{a(\phi)} + c(y_i, \phi) \right)
+\end{equation}
+The canonical parameter $\theta_i$ is linked to the mean response $\mu_i$ via the link function $g(\mu_i) = \eta_i = \mathbf{x}_i^\top \boldsymbol{\beta}$. Since $\mu_i$ depends on $\boldsymbol{\beta}$, the log-likelihood function $\ell(\boldsymbol{\beta}, \phi)$ is differentiated with respect to $\beta_j$ using the chain rule to obtain the maximum likelihood estimates:
+\begin{equation}
+	\frac{\partial \ell}{\partial \beta_j}
+	= \sum_{i=1}^{n} 
+	\left( 
+	\frac{\partial \ell}{\partial \theta_i} 
+	\cdot \frac{d \theta_i}{d \mu_i} 
+	\cdot \frac{d \mu_i}{d \eta_i} 
+	\cdot \frac{d \eta_i}{d \beta_j} 
+	\right)
+\end{equation}
+Each term is computed as follows:
+$\frac{\partial \ell}{\partial \theta_i} = \frac{y_i - \mu_i}{a(\phi)}$, 
+$\frac{d \theta_i}{d \mu_i} = \frac{1}{b''(\theta_i)}$, 
+$\frac{d \mu_i}{d \eta_i} = \frac{1}{g'(\mu_i)}$, and 
+$\frac{d \eta_i}{d \beta_j} = x_{ij}$.
 
-The log-likelihood is given by:
+Combining these gives the score function:
+\begin{equation}
+	\frac{\partial \ell(\boldsymbol{\beta}, \phi)}{\partial \beta_j} 
+	= \sum_{i=1}^{n} 
+	\frac{(y_i - \mu_i) x_{ij}}{a(\phi) \cdot b''(\theta_i) \cdot g'(\mu_i)}
+\end{equation} 
+Since this equation generally has no closed-form solution, it cannot be solved analytically. Newton-Raphson method is introduced as a practical method for estimating the regression parameters in this model.
+\subsection*{Newton-Raphson Method}
+
+The Newton-Raphson method is an iterative numerical technique used to solve non-linear equations, including the score equations derived in maximum likelihood estimation. In GLMs, the method updates the parameter vector $\boldsymbol{\beta}$ as follows:
 
 \begin{equation}
-	l(\beta, \phi) = \sum_{i=1}^{n} \left( \frac{y_i \theta_i - b(\theta_i)}{a(\phi)} + c(y_i, \phi) \right)
+	\boldsymbol{\hat\beta}^{(r+1)} = \boldsymbol{\hat\beta}^{(r)} - \left[ \frac{\partial^2 \ell(\boldsymbol{\beta}^{(r)})}{\partial \boldsymbol{\beta} \partial \boldsymbol{\beta}^\top} \right]^{-1} \cdot \left( \frac{\partial \ell(\boldsymbol{\hat\beta}^{(r)})}{\partial \boldsymbol{\beta}} \right)
 \end{equation}
 
-The maximum will be obtained by differentiating $l(\beta, \phi)$ with respect to $\beta_j$:
-
+where $\frac{\partial \ell}{\partial \boldsymbol{\beta}}$ is the score vector, and the Hessian matrix contains the second-order partial derivatives of the log-likelihood. This method continues iteratively until the change in $\boldsymbol{\beta}$ between steps is sufficiently small, indicating convergence. In practice, directly computing the observed Hessian matrix can be computationally unstable or complex. Fisher Scoring method, a modified version of Newton-Raphson, replaces the observed Hessian with its expected value, known as the Fisher Information Matrix to improves numerical stability while maintaining convergence properties. The update equation becomes:
 \begin{equation}
-	\frac{\partial l(\beta, \phi)}{\partial \beta_j} = \sum_{i=1}^{n} \frac{\partial}{\partial \beta_j} \left\{ \frac{y_i \theta_i - b(\theta_i)}{a(\phi)} + c(y_i, \phi) \right\} = \sum_{i=1}^{n} \frac{1}{a(\phi)} \left[ y_i \frac{\partial \theta_i}{\partial \beta_j} - \frac{\partial b(\theta_i)}{\partial \beta_j} \right]
+	\boldsymbol{\hat\beta}^{(r+1)} = \boldsymbol{\hat\beta}^{(r)} + \left[ \mathbb{E} \left( -\frac{\partial^2 \ell(\boldsymbol{\hat\beta}^{(r)})}{\partial \boldsymbol{\beta} \partial \boldsymbol{\beta}^\top} \right) \right]^{-1} \cdot \left( \frac{\partial \ell(\boldsymbol{\hat\beta}^{(r)})}{\partial \boldsymbol{\beta}} \right)
 \end{equation}
-
-Differentiating equation (3.3.3) using the chain rule and equating to zero to get the MLE:
-
-\begin{equation}
-	\frac{\partial l(\beta, \phi)}{\partial \beta_j} = \sum_{i=1}^{n} \frac{(y_i - \mu_i) x_{ij}}{a(\phi) b''(\theta_i) g'(\mu_i)}
-\end{equation}
-
-For parameters $\beta_j$, we assume:
-
-\begin{equation}
-	\phi_i = \frac{\phi}{a_i}
-\end{equation}
-
-where $\phi$ is a single dispersion parameter and $a_i$ are known prior weights. The estimating equations are then:
-
-\begin{equation}
-	\frac{\partial l(\beta, \phi)}{\partial \beta_j} = \sum_{i=1}^{n} a_i (y_i - \mu_i) V(\mu_i) x_{ij} g'(\mu_i) = 0
-\end{equation}
-
-which does not depend on $\phi$ (which may be unknown). A general method of solving score equations is the iterative algorithm Fisher's Method of Scoring (derived from a Taylor’s expansion of $s(\beta)$). In the $r$-th iteration, the new estimate $\beta^{(r+1)}$ is obtained from the previous estimate $\beta^{(r)}$ by:
-
-\begin{equation}
-	\beta^{(r+1)} = \beta^{(r)} + s(\beta^{(r)}) \mathbb{E} \left[ H(\beta^{(r)}) \right]^{-1}
-\end{equation}
-
-where $H$ is the Hessian matrix: the matrix of the second derivatives of the log-likelihood.
-
-
 \section{Adequacy of the Fitted Model}
 To check the adequacy of the fitted model, this study will employ two statistical tests: the Chi-square goodness-of-fit test and the Wald test. These tests assess how well the model explains the observed data by measuring the variation between the predicted and actual values.
 \subsection{Chi-Squared Goodness-of-Fit Test}
 The chi-square goodness of fit test assesses how closely the observed data align with the fitted model. It serves as a statistical hypothesis test to ascertain if a variable conforms to a specified distribution. The hypotheses are:
 \begin{equation}
 	\begin{aligned}
-		H_0 &: \text{The observed and expected values are identically distributed.} \\
-		H_1 &: \text{The observed and expected values are not identically distributed.}
+		H_0 &: \text{Claims data follows a particular distribution in the Tweedie family.} \\
+		H_1 &: \text{Claims data does not follow the particular distribution in the Tweedie family.}
 	\end{aligned}
 \end{equation}
 
@@ -297,48 +297,50 @@ where $\hat{\beta_i}$ represents the maximum likelihood estimator. Under $ H_0 $
 
 
 \section{Selection of the Most Appropriate Distribution for Modeling Claims}
-This section discusses the process of selecting the most appropriate probability distribution for modeling the response variable aggregate insurance claim amounts. The selection process is guided by information criteria such as the Akaike Information Criterion (AIC) and Bayesian Information Criterion (BIC).
+This section discusses the process of selecting the most appropriate probability distribution for modeling the response variable aggregate insurance claim amounts. The selection process is guided by information criteria such as the Akaike Information Criterion and Bayesian Information Criterion.
 
 \subsection{Alkaike Information Criterion}
-The Akaike Information Criterion (AIC) is a commonly used metric for model selection, particularly when comparing multiple models fitted to the same dataset. It balances model goodness-of-fit with model complexity, penalizing models with more parameters to avoid overfitting. The AIC is defined as:
+The Akaike Information Criterion is a commonly used metric for model selection, particularly when comparing multiple models fitted to the same dataset. It balances model goodness-of-fit with model complexity, penalizing models with more parameters to avoid overfitting. The AIC is defined as:
 \begin{equation}
 	AIC = 2k - 2 \log(\hat{L})
 \end{equation}
 where $k$ is the number of parameters in the model, and $\hat{L}$ is the maximized value of the likelihood function for the model. Lower AIC values indicate a better model fit.
 \subsection{Bayesian Information Criterion}
-The Bayesian Information Criterion (BIC) is another widely used criterion for model selection. While similar to AIC, BIC introduces a stronger penalty for model complexity based on sample size. It is calculated as:
+The Bayesian Information Criterion is another widely used criterion for model selection. While similar to AIC, BIC introduces a stronger penalty for model complexity based on sample size. It is calculated as:
 \begin{equation}
 	BIC = -2 \log(\hat{L}) + k \log(n)
 \end{equation}
 where $\hat{L}$ is the maximized value of the likelihood function for the model, $k$ is the number of parameters in the model, and $n$ is the sample size, which represents the number of observations in the data.
 
-\section{Prediction of Aggregate Auto Insurance Claims using the Fitted Tweedie Generalized Linear Model}
+\section{Predicting Auto Insurance Claims Frequency and Severity}
 The auto insurance dataset used in this study includes policyholder demographics, claims history, and telematics data. The goal is to predict the expected total claim cost per policyholder, denoted $Y_i$, using the Tweedie Generalized Linear Model (GLM). The response variable $Y_i$ represents the aggregate claim amount, which accounts for both the number of claims (frequency) and the size of each claim (severity). This aligns with the collective risk model, where:
 \[
 Y_i = \sum_{j=1}^{N_i} Z_j, \quad N_i \sim \text{Poisson}(\lambda_i), \quad Z_j \sim \text{Gamma}(\alpha, \beta)
 \]
-The Tweedie GLM directly models the expected value of $Y_i$ as a function of policyholder-specific features $\mathbf{X}_i$, incorporating this compound structure.
-
-The conditional expectation of the response variable given the predictors is modeled as:
+where $ N_i $ denotes the number of claims for policyholder $ i $ (claim frequency),
+and $ Z_j $ represents the individual claim amount (claim severity). The Tweedie GLM allows modeling of the conditional expectation of the total claim amount as a function of policyholder-specific features $\mathbf{X}_i$, incorporating this compound structure. The conditional expectation of the response variable given the predictors is modeled as:
 \begin{equation}
-	E(\hat{Y_i} \mid \mathbf{X}_i) = \mu_i = g^{-1} \left( \hat{\beta_0} + \sum_{j=1}^{p} \hat{\beta_j} X_{ij} \right)
+	\mathbb{E}(Y_i \mid \mathbf{X}_i) = \mu_i = g^{-1}(\eta_i) = g^{-1} \left( \hat\beta_0 + \sum_{j=1}^{p} \hat\beta_j X_{ij} \right)
 \end{equation}
-where: $\mu_i$ is the predicted aggregate claim cost for policyholder $i$, $g^{-1}(.)$ is the inverse of the canonical link function (log-link for Tweedie), $\hat{\beta_0}$ is the intercept, $\hat{\beta_j}$ are the estimated regression coefficients, $X_{ij}$ are the predictor variables for observation $i$.
+where $\mu_i$ is the predicted aggregate claim cost for policyholder $i$, $g^{-1}(.)$ is the inverse of the canonical link function (log-link for Tweedie), $\hat{\beta_0}$ is the intercept, $\hat{\beta_j}$ are the estimated regression coefficients, $X_{ij}$ are the predictor variables for observation $i$.
 The log-link function is used, so the predicted mean is given by:
 \begin{equation}
 	\mu_i = \exp\left( \hat{\beta_0} + \sum_{j=1}^{p} \hat{\beta_j} X_{ij} \right)
 \end{equation}
 This predicted value $\mu_i$ corresponds to the expected aggregate claim cost (pure premium) for each policyholder. 
-\section{The Accuracy of Predicted  Aggregate Auto Insurance Claims}
-To evaluate the performance of the fitted Tweedie Generalized Linear Model, this section assesses how accurately the model predicts the aggregate claim amount for each policyholder. Since the Tweedie distribution accommodates both claim frequency and severity within a single compound Poisson-Gamma framework, the model directly predicts the total expected claims. To quantify prediction performance, we employ the Mean Squared Error. This metric measures the average of the squared differences between actual and predicted claim amounts, providing insight into the model’s accuracy in estimating real-world insurance claims.
+\section{Checking the Accuracy of the Prediction}
+To evaluate the performance of the fitted Tweedie Generalized Linear Model, this section assesses how accurately the model predicts the aggregate claim amount for each policyholder. Since the Tweedie distribution accommodates both claim frequency and severity within a single compound Poisson-Gamma framework, the model directly predicts the total expected claims. To quantify prediction performance, we employ the Mean Squared Error and Mean Absolute Error. 
 \subsection{Mean Square Error}
-The Mean Squared Error (MSE) quantifies the degree of inaccuracies in statistical models by evaluating the average of the squared differences between observed and predicted values. It is alternatively referred to as the mean squared deviation. Ideally, the observed and predicted values should exhibit a high degree of proximity to each other. Mathematically, the Mean Squared Error is expressed as follows:
+The Mean Squared Error quantifies the degree of inaccuracies in statistical models by evaluating the average of the squared differences between observed and predicted values. It is alternatively referred to as the mean squared deviation. Ideally, the observed and predicted values should exhibit a high degree of proximity to each other. Mathematically, the MSE is expressed as follows:
 \begin{equation}
 MSE = \frac{1}{n} \sum_{i=1}^{n} (Y_i - \hat{Y_i})^2
 \end{equation}
 The MSE measures how close the regression line is to a set of data points. A high MSE means that data points are spread out widely from their average, while a low MSE means that the data points are closely clustered around the average. A lower MSE is preferred because it signifies that our predictions are more accurate compared to a situation with a higher MSE. In the context of auto insurance claim frequency prediction, a lower MSE indicates that the model's predictions of the number of claims are closer to the actual observed claim frequencies, thus demonstrating better predictive accuracy.
-
+\subsection{Mean Absolute Error}
+Mean Absolute Error measures the average absolute difference between predicted values and observed values. Unlike Mean Squared Error (MSE), which squares the errors and therefore penalizes large deviations more heavily, MAE treats all errors equally, making it more robust to outliers. It is calculated as:
+\begin{equation}
+	\text{MAE} = \frac{1}{n} \sum_{i=1}^{n} |y_i - \hat{\mu}_i|
+\end{equation}
+where $y_i$ is the observed claim amount, $\hat{\mu}_i$ is the predicted value from the model, and $n$ is the number of observations. While MSE emphasizes large prediction errors, MAE provides a more balanced and interpretable view of the model's average performance. Using both metrics offers complementary insights into the model’s accuracy and reliability.
 \section{Data Source and Description}
-
-The dataset used in this study was obtained from \url{https://www2.math.uconn.edu/~valdez/data.html}. It consists of 100,000 auto insurance policies and includes a comprehensive mix of driver characteristics, claims history, and telematics-based behavioral data. In total, the dataset contains 24 variables, comprising demographic attributes, telematics features, and two response variables. The demographic variables include policy duration, insured driver's age, sex, vehicle age, marital status, car use, credit score, geographic region, annual miles driven, years without claims, and territory. The telematics variables capture various aspects of driving behavior, such as the annualized percentage of time on the road, total miles driven, average percentage of driving during the week, within four hours, on weekdays, weekends, and during rush hours. They also include the mean number of active driving days per week, the average number of sudden accelerations and sudden brakes per 1,000 miles, and the average number of sharp turns per 1,000 miles with an intensity between 8 m/s and 12 m/s. The two response (dependent) variables are the number of claims filed and the total aggregated amount of claims per policy. All other variables serve as independent predictors in modeling the frequency and severity of insurance claims.
-
+The dataset used in this study was obtained from \url{https://www2.math.uconn.edu/~valdez/data.html}. It consists of 100,000 auto insurance policies and includes detailed information on driver demographics, claims history, and telematics-based behavioral data. In total, the dataset contains 24 variables, comprising demographic attributes, telematics features, and claim-related information. The demographic variables include policy duration, insured driver's age, sex, vehicle age, marital status, car use, credit score, geographic region, annual miles driven, years without claims, and territory. The telematics variables capture various aspects of driving behavior, such as the annualized percentage of time on the road, total miles driven, and average driving percentages during specific periods including weekdays, weekends, within four hours, and during rush hours. Additional variables include the average number of active driving days per week, sudden accelerations and brakes per 1,000 miles, and sharp turns per 1,000 miles with an intensity between 8 m/s and 12 m/s. The study uses the total aggregated amount of claims per policy as the response variable. This variable reflects both the number of claims and the associated claim costs.
