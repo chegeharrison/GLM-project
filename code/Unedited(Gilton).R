@@ -1,3 +1,4 @@
+#Load libraries####
 library(tidyverse)
 library(aod)
 library(tweedie)
@@ -9,7 +10,7 @@ library(readr)
 library(performance)  # for model diagnostics
 library(mgcv)         # used by tweedie for fitting
 
-#### Read the aggregated dataset####
+#Read the aggregated data set####
 data <- read_csv("Documents/project/data/aggregated_telematics_24vars.csv")
 glimpse(data)
 summary(data)
@@ -21,6 +22,10 @@ colSums(is.na(data))
 
 # For Gamma and Inverse Gaussian, filter to positive claims only
 positive_data <- data %>% filter(AMT_Claim > 0 | NB_Claim > 0)
+
+# Create Total Claim variable (frequency × severity)
+data <- data %>%
+  mutate(Total_Claim = NB_Claim * AMT_Claim)
 
 # Step 1: Convert categorical variables to factors
 data <- data %>%
@@ -49,14 +54,14 @@ summary(data$Car.age)
 summary(data$AMT_Claim)
 str(data)
 
-#data visualization####
+#Data visualization####
 # Histogram: Number of Claims (NB_Claim)
 ggplot(data, aes(x = NB_Claim)) +
   geom_histogram(binwidth = 1, fill = "skyblue", color = "black") +
   labs(title = "Histogram of Number of Claims", x = "Number of Claims", y = "Count")
 
 # Histogram: Amount of Claims (AMT_Claim)
-ggplot(positive_data, aes(x = AMT_Claim)) +
+ggplot(data %>% filter(AMT_Claim > 0), aes(x = AMT_Claim)) +
   geom_histogram(bins = 20, fill = "tomato", color = "black") +
   scale_x_log10(labels = scales::comma) +
   labs(title = "Histogram of Non-Zero Claim Amounts (Log Scale)", x = "Claim Amount (log scale)", y = "Count")
@@ -100,7 +105,7 @@ table_amount <- data.frame(
 # View result
 print(table_amount)
 
-# Parameter Estimates####
+#Parameter Estimates####
 # Calculate parameter estimates
 lambda_mle_poisson <- mean(positive_claims$NB_Claim)
 
@@ -122,10 +127,10 @@ sigma_mle_normal <- sd(positive_claims$AMT_Claim)^2
 param_table <- data.frame(
   Distribution = c(
     "Poisson", 
-    "Compound Poisson-Gamma", "Compound Poisson-Gamma",
-    "Gamma", "Gamma",
-    "Normal", "Normal",
-    "Inverse Gaussian", "Inverse Gaussian"
+    "Compound Poisson-Gamma", "",
+    "Gamma", "",
+    "Normal", "",
+    "Inverse Gaussian", ""
   ),
   Parameter = c(
     "λ", 
@@ -152,22 +157,23 @@ data_train <- training(data_split)
 data_test <- testing(data_split)
 
 # Define the formula (do NOT include NB_Claim as a predictor)
-formula_claim <- AMT_Claim ~ Insured.age + Insured.sex + Car.age + Marital +
+formula_claim <- Total_Claim ~ Insured.age + Insured.sex + Car.age + Marital +
   Car.use + Credit.score + Region + Annual.miles.drive + Years.noclaims +
-  Territory + Annualized.pct.time.road + Total.miles.driven 
-formula_freq <- NB_Claim ~ Insured.age + Insured.sex + Car.age + Marital +
-  Car.use + Credit.score + Region + Annual.miles.drive + Years.noclaims +
-  Territory + Annualized.pct.time.road + Total.miles.driven 
-# Fit models on full data 
+  Territory + Annualized.pct.time.road + Total.miles.driven + Avg.pct.drive.week + Avg.pct.drive.4hrs + Avg.pct.drive.wkday + 
+  Avg.pct.drive.rush + Mean.days.used.week + Avg.sudden.accel.per.1000mi + Avg.sudden.brakes.per.1000mi +
+  Avg.turns.per.1000mi.int.8.12
+
+#Model fitting---- 
 # Fit models
 models <- list(
-  Poisson = glm(formula_freq, data = data, family = poisson(link = "log")),
+  #Poisson = glm(formula_freq, data = data, family = poisson(link = "log")),
   Normal = glm(formula_claim, data = data_train, family = gaussian(link = "identity")),
-  `Compound Poisson Gamma` = glm(formula_freq, data = data_train, family = tweedie(var.power = 1.5, link.power = 0)),
+  `Compound Poisson Gamma` = glm(formula_claim, data = data_train, family = tweedie(var.power = 1.5, link.power = 0)),
   Gamma = glm(formula_claim, data = data_train, family = Gamma(link = "log")),
   `Inverse Gaussian` = glm(formula_claim, data = data_train, family = gaussian(link = "log"))
 )
 
+#Adequacy of the models----
 # Compute chi-square test statistics and p-values
 chisq_results <- lapply(names(models), function(name) {
   model <- models[[name]]
@@ -183,12 +189,17 @@ chisq_results <- lapply(names(models), function(name) {
 result_df <- do.call(rbind, chisq_results)
 print(result_df)
 
-model <- models$Gamma
+model <- models$`Compound Poisson Gamma`
+
+#Wald test
+# Extract variable names from the model
+term_labels <- names(coef(model))
+
 # Initialize a list to store test results
-wald_results <- lapply(1:14, function(term) {
+wald_results <- lapply(1:length(term_labels), function(term) {
   test <- wald.test(Sigma = vcov(model), b = coef(model), Terms = term)
   data.frame(
-    Term = term,
+    Term = term_labels[term],
     Chi_Square = round(test$result$chi2[1], 3),
     df = test$result$chi2[2],
     p_value = round(test$result$chi2[3], 4)
@@ -200,19 +211,15 @@ wald_summary <- do.call(rbind, wald_results)
 
 # Display the summary
 print(wald_summary)
+
 #Model Selection####
 # Define the formula (do NOT include NB_Claim as a predictor)
-formula_claim <- AMT_Claim ~ Insured.age + Insured.sex + Car.age + Marital +
-  Car.use + Credit.score + Region + Annual.miles.drive + Years.noclaims +
-  Territory + Annualized.pct.time.road + Total.miles.driven 
-formula_freq <- NB_Claim ~ Insured.age + Insured.sex + Car.age + Marital +
-  Car.use + Credit.score + Region + Annual.miles.drive + Years.noclaims +
-  Territory + Annualized.pct.time.road + Total.miles.driven 
-# Fit models
+formula_claim <- Total_Claim ~ Car.age + Credit.score + Years.noclaims + Annualized.pct.time.road + 
+  Total.miles.driven + Avg.pct.drive.4hrs + Mean.days.used.week + Avg.sudden.brakes.per.1000mi
+
 models <- list(
-  Poisson = glm(formula_freq, data = data, family = poisson(link = "log")),
   Normal = glm(formula_claim, data = data_train, family = gaussian(link = "identity")),
-  `Compound Poisson Gamma` = glm(formula_freq, data = data_train, family = tweedie(var.power = 1.5, link.power = 0)),
+  `Compound Poisson Gamma` = cpglm(formula_claim, data = data_train),
   Gamma = glm(formula_claim, data = data_train, family = Gamma(link = "log")),
   `Inverse Gaussian` = glm(formula_claim, data = data_train, family = gaussian(link = "log"))
 )
@@ -232,20 +239,14 @@ aic_bic_table <- do.call(rbind, aic_bic_results)
 # View the table
 print(aic_bic_table)
 
-model_comparison 
 summary(models$Gamma)
 #Choosing model
-model_claim <- models$Gamma
-model_freq <- models$Poisson
+model_claim <- models$`Compound Poisson Gamma`
 
-#Prediction####
-#Prediction of Premiums using the Fitted GLM
-predict_freq <- predict.glm(model_freq, data_test, se.fit = FALSE,
-                            scale = NULL, df = Inf, interval = "prediction",
-                            level = 0.95, type = "response")
 predict_claim <- predict.glm(model_claim, data_test, se.fit = FALSE,
                              scale = NULL, df = Inf, interval = "prediction",
                              level = 0.95, type = "response")
+
 #Accuracy####
 # Calculate the Mean Squared Error (MSE) 
 mse <- mean((model$residuals)^2)
@@ -254,3 +255,4 @@ mse
 # Calculate the Mean Absolute Error (MAE)
 mae <- mean(abs(model$residuals))
 mae
+
