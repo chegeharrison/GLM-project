@@ -9,7 +9,7 @@ library(zoo)
 library(readr)
 library(performance)  # for model diagnostics
 library(mgcv)         # used by tweedie for fitting
-
+library(rsample)
 #Read the aggregated data set####
 data <- read_csv("Documents/project/data/aggregated_telematics_24vars.csv")
 glimpse(data)
@@ -228,7 +228,7 @@ aic_bic_results <- lapply(names(models), function(name) {
   model <- models[[name]]
   data.frame(
     Model = name,
-    AIC = AIC(model),
+    AIC = -2 * as.numeric(logLik(model)) + 2 * length(coef(model)) ,
     BIC = BIC(model)
   )
 })
@@ -239,11 +239,11 @@ aic_bic_table <- do.call(rbind, aic_bic_results)
 # View the table
 print(aic_bic_table)
 
-summary(models$Gamma)
+summary(models$`Compound Poisson Gamma`)
 #Choosing model
 model_claim <- models$`Compound Poisson Gamma`
 
-predict_claim <- predict.glm(model_claim, data_test, se.fit = FALSE,
+predict_claim <- predict(model_claim, newdata=data_test, se.fit = FALSE,
                              scale = NULL, df = Inf, interval = "prediction",
                              level = 0.95, type = "response")
 

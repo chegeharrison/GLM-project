@@ -1,24 +1,35 @@
+#Load libraries####
 library(tidyverse)
+library(aod)
 library(tweedie)
 library(statmod)
 library(ggplot2)
 library(cplm)
+library(zoo)
 library(readr)
 library(performance)  # for model diagnostics
 library(mgcv)         # used by tweedie for fitting
-library(cplm)
+library(rsample)
+library(gridExtra)
+library(xtable)
 
-# Read the aggregated dataset
+#Read the aggregated data set####
 data <- read_csv("Documents/project/data/aggregated_telematics_24vars.csv")
-glimpse(data)
+#glimpse(data)
 summary(data)
 #View(data)
+#str(data)
 
+#Data cleaning & Transformation####
 # Check missing values
 colSums(is.na(data))
 
 # For Gamma and Inverse Gaussian, filter to positive claims only
 positive_data <- data %>% filter(AMT_Claim > 0 | NB_Claim > 0)
+
+# Create Total Claim variable (frequency × severity)
+data <- data %>%
+  mutate(Total_Claim = NB_Claim * AMT_Claim)
 
 # Step 1: Convert categorical variables to factors
 data <- data %>%
@@ -28,6 +39,7 @@ data <- data %>%
     Car.use = as.factor(Car.use),
     Region = as.factor(Region)
   )
+
 
 # Step 2: Fix negative Car.age values
 # Either remove them OR replace with 0 (assume new car). We'll remove here:
@@ -45,19 +57,21 @@ boxplot(positive_data_trimmed$AMT_Claim, main = "Boxplot After Trimming Outliers
 # Recheck data after cleaning
 summary(data$Car.age)
 summary(data$AMT_Claim)
-str(data)
 
-# Histogram: Number of Claims (NB_Claim)
-ggplot(data, aes(x = NB_Claim)) +
+#Data visualization####
+# Create both plots
+p1 <- ggplot(data, aes(x = NB_Claim)) +
   geom_histogram(binwidth = 1, fill = "skyblue", color = "black") +
   labs(title = "Histogram of Number of Claims", x = "Number of Claims", y = "Count")
 
-# Histogram: Amount of Claims (AMT_Claim)
-ggplot(positive_data, aes(x = AMT_Claim)) +
+p2 <- ggplot(data %>% filter(AMT_Claim > 0), aes(x = AMT_Claim)) +
   geom_histogram(bins = 20, fill = "tomato", color = "black") +
   scale_x_log10(labels = scales::comma) +
-  labs(title = "Histogram of Non-Zero Claim Amounts (Log Scale)", x = "Claim Amount (log scale)", y = "Count")
+  labs(title = "Histogram of Non-Zero Claim Amounts ", x = "Claim Amount ", y = "Count")
 
+# Arrange side by side
+grid.arrange(p1, p2, ncol = 2)
+#Data Summary####
 # Create claim frequency groups
 table_frequecy <- data %>%
   mutate(claim_group = cut(
@@ -96,115 +110,178 @@ table_amount <- data.frame(
 # View result
 print(table_amount)
 
-# Define the formula (do NOT include NB_Claim as a predictor)
-formula_claim <- AMT_Claim ~ Insured.age + Insured.sex + Car.age + Marital +
-  Car.use + Credit.score + Region + Annual.miles.drive + Years.noclaims +
-  Territory + Annualized.pct.time.road + Total.miles.driven 
-formula_freq <- NB_Claim ~ Insured.age + Insured.sex + Car.age + Marital +
-  Car.use + Credit.score + Region + Annual.miles.drive + Years.noclaims +
-  Territory + Annualized.pct.time.road + Total.miles.driven 
-# Fit models on full data (including zeros)
-# Fit an initial Tweedie Poisson model with all variables
-poisson_model <- glm(formula_freq, data = positive_claims, family = poisson(link = "log"))
-# Fit a Tweedie Compound Poisson model with all variables
-# tweedie_model <- cpglm(formula_freq, data = positive_claims)
-# Fit the Tweedie Normal Model (p = 0)
-normal_model  <- glm(formula_claim, data = positive_claims, family = gaussian(link = "identity"))
-# Fit a Tweedie Poisson model (p = 1)
-# poisson_model <- glm(formula_claim, data = data, family = poisson(link = "log"))
-# Fit a Tweedie Compound Poisson model with all variables
-tweedie_model <- cpglm(formula_claim, data = positive_claims)
-# Fit the Tweedie Gamma Model (p = 2)
-gamma_model <- glm(formula_claim, data = positive_claims, family = Gamma(link = "log"))
-# Fit the Tweedie Inverse Gaussian Model (p = 3)
-invgauss_model <- glm(formula_claim, data = positive_claims, family = inverse.gaussian(link = "log"))
+#Parameter Estimates####
+# Calculate parameter estimates
+mean_claims <- mean(positive_claims$AMT_Claim)
+var_claims <- var(positive_claims$AMT_Claim)
 
+lambda_mle_compound <- mean_claims^2 / (var_claims - mean_claims)
 
-# Model comparison (AIC/BIC)
-model_comparison <- tibble(
-  Model = c("Normal", "Poisson", "Tweedie", "Gamma", "Inverse Gaussian"),
-  AIC   = c(AIC(normal_model), AIC(poisson_model), AIC(tweedie_model), AIC(gamma_model), AIC(invgauss_model)),
-  BIC   = c(BIC(normal_model), BIC(poisson_model), BIC(tweedie_model), BIC(gamma_model), BIC(invgauss_model))
+shape_mle_gamma <- mean_claims^2 / var_claims
+rate_mle_gamma <- mean_claims / var_claims
+
+mu_mle_inv_gaussian <- mean_claims
+lambda_mle_inv_gaussian <- mean_claims^3 / var_claims
+
+mu_mle_normal <- mean_claims
+sigma_mle_normal <- sd(positive_claims$AMT_Claim)^2
+
+# Create summary table
+param_table <- data.frame(
+  Distribution = c(
+    "Compound Poisson-Gamma", "",
+    "Gamma", "",
+    "Normal", "",
+    "Inverse Gaussian", ""
+  ),
+  Parameter = c(
+    "λ", "Mean",
+    "Shape (α)", "Rate (β)",
+    "µ", "σ²",
+    "µ", "λ"
+  ),
+  Estimate = c(
+    lambda_mle_compound, mean_claims,
+    shape_mle_gamma, rate_mle_gamma,
+    mu_mle_normal, sigma_mle_normal,
+    mu_mle_inv_gaussian, lambda_mle_inv_gaussian
+  )
 )
 
-model_comparison 
+# View table
+print(param_table)
+
+#Data Split####
+data_split <- initial_split(positive_claims, strata = "Total_Claim", prop = 0.8)
+data_train <- training(data_split)
+data_test <- testing(data_split)
+
+# Define the formula (do NOT include NB_Claim as a predictor)
+formula_claim <- Total_Claim ~ Insured.age + Insured.sex + Car.age + Marital +
+  Car.use + Credit.score + Region + Annual.miles.drive + Years.noclaims +
+  Territory + Annualized.pct.time.road + Total.miles.driven + Avg.pct.drive.week + Avg.pct.drive.4hrs + Avg.pct.drive.wkday + 
+  Avg.pct.drive.rush + Mean.days.used.week + Avg.sudden.accel.per.1000mi + Avg.sudden.brakes.per.1000mi +
+  Avg.turns.per.1000mi.int.8.12 
+
+#Model fitting---- 
+# Fit models
+models <- list(
+  Normal = glm(formula_claim, data = data_train, family = gaussian(link = "identity"), offset=log(Duration)),
+  `Compound Poisson Gamma` = glm(formula_claim, data = data_train, family = tweedie(var.power = 1.5, link.power = 0), offset=log(Duration)),
+  Gamma = glm(formula_claim, data = data_train, family = Gamma(link = "log"), offset=log(Duration)),
+  `Inverse Gaussian` = glm(formula_claim, data = data_train, family = gaussian(link = "log"), offset=log(Duration))
+)
+
+#Adequacy of the models----
+# Compute chi-square test statistics and p-values
+chisq_results <- lapply(names(models), function(name) {
+  model <- models[[name]]
+  null_dev <- model$null.deviance
+  resid_dev <- model$deviance
+  df <- model$df.null - model$df.residual
+  chisq <- null_dev - resid_dev
+  p_val <- pchisq(chisq, df = df, lower.tail = FALSE)
+  data.frame(Model = name, Chi_Square = chisq, df = df, p_value = p_val)
+})
+
+# Combine and print as data frame
+result_df <- do.call(rbind, chisq_results)
+print(result_df)
+
+model <- models$`Compound Poisson Gamma`
+
+#Wald test
+# Extract variable names from the model
+term_labels <- names(coef(model))
+
+# Initialize a list to store test results
+wald_results <- lapply(1:length(term_labels), function(term) {
+  test <- wald.test(Sigma = vcov(model), b = coef(model), Terms = term)
+  data.frame(
+    Term = term_labels[term],
+    Chi_Square = round(test$result$chi2[1], 3),
+    df = test$result$chi2[2],
+    p_value = round(test$result$chi2[3], 4)
+  )
+})
+
+# Combine into a single data frame
+wald_summary <- do.call(rbind, wald_results)
+
+# Display the summary
+print(wald_summary)
+
+#Model Selection####
+# Define the formula (do NOT include NB_Claim as a predictor)
+formula_claim <- Total_Claim ~ Car.age + Credit.score + Years.noclaims + Annualized.pct.time.road + 
+  Total.miles.driven + Avg.pct.drive.4hrs + Mean.days.used.week + Avg.sudden.brakes.per.1000mi
+
+models <- list(
+  Normal = glm(formula_claim, data = data_train, family = gaussian(link = "identity"), offset=log(Duration)),
+  `Compound Poisson Gamma` = cpglm(formula_claim, data = data_train, offset=log(Duration)),
+  Gamma = glm(formula_claim, data = data_train, family = Gamma(link = "log"), offset=log(Duration)),
+  `Inverse Gaussian` = glm(formula_claim, data = data_train, family = gaussian(link = "log"), offset=log(Duration))
+)
+# Calculate AIC and BIC for each model
+compare_models_aic_bic <- function(model_list, data) {
+  compute_aic_bic <- function(model, data) {
+    loglik_val <- as.numeric(logLik(model))
+    k <- length(coef(model))
+    n <- nrow(data)
+    aic <- -2 * loglik_val + 2 * k
+    bic <- -2 * loglik_val + k * log(n)
+    return(c(AIC = aic, BIC = bic))
+  }
+  
+  results <- lapply(names(model_list), function(name) {
+    vals <- compute_aic_bic(model_list[[name]], data)
+    data.frame(Model = name, AIC = round(vals["AIC"], 2), BIC = round(vals["BIC"], 2))
+  })
+  
+  # Combine and sort by AIC
+  result_df <- do.call(rbind, results)
+  result_df <- result_df[order(result_df$AIC), ]
+  rownames(result_df) <- NULL
+  return(result_df)
+}
+
+aic_bic_table <- compare_models_aic_bic(models, data_train)
+print(aic_bic_table)
+
+summary(models$`Compound Poisson Gamma`)
+#Choosing model
+model_claim <- models$`Compound Poisson Gamma`
+
+predict_claim <- predict(model_claim, newdata = data_test, type = "response")
 
 
-tweedie_model <- stepAIC(tweedie_model, direction = "both")
-
-# Calculate the chi−square statistic
-observed_values <- 
-expected_values <- predict(model, type= "response")
-chi_sq_test <- chisq.test(as.table(rbind(observed_values, expected_values)))
-print(chi_sq_test)
-
-# Wald test for overall model significance
-wald.test(Sigma = vcov(model), b = coef(model), Terms = 1)
-wald.test(Sigma = vcov(model), b = coef(model), Terms = 2)
-wald.test(Sigma = vcov(model), b = coef(model), Terms = 3)
-wald.test(Sigma = vcov(model), b = coef(model), Terms = 4)
-wald.test(Sigma = vcov(model), b = coef(model), Terms = 5)
-wald.test(Sigma = vcov(model), b = coef(model), Terms = 6)
-wald.test(Sigma = vcov(model), b = coef(model), Terms = 7)
-
-#Prediction of Premiums using the Fitted GLM
-predict_freq <- predict.glm(model_freq, data_test, se.fit = FALSE,
-                       scale = NULL, df = Inf, interval = "prediction",
-                       level = 0.95, type = "response")
-predict_claim <- predict.glm(model_claim, data_test, se.fit = FALSE,
-                       scale = NULL, df = Inf, interval = "prediction",
-                       level = 0.95, type = "response")
-actualvspredicted_freq = data.frame(pred = predict_freq,
-                                     actual = data_test$NB_Claim)
-actualvspredicted_claim = data.frame(pred = predict_claim,
-                                  actual = data_test$AMT_Claim)
-
-# Calculate the Mean Squared Error (MSE)
+#Accuracy####
+# Calculate the Mean Squared Error (MSE) 
 mse <- mean((model$residuals)^2)
 mse
+
 # Calculate the Mean Absolute Error (MAE)
 mae <- mean(abs(model$residuals))
 mae
 
-##trials 1
-# Tweedie using glm with specified p
-tweedie_glm <- glm(formula_claim, data = data,
-                   family = tweedie(var.power = 1.5, link.power = 0))  # log-link
 
-model_comparison <- tibble(
-  Model = c("Normal", "Poisson", "Tweedie", "Gamma", "Inverse Gaussian"),
-  AIC   = c(AIC(normal_model), AIC(poisson_model), AIC(tweedie_glm), AIC(gamma_model), AIC(invgauss_model)),
-  BIC   = c(BIC(normal_model), BIC(poisson_model), BIC(tweedie_glm), BIC(gamma_model), BIC(invgauss_model))
-)
+ggplot(data %>% filter(Total_Claim > 0), aes(x = log(Total_Claim))) +
+  geom_histogram(bins = 50, fill = "darkorange", color = "black") +
+  labs(title = "Histogram of Non-Zero Total Claims (Log Scale)", 
+       x = "Log(Total Claim)", y = "Count")
 
-model_comparison 
-library(cplm)
-tweedie_model <- cpglm(formula_claim, data = data)
-AIC(tweedie_model)
-#trials 2
-# Use same dataset
-positive_data <- data %>% filter(AMT_Claim > 0, Car.age >= 0)
 
-# Define formula
-formula_claim <- AMT_Claim ~ Insured.age + Insured.sex + Car.age + Marital +
-  Car.use + Credit.score + Region + Annual.miles.drive + Years.noclaims +
-  Territory + Annualized.pct.time.road + Total.miles.driven
+ggplot(data, aes(x = Total_Claim)) +
+  geom_histogram(bins = 90, fill = "seagreen", color = "black") +
+  labs(title = "Histogram of Total Claim Amounts (Including Zeros)",
+       x = "Total Claim", y = "Count")
 
-# Fit models
-normal_model  <- glm(formula_claim, data = positive_data, family = gaussian())
-gamma_model   <- glm(formula_claim, data = positive_data, family = Gamma(link = "log"))
-invgauss_model <- glm(formula_claim, data = positive_data, family = inverse.gaussian(link = "log"))
 
-# Fit Tweedie using cpglm (robust)
-library(cplm)
-tweedie_model <- cpglm(formula_claim, data = positive_data)
+ggplot(data %>% filter(Total_Claim > 0), aes(x = log(Total_Claim))) +
+  geom_histogram(bins = 50, fill = "purple", color = "black") +
+  labs(title = "Histogram of Non-Zero Total Claim Amounts (Log Scale)",
+       x = "log(Total Claim)", y = "Count")
 
-# Compare (only interpret Tweedie AIC loosely)
-model_comparison <- tibble(
-  Model = c("Normal", "Gamma", "Inverse Gaussian", "Tweedie"),
-  AIC   = c(AIC(normal_model), AIC(gamma_model), AIC(invgauss_model), AIC(tweedie_model))
-)
 
-model_comparison
 
 
