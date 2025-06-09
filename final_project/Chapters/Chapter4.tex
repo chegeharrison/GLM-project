@@ -69,122 +69,93 @@ The normal, gamma, inverse Gaussian, and compound Poisson-Gamma distributions we
 
 
 \subsection{Parameter Estimates of the Fitted distributions}
-%% ---- Normal ----
+The parameters for the distributions were estimated using the maximum likelihood estimation method.
+The fitted distributions included Compound Poisson-Gamma, Gamma, Normal and Inverse Gaussian.
+
 % latex table generated in R 4.5.0 by xtable 1.8-4 package
-% Sun Jun  8 01:39:45 2025
+% Mon Jun  9 02:21:02 2025
 \begin{table}[ht]
 	\centering
-	\begin{tabular}{rrrr}
+	\caption{Parameter Estimates for Fitted Claim Severity Distributions}
+	\begin{tabular}{llrrr}
 		\hline
-		Variable & Estimate & Std\_Error & P\_value \\ 
+		Distribution & Parameter & Estimate & Std\_Error & P\_value \\ 
 		\hline
-		(Intercept) & 16770.35 & 1326.85 & 0.00 \\ 
-		Car.age & -128.84 & 31.22 & 0.00 \\ 
-		Credit.score & -11.99 & 1.28 & 0.00 \\ 
-		Years.noclaims & -19.66 & 8.01 & 0.01 \\ 
-		Annualized.pct.time.road & -2107.62 & 534.26 & 0.00 \\ 
-		Total.miles.driven & -0.02 & 0.03 & 0.36 \\ 
-		Avg.pct.drive.4hrs & -112999.54 & 105897.79 & 0.29 \\ 
-		Mean.days.used.week & -338.25 & 137.70 & 0.01 \\ 
-		Avg.sudden.brakes.per.1000mi & 53.86 & 6.45 & 0.00 \\ 
-		\hline
-	\end{tabular}
-	\caption{Coefficients for Normal} 
-\end{table}
-The Normal model shows significant effects for several predictors but struggles with the skewness and variability typical of claim data, as seen in the non-significant coefficients for total miles driven and average peak hour driving. Its large intercept and coefficient magnitudes suggest it may be less appropriate for this context.
-
-
-%% ---- Compound Poisson Gamma ----
-% latex table generated in R 4.5.0 by xtable 1.8-4 package
-% Sun Jun  8 01:39:46 2025
-\begin{table}[ht]
-	\centering
-	\begin{tabular}{rrrr}
-		\hline
-		Variable & Estimate & Std\_Error & P\_value \\ 
-		\hline
-		(Intercept) & 5.32 & 0.29 & 0.00 \\ 
-		Car.age & -0.03 & 0.01 & 0.00 \\ 
-		Credit.score & -0.00 & 0.00 & 0.00 \\ 
-		Years.noclaims & -0.01 & 0.00 & 0.00 \\ 
-		Annualized.pct.time.road & -0.62 & 0.12 & 0.00 \\ 
-		Total.miles.driven & -0.00 & 0.00 & 0.12 \\ 
-		Avg.pct.drive.4hrs & -31.30 & 24.78 & 0.21 \\ 
-		Mean.days.used.week & -0.06 & 0.03 & 0.06 \\ 
-		Avg.sudden.brakes.per.1000mi & 0.01 & 0.00 & 0.00 \\ 
+		Compound Poisson-Gamma & $\lambda$ & 0.44 & 0.02 & 0.00 \\ 
+		& Mean & 3457.63 & 84.40 & 0.00 \\ 
+		Gamma & Shape ($\alpha$) & 0.44 & 0.02 & 0.00 \\ 
+		& Rate ($\beta$) & 0.00 & 0.00 & 0.00 \\ 
+		Normal & $\mu$ & 3457.63 & 84.40 & 0.00 \\ 
+		& $\sigma^2$ & 26924897.08 & 619413.41 & 0.00 \\ 
+		Inverse Gaussian & $\mu$ & 3457.63 & 84.40 & 0.00 \\ 
+		& $\lambda$ & 1535.26 & 112.42 & 0.00 \\ 
 		\hline
 	\end{tabular}
-	\caption{Coefficients for Compound Poisson Gamma} 
 \end{table}
-The Compound Poisson Gamma model stands out with strong statistical significance across key variables, effectively capturing both claim frequency and severity. This makes it well-suited for insurance claims data, especially with many zero claims and occasional large losses.
-
-
-%% ---- Gamma ----
-% latex table generated in R 4.5.0 by xtable 1.8-4 package
-% Sun Jun  8 01:39:46 2025
-\begin{table}[ht]
-	\centering
-	\begin{tabular}{rrrr}
-		\hline
-		Variable & Estimate & Std\_Error & P\_value \\ 
-		\hline
-		(Intercept) & 5.42 & 0.30 & 0.00 \\ 
-		Car.age & -0.03 & 0.01 & 0.00 \\ 
-		Credit.score & -0.00 & 0.00 & 0.00 \\ 
-		Years.noclaims & -0.01 & 0.00 & 0.00 \\ 
-		Annualized.pct.time.road & -0.61 & 0.12 & 0.00 \\ 
-		Total.miles.driven & -0.00 & 0.00 & 0.10 \\ 
-		Avg.pct.drive.4hrs & -30.50 & 24.26 & 0.21 \\ 
-		Mean.days.used.week & -0.06 & 0.03 & 0.05 \\ 
-		Avg.sudden.brakes.per.1000mi & 0.01 & 0.00 & 0.00 \\ 
-		\hline
-	\end{tabular}
-	\caption{Coefficients for Gamma} 
-\end{table}
-The Gamma model performs similarly in terms of predictor significance but only models claim severity, limiting its usefulness when frequency information matters. Some variables remain insignificant, indicating a lesser impact on severity alone.
-
-
-%% ---- Inverse Gaussian ----
-% latex table generated in R 4.5.0 by xtable 1.8-4 package
-% Sun Jun  8 01:39:46 2025
-\begin{table}[ht]
-	\centering
-	\begin{tabular}{rrrr}
-		\hline
-		Variable & Estimate & Std\_Error & P\_value \\ 
-		\hline
-		(Intercept) & 5.14 & 0.25 & 0.00 \\ 
-		Car.age & -0.04 & 0.01 & 0.00 \\ 
-		Credit.score & -0.00 & 0.00 & 0.00 \\ 
-		Years.noclaims & -0.00 & 0.00 & 0.06 \\ 
-		Annualized.pct.time.road & -0.88 & 0.12 & 0.00 \\ 
-		Total.miles.driven & 0.00 & 0.00 & 0.82 \\ 
-		Avg.pct.drive.4hrs & -28.24 & 23.26 & 0.22 \\ 
-		Mean.days.used.week & -0.05 & 0.03 & 0.06 \\ 
-		Avg.sudden.brakes.per.1000mi & 0.01 & 0.00 & 0.00 \\ 
-		\hline
-	\end{tabular}
-	\caption{Coefficients for Inverse Gaussian} 
-\end{table}
-The Inverse Gaussian model shows moderate explanatory power, with some predictors less significant. While it handles skewness, it appears less flexible than the Compound Poisson Gamma and Gamma models for this dataset.
-
-The Compound Poisson Gamma model provides the best fit, balancing complexity and interpretability, while the Normal and Inverse Gaussian models are less effective in capturing claim data characteristics.
+For the Compound Poisson-Gamma model the estimated Poisson rate parameter $ \lambda $ is 0.44, indicating the expected number of claims per exposure unit. This estimate is highly significant with a small standard error, suggesting robust and precise inference. The mean parameter for the Gamma component, estimated at 3457.63, reflects the average claim severity and is similarly significant. Both parameter estimates have associated p-values less than 0.001, confirming their statistical significance. The Gamma model estimates a shape parameter $ \alpha $ of 0.44, consistent with the CPG model’s severity component. However, the rate parameter $ \beta $ is effectively zero, which could suggest numerical instability or the presence of large claim values that complicate the estimation. Despite this, the parameter estimates remain statistically significant, as indicated by their p-values also being less than 0.001, highlighting the Gamma distribution’s ability to model skewed claim severities. Unlike the CPG model, the Gamma model focuses solely on severity and does not handle the frequency of zero claims. The Normal distribution model estimates the mean $ \mu $ at 3457.63, closely matching the other models, but the variance $ \sigma^2 $ is extremely large (approximately 26.9 million). This inflated variance indicates the Normal model’s inadequacy for this type of data, which is known to be heavily right-skewed with occasional extreme values. While the p-values for both the mean and variance parameters are statistically significant, this does not imply good model fit—merely that the parameters differ significantly from zero. The Normal distribution’s symmetric nature and inability to handle heavy tails make it a less suitable choice for modeling insurance claim amounts. The Inverse Gaussian distribution estimates a mean $ \mu $ of 3457.63 and a dispersion parameter $ \lambda $ of 1535.26. This distribution is capable of handling right-skewed data and appears to capture the data variability more flexibly than the Normal model. Like the Gamma model, the Inverse Gaussian focuses on the severity component without modeling zero claims frequency. Both parameter estimates are also statistically significant with p-values less than 0.001. While all models produce statistically significant parameter estimates, the Compound Poisson-Gamma distribution is particularly advantageous for insurance claims due to its combined modeling of frequency and severity. The Gamma and Inverse Gaussian distributions are appropriate for skewed severity data but do not account for zero claims, and the Normal distribution’s poor fit is evident from its excessively large variance estimate.
 
 
 
-
-\subsection{Parameter Estimates of the Reduced Compound Poisson Gamma Model}
-
-
-\section{Model Adequacy}
-
-
+\section{The adequacy of the fitted distributions}
+The adequacy of the fitted models was assessed using the Chi-square goodness-of-fit test and the Wald test. These tests were employed to evaluate how well each distribution captured the observed claim patterns and to verify the statistical significance of the estimated parameters.
 \subsection{Chi Square goodness of fit test}
-
-
+% latex table generated in R 4.5.0 by xtable 1.8-4 package
+% Mon Jun  9 03:34:00 2025
+\begin{table}[ht]
+	\centering
+	\caption{Chi-square Goodness-of-Fit Test Results} 
+	\label{tab:chi_square_test}
+	\begin{tabular}{lrr}
+		\hline
+		Distribution & Statistic & P\_value \\ 
+		\hline
+		Normal & 11457175225.84 & 0.00 \\ 
+		Compound Poisson Gamma & 41183.15 & 0.00 \\ 
+		Gamma & 681.94 & 0.00 \\ 
+		Inverse Gaussian & 12700649082.30 & 0.00 \\ 
+		\hline
+	\end{tabular}
+\end{table}
+Table \ref{tab:chi_square_test} shows the chi-square goodness-of-fit test statistics and corresponding p-values for the candidate models fitted to the insurance claims data. All models yield p-values of effectively zero, indicating that none provide a perfect fit to the data under the chi-square test. However, the magnitude of the chi-square statistics differs substantially across models. The Gamma and Compound Poisson Gamma models have notably lower chi-square values (681.94 and 41,183.15, respectively) compared to the Normal and Inverse Gaussian models, whose statistics are exceedingly large (on the order of 10 billion). This suggests that, while all models are formally rejected, the Gamma and Compound Poisson Gamma distributions better capture the underlying data patterns, likely due to their ability to accommodate skewness and heavy tails commonly observed in insurance claims.
 \subsection{Wald test}
-
-\subsection{The Selected Model}
+The Wald test results presented in Table \ref{tab:wald_test} assess the joint significance of the estimated regression coefficients (excluding the intercept) for each of the four fitted distributions: Normal, Compound Poisson Gamma, Gamma, and Inverse Gaussian. The test evaluates the null hypothesis that all slope parameters are equal to zero against the alternative that at least one is non-zero. A large test statistic value, relative to the chi-square distribution with appropriate degrees of freedom, indicates that the model coefficients are collectively significant. As shown in the table, all models produced very large test statistics 306.94 for the Normal model, 362.79 for the Compound Poisson Gamma, 367.45 for the Gamma, and 701.53 for the Inverse Gaussian with p-values effectively equal to zero. These results strongly reject the null hypothesis in each case, confirming that the covariates contribute significantly to the models. Notably, the Inverse Gaussian model recorded the highest test statistic, suggesting it explains the variation in the response variable more effectively in terms of parameter significance. However, the Wald test does not assess the overall model adequacy or goodness-of-fit, so its results should be interpreted alongside other diagnostics such as the Chi-square test, AIC/BIC, and residual plots.
+% latex table generated in R 4.5.0 by xtable 1.8-4 package
+% Mon Jun  9 04:03:26 2025
+\begin{table}[ht]
+	\centering
+	\caption{Wald Test Results} 
+	\label{tab:wald_test}
+	\begin{tabular}{rlrl}
+		\hline
+		& Model & Test\_Statistic & p\_value \\ 
+		\hline
+		1 & Normal & 306.94 & 0.0000 \\ 
+		2 & Compound Poisson Gamma & 362.79 & 0.0000 \\ 
+		3 & Gamma & 367.45 & 0.0000 \\ 
+		4 & Inverse Gaussian & 701.53 & 0.0000 \\ 
+		\hline
+	\end{tabular}
+\end{table}
+\subsection{Selection of the Model}
+Table \ref{tab:model_selection} shows the AIC and BIC values for four different models: Normal, Gamma, Inverse Gaussian, and Compound Poisson Gamma. Both AIC and BIC are measures used to compare models, where lower values mean a better fit to the data while avoiding unnecessary complexity. The Compound Poisson Gamma model has the lowest AIC and BIC values, which means it fits the data better than the other models. The Normal and Inverse Gaussian models have much higher values, suggesting they are not good fits. The Gamma model performs better than Normal and Inverse Gaussian but not as well as the Compound Poisson Gamma. This supports using the Compound Poisson Gamma model for this data.
+% latex table generated in R 4.5.0 by xtable 1.8-4 package
+% Mon Jun  9 04:16:56 2025
+\begin{table}[ht]
+	\centering
+	\caption{Model Selection Criteria (AIC and BIC)}
+	\label{tab:model_selection}
+	\begin{tabular}{rlrr}
+		\hline
+		& Model & AIC & BIC \\ 
+		\hline
+		1 & Compound Poisson Gamma & 10503.26 & 10557.39 \\ 
+		2 & Gamma & 55308.61 & 55362.74 \\ 
+		3 & Inverse Gaussian & 61271.78 & 61325.91 \\ 
+		4 & Normal & 61321.00 & 61375.13 \\ 
+		\hline
+	\end{tabular}
+\end{table}
+\subsection{Parameter Estimates of the Reduced Compound Poisson Gamma Model}
 
 
 \section{Prediction of Auto Insurance total Claim}
