@@ -168,7 +168,7 @@ formula_claim <- Total_Claim ~ Insured.age + Insured.sex + Car.age + Marital +
 models <- list(
   #Poisson = glm(formula_freq, data = data, family = poisson(link = "log")),
   Normal = glm(formula_claim, data = data_train, family = gaussian(link = "identity")),
-  `Compound Poisson Gamma` = glm(formula_claim, data = data_train, family = tweedie(var.power = 1.5, link.power = 0)),
+  `Compound Poisson Gamma` = cpglm(formula_claim, data = data_train, family = tweedie(var.power = 1.5, link.power = 0)),
   Gamma = glm(formula_claim, data = data_train, family = Gamma(link = "log")),
   `Inverse Gaussian` = glm(formula_claim, data = data_train, family = gaussian(link = "log"))
 )
@@ -181,7 +181,7 @@ chisq_results <- lapply(names(models), function(name) {
   resid_dev <- model$deviance
   df <- model$df.null - model$df.residual
   chisq <- null_dev - resid_dev
-  p_val <- pchisq(chisq, df = df, lower.tail = FALSE)
+  p_val <- round(pchisq(chisq, df = df, lower.tail = FALSE),4)
   data.frame(Model = name, Chi_Square = chisq, df = df, p_value = p_val)
 })
 

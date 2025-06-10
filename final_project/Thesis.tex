@@ -51,7 +51,7 @@
 			{ \Huge \bfseries \ttitle }\\[3cm] 	
 			{\Large \href{\authornameamail}{\authornamea}\\and\\	
 				\href{\authornamebmail}{\authornameb}\\[2cm]
-				\emph{A Project proposal submitted in partial fulfilment of the requirements for the award of the Degree of} \\[1cm]
+				\emph{A Project submitted in partial fulfilment of the requirements for the award of the Degree of} \\[1cm]
 				\textbf{{\degreename} \\in\\ {\subjectname}} \\[3cm]		
 				{\univname}
 				\vfill {2025} }
@@ -103,6 +103,7 @@ This is to certify that the project proposal entitled \textsl{\lq\ttitle\rq} sub
 {
 	 \textbf{AIC}&\textbf{A}kaike \textbf{I}nformation \textbf{C}riterion\\
 	 \textbf{BIC}&\textbf{B}ayesian \textbf{I}nformation \textbf{C}riterion\\
+	 \textbf{CPG}&\textbf{C}ompound \textbf{P}oisson \textbf{G}amma\\
 	 \textbf{EDM}&\textbf{E}xponential \textbf{D}ispersion \textbf{M}odel\\
 	 \textbf{GLMs}&\textbf{G}eneralized \textbf{L}inear \textbf{M}odels\\
 	 \textbf{IRLS}&\textbf{I}teratively \textbf{L}east \textbf{S}quares\\
@@ -153,7 +154,8 @@ This is to certify that the project proposal entitled \textsl{\lq\ttitle\rq} sub
 %\end{comment}
 %\clearpage 
 \abstract{
-	Accurate prediction of auto insurance claim costs is crucial for insurers to ensure fair premium pricing, effective risk management, and financial sustainability. Traditional approaches often model claim frequency and severity separately, which may lead to suboptimal predictions by failing to capture the inherent relationship between how often claims occur and how costly they are. This study proposes the use of the Tweedie Generalized Linear Model to jointly model the total claim amount, which naturally incorporates both the number of claims and the associated costs. This model selected for its suitability in handling insurance data characterized by a high proportion of zero claims and positively skewed non-zero outcomes. The methodology involves formulating the Tweedie Generalized Linear Model under the exponential family, estimating parameters using maximum likelihood estimation, and applying the Newton-Raphson method for iterative solution. Model adequacy will be assessed using statistical tests including the Chi-Square goodness-of-fit test and the Wald test. To identify the most suitable distributional assumptions, model selection criteria such as the Akaike Information Criterion and the Bayesian Information Criterion will be used. Predictions of claim amounts will be derived from the fitted model using policyholder-specific predictors, and the accuracy of these predictions will be evaluated using Mean Squared Error and Mean Absolute Error. The dataset used in this study is obtained from the University of Connecticut’s website and comprises 100,000 auto insurance policies. It contains 24 variables, including demographic characteristics, telematics-based driving behavior, and claim-related information. The total aggregated claim amount per policy serves as the response variable, while all other features are used as predictors. This research propose to provide a more robust and unified modeling approach for auto insurance claims, ultimately supporting more equitable and data-driven premium setting in the insurance industry.
+	Accurate prediction of total auto insurance claim costs is essential for fair premium pricing, sound risk assessment, and the financial sustainability of insurers. A common limitation in traditional modeling approaches is the separate treatment of claim frequency and claim severity, which may lead to biased estimates and suboptimal predictions. This study addresses this issue by applying a Tweedie Generalized Linear Model framework to jointly model total claim amounts, thereby accounting for both the frequency and cost components of insurance claims within a unified model. The Tweedie distribution is particularly well-suited for auto insurance data, which is characterized by a large number of zero claims and highly skewed non-zero values.
+	Four members of the Tweedie family, including the Normal, Gamma, Inverse Gaussian, and Compound Poisson Gamma distributions, were evaluated. The models were fitted using Maximum Likelihood Estimation, and iterative solutions were obtained through the Newton-Raphson method. Model adequacy was rigorously assessed using statistical tools such as the Chi-square goodness-of-fit test and the Wald test. Based on information criteria  and goodness-of-fit measures, the reduced Compound Poisson Gamma model emerged as the most appropriate. This model effectively captured the distributional characteristics of the data while ensuring the model remained interpretable. Predictions of total claim costs were generated using the selected model, and their accuracy was evaluated using Mean Squared Error and Mean Absolute Error. The results indicated strong agreement between observed and predicted claims, confirming the model’s reliability in estimating average costs while also highlighting its limitations in capturing the most extreme claim values. Overall, this study demonstrates the robustness and practical value of the Tweedie GLM particularly the Compound Poisson Gamma variant as a unified and effective modeling tool for total insurance claim prediction, offering enhanced decision-making support in actuarial practice and insurance analytics.
 }
 \mainmatter 
 \pagestyle{fancy}

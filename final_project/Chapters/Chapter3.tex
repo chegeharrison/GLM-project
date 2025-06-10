@@ -300,7 +300,7 @@ The Bayesian Information Criterion is another widely used criterion for model se
 	BIC = -2 \log(\hat{L}) + k \log(n)
 \end{equation}
 where $\hat{L}$ is the maximized value of the likelihood function for the model, $k$ is the number of parameters in the model, and $n$ is the sample size, which represents the number of observations in the data.
-\section{Predicting Auto Insurance Claims Frequency and Severity}
+\section{Predicting the total Auto Insurance  claim cost per policy}
 The auto insurance dataset used in this study includes policyholder demographics, claims history, and telematics data. The goal is to predict the expected total claim cost per policyholder, denoted $Y_i$, using the Tweedie Generalized Linear Model (GLM). The response variable $Y_i$ represents the aggregate claim amount, which accounts for both the number of claims (frequency) and the size of each claim (severity). This aligns with the collective risk model, where:
 \[
 Y_i = \sum_{j=1}^{N_i} Z_j, \quad N_i \sim \text{Poisson}(\lambda_i), \quad Z_j \sim \text{Gamma}(\alpha, \beta)

@@ -4,42 +4,37 @@
 \setstretch{1.5} 
 %-------------------------------------------------------------------------
 \section{Introduction}
+This chapter presents the results of the data analysis and interprets the findings of the fitted statistical models. Section 4.2 begins with a detailed description of the dataset, including summary statistics of key variables. Section 4.3  the fitted Tweedie Generalized Linear Model, along with parameter estimates for the candidate distributions. In Section 4.4, the adequacy of the fitted models is evaluated using statistical tests such as the Chi-square goodness-of-fit and Wald test, leading to the selection of the best-fitting model. Section 4.5 discusses the prediction of total auto insurance claims using the selected Compound Poisson-Gamma model, and Section 4.6 assesses the predictive accuracy of the model using standard evaluation metrics, Mean Square Error and Mean Absolute Error
 
 \section{Data Description and Summary Statistics}
 The dataset used in this study was obtained from \url{https://www2.math.uconn.edu/~valdez/data.html}. It consists of 100,000 auto insurance policies and includes detailed information on driver demographics, claims history, and telematics-based behavioral data. The dataset contains 22 variables, comprising demographic attributes, telematics features, and claim-related information. The demographic variables include insured driver's age, sex, vehicle age, marital status, car use, credit score, geographic region, annual miles driven, years without claims, and territory. The telematics variables capture various aspects of driving behavior, such as  annualized percentage of time on the road, total miles driven, average percentage of driving during the week, average percentage of driving in four-hour intervals, average percentage of weekday driving, average percentage of rush-hour driving, mean number of days the vehicle was used per week, average number of sudden accelerations per 1000 miles, average number of sudden brakes per 1000 miles, and average number of turns per 1000 miles between 8 a.m. and 12 p.m. The response variable is the total claim amount per policyholder, which captures both claim frequency and severity in a single continuous measure. The model also includes an offset variable, the natural logarithm of policy duration, to account for differences in exposure time among policyholders. 
 
 \begin{figure}
 	\centering
-	\includegraphics[width=0.78\linewidth]{../../../Rplot01.png}
-	\caption{Claims Frequency and Severity  histograms for the auto insurance claims data}
+	\includegraphics[width=0.78\linewidth]{../../../Rplot02.png}
+	\caption{Histograms of claims frequency, severity, and total claims for the auto insurance dataset.}
 	\label{fig:enter-label}
-	
 \end{figure}
-Figure 4.1 shows the histograms for the claim count and claim severity data.
-The histogram on the left presents the distribution of the number of claims  filed across all policyholders. The distribution is highly right-skewed and concentrated at zero, indicating that a majority of the policyholders  did not file any claims during the observation period. A small proportion of records show one or two claims, with very few having more than two.
-The histogram on the right shows the distribution of non-zero claim amounts on a logarithmic scale. The use of the log scale reveals that the claim amounts are positively skewed most non-zero claims fall within a moderate range, but a few large claims significantly increase the range and skewness.
-
+Figure \ref{fig:enter-label} presents histograms for claim count, claim severity, and total claim amounts.The left panel illustrates the distribution of the number of claims across all policyholders. The distribution is heavily right-skewed and concentrated at zero, indicating that the majority of policyholders did not file any claims during the observation period. A smaller proportion filed one or two claims, with very few filing more than two, confirming the typical sparsity of insurance claim frequency data. The middle panel shows the distribution of non-zero claim amounts on a logarithmic scale. The log scale highlights the positive skewness of the data, while most claim amounts fall within a moderate range, there are several large outlier claims that stretch the upper tail of the distribution. The right panel displays the distribution of total claim amounts, which combine both frequency and severity. Like the severity distribution, the total claims are also positively skewed with a log-normal-like appearance. 
 % latex table generated in R 4.5.0 by xtable 1.8-4 package
-% Sat Jun  7 22:31:58 2025
+% Mon Jun  9 23:43:33 2025
 \begin{table}[ht]
 	\centering
-	\caption{Parameter Estimates for Fitted Distributions}
-	\begin{tabular}{lll}
+	\caption{Summary statistic of Claims Frequency}
+	\label{tab:Claims Frequency}
+	\begin{tabular}{lrr}
 		\hline
-		Distribution & Parameter & Estimate \\
+		claim\_group & Number of Policyholders & Percentage (\%) \\ 
 		\hline
-		Compound Poisson-Gamma & $\lambda$ & 0.44 \\
-		Compound Poisson-Gamma & Mean & 3457.63 \\
-		Gamma & Shape ($\alpha$) & 0.44 \\
-		Gamma & Rate ($\beta$) & 0.00 \\
-		Normal & $\mu$ & 3457.63 \\
-		Normal & $\sigma^2$ & 26924897.08 \\
-		Inverse Gaussian & $\mu$ & 3457.63 \\
-		Inverse Gaussian & $\lambda$ & 1535.26 \\
+		0 & 93879 & 95.74 \\ 
+		1 & 3972 & 4.05 \\ 
+		2 & 196 & 0.20 \\ 
+		3 & 11 & 0.01 \\ 
 		\hline
 	\end{tabular}
 \end{table}
-Table 4.1 presents the frequency distribution of claim counts across all policyholders. The results show that 95.74\% of policyholders did not file any claims, confirming the zero-inflated nature of the data. Only a small proportion of policyholders submitted claims, with 4.05\% filing exactly one claim, and fewer than 0.3\% filing two or more. This highly skewed distribution emphasizes that claim events are rare, which supports the application of count models designed to handle excess zeros
+
+Table \ref{tab:Claims Frequency} presents the frequency distribution of claim counts across all policyholders. The results show that 95.74\% of policyholders did not file any claims, confirming the zero-inflated nature of the data. Only a small proportion of policyholders submitted claims, with 4.05\% filing exactly one claim, and fewer than 0.3\% filing two or more. This highly skewed distribution emphasizes that claim events are rare, which supports the application of count models designed to handle excess zeros
 
 % latex table generated in R 4.5.0 by xtable 1.8-4 package
 % Sat Jun  7 22:35:34 2025
@@ -64,101 +59,171 @@ This table summarizes the distribution of non-zero claim amounts. The minimum no
 \section{Fitted Tweedie Generalized Linear Model}
 The normal, gamma, inverse Gaussian, and compound Poisson-Gamma distributions were fitted to the auto insurance data to model the total claim amounts. Although the Poisson distribution, which is a member of the Tweedie family, is appropriate for modeling claim counts, it is not suitable for modeling total claim amounts, which are continuous. The response variable in the model was the total claim amount per policyholder. The independent variables included: insured age, insured sex, car age, marital status, car use, credit score, region, annual miles driven, years with no claims, territory, annualized percentage of time on the road, total miles driven, average percentage of driving during the week, average percentage of driving in four-hour intervals, average percentage of weekday driving, average percentage of rush-hour driving, mean number of days the vehicle was used per week, average number of sudden accelerations per 1000 miles, average number of sudden brakes per 1000 miles, and average number of turns per 1000 miles between 8 a.m. and 12 p.m. An offset term was included in the model as the natural logarithm of the policy duration to adjust for differences in exposure across policyholders.
 
-
-
-
-
 \subsection{Parameter Estimates of the Fitted distributions}
-The parameters for the distributions were estimated using the maximum likelihood estimation method.
-The fitted distributions included Compound Poisson-Gamma, Gamma, Normal and Inverse Gaussian.
+Table \ref{tab:Parameter Esimation} presents the estimated regression coefficients for four Tweedie family models fitted to the total auto insurance claims data: the Normal, Gamma, Inverse Gaussian, and Compound Poisson Gamma (Tweedie) models. We estimated the model parameters using Maximum Likelihood Estimation. In practice, the estimation was carried out via the Fisher Scoring algorithm, which iteratively updates parameter estimates until convergence is achieved. The estimated coefficients reflect the strength and direction of association between each covariate and the total claim amount on the scale of the linear predictor. Below, we present and summarize the key findings from the parameter estimates of each model. Across all models, several predictors exhibit consistent and interpretable effects. For instance, Insured age shows a small but positive coefficient in all models, suggesting a slight increase in expected claims with increasing driver age. The variable Car used by farmer consistently has large negative coefficients across all models, indicating that vehicles used for farming purposes tend to be associated with substantially lower claim amounts compared to the reference category. Telematics-based variables such as Average sudden acceleration per 1000 miles/hr and Average sudden brakes per 1000 miles/hr generally have positive coefficients, aligning with the expectation that aggressive driving behaviors correlate with higher claim risk. While the Normal model produces much larger coefficient magnitudes, this is likely due to the lack of transformation on the response scale. In contrast, the Gamma, Inverse Gaussian, and Compound Poisson Gamma models with log link functions provide more interpretable and stable estimates for skewed and strictly positive data.
+The Compound Poisson Gamma (Tweedie) model, which accommodates both zero and positive continuous outcomes, shows similar coefficient patterns to the Gamma model but is more appropriate given the nature of the claims data.
+\begin{landscape}
+	% latex table generated in R 4.5.0 by xtable 1.8-4 package
+	% Tue Jun 10 02:39:55 2025
+	\begin{table}[ht]
+		\centering
+		\caption{Parameter Estimation of the fitted Model}
+		\label{tab:Parameter Esimation}
+		\begin{tabular}{rlrrrr}
+			\hline
+			& term & Normal & Compound Poisson Gamma & Gamma & Inverse Gaussian \\ 
+			\hline
+			1 & (Intercept) & 17965.6187 & 5.7625 & 5.7664 & 5.1461 \\ 
+			2 & Insured.age & 0.4420 & 0.0020 & 0.0020 & 0.0025 \\ 
+			3 & Insured.sexMale & -30.6063 & -0.0071 & -0.0068 & -0.0821 \\ 
+			4 & Car.age & -150.5132 & -0.0357 & -0.0357 & -0.0460 \\ 
+			5 & MaritalSingle & 81.5561 & 0.0087 & 0.0087 & 0.0712 \\ 
+			6 & Car.useCommute & 19.6946 & 0.0491 & 0.0499 & 0.0290 \\ 
+			7 & Car.useFarmer & -1988.7913 & -1.0906 & -1.0903 & -0.9856 \\ 
+			8 & Car.usePrivate & -335.0665 & -0.0140 & -0.0130 & -0.1005 \\ 
+			9 & Credit.score & -11.4376 & -0.0027 & -0.0027 & -0.0026 \\ 
+			10 & RegionUrban & -135.3133 & -0.0633 & -0.0633 & 0.0237 \\ 
+			11 & Annual.miles.drive & -0.0109 & 0.0000 & 0.0000 & -0.0000 \\ 
+			12 & Years.noclaims & -26.4016 & -0.0099 & -0.0099 & -0.0053 \\ 
+			13 & Territory & -3.1443 & -0.0019 & -0.0019 & 0.0007 \\ 
+			14 & Annualized.pct.time.road & -2323.5289 & -0.6234 & -0.6231 & -0.9182 \\ 
+			15 & Total.miles.driven & -0.0150 & -0.0000 & -0.0000 & 0.0000 \\ 
+			16 & Avg.pct.drive.week & -212114.5081 & -14.3685 & -14.1335 & -145.8506 \\ 
+			17 & Avg.pct.drive.4hrs & -197882.2169 & -51.7539 & -51.7715 & -52.6035 \\ 
+			18 & Avg.pct.drive.wkday & 42213.7823 & 2.6382 & 2.5894 & 29.3740 \\ 
+			19 & Avg.pct.drive.rush & -816.1262 & 0.2432 & 0.2473 & -0.4456 \\ 
+			20 & Mean.days.used.week & -419.0619 & -0.0788 & -0.0789 & -0.0568 \\ 
+			21 & Avg.sudden.accel.per.1000mi & 27.8448 & 0.0052 & 0.0052 & 0.0006 \\ 
+			22 & Avg.sudden.brakes.per.1000mi & 40.9089 & 0.0077 & 0.0077 & 0.0117 \\ 
+			23 & Avg.turns.per.1000mi.int.8.12 & -0.0034 & -0.0000 & -0.0000 & -0.0000 \\ 
+			\hline
+		\end{tabular}
+	\end{table}
+\end{landscape}
 
-% latex table generated in R 4.5.0 by xtable 1.8-4 package
-% Mon Jun  9 02:21:02 2025
-\begin{table}[ht]
-	\centering
-	\caption{Parameter Estimates for Fitted Claim Severity Distributions}
-	\begin{tabular}{llrrr}
-		\hline
-		Distribution & Parameter & Estimate & Std\_Error & P\_value \\ 
-		\hline
-		Compound Poisson-Gamma & $\lambda$ & 0.44 & 0.02 & 0.00 \\ 
-		& Mean & 3457.63 & 84.40 & 0.00 \\ 
-		Gamma & Shape ($\alpha$) & 0.44 & 0.02 & 0.00 \\ 
-		& Rate ($\beta$) & 0.00 & 0.00 & 0.00 \\ 
-		Normal & $\mu$ & 3457.63 & 84.40 & 0.00 \\ 
-		& $\sigma^2$ & 26924897.08 & 619413.41 & 0.00 \\ 
-		Inverse Gaussian & $\mu$ & 3457.63 & 84.40 & 0.00 \\ 
-		& $\lambda$ & 1535.26 & 112.42 & 0.00 \\ 
-		\hline
-	\end{tabular}
-\end{table}
-For the Compound Poisson-Gamma model the estimated Poisson rate parameter $ \lambda $ is 0.44, indicating the expected number of claims per exposure unit. This estimate is highly significant with a small standard error, suggesting robust and precise inference. The mean parameter for the Gamma component, estimated at 3457.63, reflects the average claim severity and is similarly significant. Both parameter estimates have associated p-values less than 0.001, confirming their statistical significance. The Gamma model estimates a shape parameter $ \alpha $ of 0.44, consistent with the CPG model’s severity component. However, the rate parameter $ \beta $ is effectively zero, which could suggest numerical instability or the presence of large claim values that complicate the estimation. Despite this, the parameter estimates remain statistically significant, as indicated by their p-values also being less than 0.001, highlighting the Gamma distribution’s ability to model skewed claim severities. Unlike the CPG model, the Gamma model focuses solely on severity and does not handle the frequency of zero claims. The Normal distribution model estimates the mean $ \mu $ at 3457.63, closely matching the other models, but the variance $ \sigma^2 $ is extremely large (approximately 26.9 million). This inflated variance indicates the Normal model’s inadequacy for this type of data, which is known to be heavily right-skewed with occasional extreme values. While the p-values for both the mean and variance parameters are statistically significant, this does not imply good model fit—merely that the parameters differ significantly from zero. The Normal distribution’s symmetric nature and inability to handle heavy tails make it a less suitable choice for modeling insurance claim amounts. The Inverse Gaussian distribution estimates a mean $ \mu $ of 3457.63 and a dispersion parameter $ \lambda $ of 1535.26. This distribution is capable of handling right-skewed data and appears to capture the data variability more flexibly than the Normal model. Like the Gamma model, the Inverse Gaussian focuses on the severity component without modeling zero claims frequency. Both parameter estimates are also statistically significant with p-values less than 0.001. While all models produce statistically significant parameter estimates, the Compound Poisson-Gamma distribution is particularly advantageous for insurance claims due to its combined modeling of frequency and severity. The Gamma and Inverse Gaussian distributions are appropriate for skewed severity data but do not account for zero claims, and the Normal distribution’s poor fit is evident from its excessively large variance estimate.
 
 
 
 \section{The adequacy of the fitted distributions}
 The adequacy of the fitted models was assessed using the Chi-square goodness-of-fit test and the Wald test. These tests were employed to evaluate how well each distribution captured the observed claim patterns and to verify the statistical significance of the estimated parameters.
 \subsection{Chi Square goodness of fit test}
+To assess the adequacy of the fitted models, we conducted the Chi-Square Goodness-of-Fit test, which evaluates how well the predicted claim amounts align with the observed data. Given that the models are fit using multiple explanatory variables, we adjusted the degrees of freedom for each test using the formula \( df = n - k \), where \( n \) is the number of observations and \( k \) is the number of estimated model parameters. This adjustment accounts for the model complexity and ensures valid inference. 
 % latex table generated in R 4.5.0 by xtable 1.8-4 package
-% Mon Jun  9 03:34:00 2025
+% Tue Jun 10 03:36:18 2025
 \begin{table}[ht]
 	\centering
 	\caption{Chi-square Goodness-of-Fit Test Results} 
 	\label{tab:chi_square_test}
-	\begin{tabular}{lrr}
+	\begin{tabular}{rlrrr}
 		\hline
-		Distribution & Statistic & P\_value \\ 
+		& Model & Chi\_Square & DF & P\_Value \\ 
 		\hline
-		Normal & 11457175225.84 & 0.00 \\ 
-		Compound Poisson Gamma & 41183.15 & 0.00 \\ 
-		Gamma & 681.94 & 0.00 \\ 
-		Inverse Gaussian & 12700649082.30 & 0.00 \\ 
+		1 & Normal & 24157235.30 & 3001 & 0.00 \\ 
+		2 & Compound Poisson Gamma & 12093089416.53 & 3001 & 0.00 \\ 
+		3 & Gamma & 22732434.43 & 3001 & 0.00 \\ 
+		4 & Inverse Gaussian & 25072157.61 & 3001 & 0.00 \\ 
 		\hline
 	\end{tabular}
 \end{table}
-Table \ref{tab:chi_square_test} shows the chi-square goodness-of-fit test statistics and corresponding p-values for the candidate models fitted to the insurance claims data. All models yield p-values of effectively zero, indicating that none provide a perfect fit to the data under the chi-square test. However, the magnitude of the chi-square statistics differs substantially across models. The Gamma and Compound Poisson Gamma models have notably lower chi-square values (681.94 and 41,183.15, respectively) compared to the Normal and Inverse Gaussian models, whose statistics are exceedingly large (on the order of 10 billion). This suggests that, while all models are formally rejected, the Gamma and Compound Poisson Gamma distributions better capture the underlying data patterns, likely due to their ability to accommodate skewness and heavy tails commonly observed in insurance claims.
+As shown in Table~\ref{tab:chi_square_test}, all four models yield extremely large chi-square statistics with associated p-values of approximately zero indicating that none provide a perfect fit to the data under the chi-square test. However, the magnitude of the chi-square statistics differs substantially across models. These results provide strong evidence to reject the null hypothesis for all models, suggesting that none of the models perfectly fit the observed data. The large chi-square statistics imply substantial deviation between the observed and predicted claim amounts. While these results indicate overall model inadequacy under strict goodness-of-fit criteria, such outcomes are not uncommon in insurance modeling, especially when dealing with large datasets and highly skewed claim distributions. Rather than invalidating the models entirely, these findings highlight potential areas for improvement, such as inclusion of additional predictors, refinement of the model structure, or consideration of more flexible distributional assumptions.
 \subsection{Wald test}
-The Wald test results presented in Table \ref{tab:wald_test} assess the joint significance of the estimated regression coefficients (excluding the intercept) for each of the four fitted distributions: Normal, Compound Poisson Gamma, Gamma, and Inverse Gaussian. The test evaluates the null hypothesis that all slope parameters are equal to zero against the alternative that at least one is non-zero. A large test statistic value, relative to the chi-square distribution with appropriate degrees of freedom, indicates that the model coefficients are collectively significant. As shown in the table, all models produced very large test statistics 306.94 for the Normal model, 362.79 for the Compound Poisson Gamma, 367.45 for the Gamma, and 701.53 for the Inverse Gaussian with p-values effectively equal to zero. These results strongly reject the null hypothesis in each case, confirming that the covariates contribute significantly to the models. Notably, the Inverse Gaussian model recorded the highest test statistic, suggesting it explains the variation in the response variable more effectively in terms of parameter significance. However, the Wald test does not assess the overall model adequacy or goodness-of-fit, so its results should be interpreted alongside other diagnostics such as the Chi-square test, AIC/BIC, and residual plots.
+Table~\ref{tab:wald_results} presents the parameter estimates, standard errors, Wald test statistics, and p-values for the significant predictor variables included in each of the fitted models: Normal, Gamma, Inverse Gaussian, and Compound Poisson Gamma. These models were applied to predict total auto insurance claim costs based on a combination of demographic and telematics features.
+
 % latex table generated in R 4.5.0 by xtable 1.8-4 package
-% Mon Jun  9 04:03:26 2025
+% Tue Jun 10 04:03:20 2025
 \begin{table}[ht]
 	\centering
-	\caption{Wald Test Results} 
-	\label{tab:wald_test}
-	\begin{tabular}{rlrl}
+	\caption{Walt Test Results} 
+	\label{tab:wald_results}
+	\small
+	\begin{tabular}{llrrrrr}
 		\hline
-		& Model & Test\_Statistic & p\_value \\ 
+		Model & Variable & Estimate & Std\_Error & Wald\_Statistic & P\_Value \\
 		\hline
-		1 & Normal & 306.94 & 0.0000 \\ 
-		2 & Compound Poisson Gamma & 362.79 & 0.0000 \\ 
-		3 & Gamma & 367.45 & 0.0000 \\ 
-		4 & Inverse Gaussian & 701.53 & 0.0000 \\ 
+		\multirow{9}{*}{Normal} 
+		& (Intercept) & 17965.62 & 2307.21 & 60.63 & 0.00 \\
+		& Car.age & -150.51 & 32.70 & 21.19 & 0.00 \\
+		& Credit.score & -11.44 & 1.35 & 71.77 & 0.00 \\
+		& Years.noclaims & -26.40 & 12.67 & 4.34 & 0.04 \\
+		& Annualized.pct.time.road & -2323.53 & 581.00 & 15.99 & 0.00 \\
+		& Avg.pct.drive.4hrs & -197882.22 & 89599.89 & 4.88 & 0.03 \\
+		& Mean.days.used.week & -419.06 & 145.58 & 8.29 & 0.00 \\
+		& Avg.sudden.accel.per.1000mi & 27.84 & 11.20 & 6.18 & 0.01 \\
+		& Avg.sudden.brakes.per.1000mi & 40.91 & 8.64 & 22.41 & 0.00 \\
+		\hline
+		\multirow{10}{*}{CPG} 
+		& (Intercept) & 5.76 & 0.51 & 126.26 & 0.00 \\
+		& Car.age & -0.04 & 0.01 & 24.08 & 0.00 \\
+		& Car.useFarmer & -1.09 & 0.42 & 6.64 & 0.01 \\
+		& Credit.score & -0.00 & 0.00 & 82.83 & 0.00 \\
+		& Years.noclaims & -0.01 & 0.00 & 12.30 & 0.00 \\
+		& Annualized.pct.time.road & -0.62 & 0.13 & 23.29 & 0.00 \\
+		& Avg.pct.drive.4hrs & -51.75 & 19.97 & 6.72 & 0.01 \\
+		& Mean.days.used.week & -0.08 & 0.03 & 5.93 & 0.01 \\
+		& Avg.sudden.accel.per.1000mi & 0.01 & 0.00 & 4.42 & 0.04 \\
+		& Avg.sudden.brakes.per.1000mi & 0.01 & 0.00 & 16.22 & 0.00 \\
+		\hline
+		\multirow{10}{*}{Gamma} 
+		& (Intercept) & 5.77 & 0.51 & 126.39 & 0.00 \\
+		& Car.age & -0.04 & 0.01 & 24.07 & 0.00 \\
+		& Car.useFarmer & -1.09 & 0.42 & 6.72 & 0.01 \\
+		& Credit.score & -0.00 & 0.00 & 82.98 & 0.00 \\
+		& Years.noclaims & -0.01 & 0.00 & 12.35 & 0.00 \\
+		& Annualized.pct.time.road & -0.62 & 0.13 & 23.27 & 0.00 \\
+		& Avg.pct.drive.4hrs & -51.77 & 19.92 & 6.76 & 0.01 \\
+		& Mean.days.used.week & -0.08 & 0.03 & 5.94 & 0.01 \\
+		& Avg.sudden.accel.per.1000mi & 0.01 & 0.00 & 4.41 & 0.04 \\
+		& Avg.sudden.brakes.per.1000mi & 0.01 & 0.00 & 16.17 & 0.00 \\
+		\hline
+		\multirow{8}{*}{Inverse Gaussian} 
+		& (Intercept) & 5.15 & 0.51 & 103.82 & 0.00 \\
+		& Car.age & -0.05 & 0.01 & 33.82 & 0.00 \\
+		& Credit.score & -0.00 & 0.00 & 80.19 & 0.00 \\
+		& Annualized.pct.time.road & -0.92 & 0.13 & 51.69 & 0.00 \\
+		& Avg.pct.drive.week & -145.85 & 51.26 & 8.10 & 0.00 \\
+		& Avg.pct.drive.wkday & 29.37 & 10.23 & 8.25 & 0.00 \\
+		& Mean.days.used.week & -0.06 & 0.03 & 4.00 & 0.05 \\
+		& Avg.sudden.brakes.per.1000mi & 0.01 & 0.00 & 97.05 & 0.00 \\
 		\hline
 	\end{tabular}
 \end{table}
+The analysis reveals several predictors that are consistently significant across all models. For instance, the age of the car and the driver’s credit score both show a negative relationship with the total claim amount. This suggests that older vehicles and drivers with higher credit ratings tend to have lower claim costs. Likewise, the percentage of time the car is driven on the road annually and the number of sudden braking events per 1,000 miles are also strongly and positively associated with higher claims, highlighting the importance of driving exposure and aggressive driving behavior in predicting claim amounts. Other variables, such as the average percentage of time spent driving more than four hours at a stretch and the number of days the vehicle is used in a week, are also statistically significant in most models. These findings indicate that consistent vehicle usage and longer driving durations may contribute to higher claims, likely due to increased exposure to risk. While the Normal model tends to produce larger coefficients reflecting the scale of the untransformed response variable the Gamma, CPG, and Inverse Gaussian models, which assume positive skewed distributions, yield more interpretable results on a multiplicative scale. The CPG model, in particular, captures nearly all relevant variables with significant coefficients, demonstrating its flexibility and robustness in modeling both the frequency and severity of claims. The Inverse Gaussian model also identifies unique patterns, such as the significance of driving frequency during weekdays and the total weekly usage, although it shows more variability in its estimates.
+
+
 \subsection{Selection of the Model}
 Table \ref{tab:model_selection} shows the AIC and BIC values for four different models: Normal, Gamma, Inverse Gaussian, and Compound Poisson Gamma. Both AIC and BIC are measures used to compare models, where lower values mean a better fit to the data while avoiding unnecessary complexity. The Compound Poisson Gamma model has the lowest AIC and BIC values, which means it fits the data better than the other models. The Normal and Inverse Gaussian models have much higher values, suggesting they are not good fits. The Gamma model performs better than Normal and Inverse Gaussian but not as well as the Compound Poisson Gamma. This supports using the Compound Poisson Gamma model for this data.
 % latex table generated in R 4.5.0 by xtable 1.8-4 package
-% Mon Jun  9 04:16:56 2025
+% Tue Jun 10 04:28:41 2025
 \begin{table}[ht]
 	\centering
-	\caption{Model Selection Criteria (AIC and BIC)}
+	\caption{AIC and BIC values for Different Models} 
 	\label{tab:model_selection}
 	\begin{tabular}{rlrr}
 		\hline
 		& Model & AIC & BIC \\ 
 		\hline
-		1 & Compound Poisson Gamma & 10503.26 & 10557.39 \\ 
-		2 & Gamma & 55308.61 & 55362.74 \\ 
-		3 & Inverse Gaussian & 61271.78 & 61325.91 \\ 
-		4 & Normal & 61321.00 & 61375.13 \\ 
+		1 & Compound Poisson Gamma & 10506.53 & 10644.86 \\ 
+		2 & Gamma & 55343.55 & 55481.88 \\ 
+		3 & Inverse Gaussian & 61336.01 & 61474.34 \\ 
+		4 & Normal & 61376.12 & 61514.45 \\ 
 		\hline
 	\end{tabular}
 \end{table}
-\subsection{Parameter Estimates of the Reduced Compound Poisson Gamma Model}
 
+\subsection{Parameter Estimates of the Reduced Compound Poisson Gamma Model}
+The reduced Compound Poisson Gamma model was estimated using the training data after excluding statistically insignificant predictors from the full model. Several variables were found to have statistically significant effects on total insurance claim amounts. Vehicle age had a negative and significant impact, suggesting that older vehicles are associated with lower claims, possibly due to more cautious driving or less aggressive usage. Farming-related vehicle use was associated with a significant reduction in claims, while commuting and private usage were not statistically significant. A higher credit score was strongly associated with lower claim amounts, reflecting more responsible policyholders. Similarly, more years without claims indicated a lower expected claim, aligning with prior risk history. Telematics derived variables also provided valuable insights. A higher percentage of time spent on the road and longer driving durations were both associated with increased claims. In contrast, more frequent vehicle usage throughout the week was associated with a reduction in claims, perhaps reflecting routine, less risky travel. Additionally, aggressive driving behavior, particularly sudden acceleration and harsh braking, showed positive and significant relationships with claim amounts, emphasizing the importance of driving style in risk assessment.
+The model's estimated Tweedie index parameter was approximately 1.57, confirming the appropriateness of the Compound Poisson Gamma distribution, which captures both claim frequency and severity.  A more accurate AIC of 10,501.88 was obtained which better reflects the model’s performance.
 
 \section{Prediction of Auto Insurance total Claim}
+After selecting the Compound Poisson Gamma model as the best-fitting model based on AIC, BIC, and statistical significance of predictors, we proceeded to assess its predictive performance. This was done by comparing the distribution of actual total claim costs with the predicted claim costs obtained from the fitted model. Figure~\ref{fig:predicted_vs_actual_dist} presents two histograms: the left panel shows the empirical distribution of actual total claims, while the right panel illustrates the distribution of predicted total claims generated by the CPG model.
+\begin{figure}[ht]
+	\centering
+	\includegraphics[width=0.52\linewidth]{../../../ActuaVpredicted.png}
+	\caption{Distributions of actual (left) and predicted (right) total claim costs using the Compound Poisson Gamma model.}
+	\label{fig:predicted_vs_actual_dist}
+\end{figure}
+The left panel confirms that actual total claim costs are highly skewed to the right, with the majority of claims concentrated near zero. This reflects the nature of insurance data where most policyholders file low or no claims, while a few submit large claims. In contrast, the predicted total claims (right panel) are more concentrated in the mid-range of values, showing a smoother and less extreme distribution. The CPG model captures the central tendency and shape of the claims reasonably well but slightly underestimates the number of zero or very low claims. This smoothing effect is typical for GLMs with a log link, as extreme values are shrunk toward the mean during prediction. The model also limits extreme predictions, as seen in the right tail of the predicted distribution, which is narrower than that of the actual distribution. This suggests that the model may not fully capture the variability of the largest claims. However, this trade-off is often acceptable in practice, especially when the goal is to estimate average costs or allocate risk fairly across policyholders. Overall, the predicted distribution aligns reasonably well with the actual claims in shape and range, indicating that the CPG model provides credible and robust predictions of total claim costs. The remaining discrepancies could be addressed with further model refinement or by incorporating additional interaction terms or non-linear effects.
 
 
 \section{The Accuracy of Predicted Total Claims}
+In this section, the accuracy of the predicted total claims was evaluated. Accurate prediction is essential, as it ensures that the model reliably estimates claim costs, which is critical for actuarial pricing and financial planning. The accuracy was assessed using two standard error metrics: the Mean Squared Error (MSE) and the Mean Absolute Error (MAE). The model yielded a low MSE of 1.9227, indicating that the squared deviations between predicted and actual values were minimal. Additionally, the MAE was calculated to be 0.8301, which reflects the average absolute difference between the predicted and observed claim amounts. These low error values suggest that the Compound Poisson-Gamma model effectively minimizes prediction errors, demonstrating a high level of precision. The results affirm that the model is well-calibrated and capable of providing reliable and accurate forecasts of total auto insurance claim costs.
