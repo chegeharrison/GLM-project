@@ -301,7 +301,7 @@ The Bayesian Information Criterion is another widely used criterion for model se
 \end{equation}
 where $\hat{L}$ is the maximized value of the likelihood function for the model, $k$ is the number of parameters in the model, and $n$ is the sample size, which represents the number of observations in the data.
 \section{Predicting the total Auto Insurance  claim cost per policy}
-The auto insurance dataset used in this study includes policyholder demographics, claims history, and telematics data. The goal is to predict the expected total claim cost per policyholder, denoted $Y_i$, using the Tweedie Generalized Linear Model (GLM). The response variable $Y_i$ represents the aggregate claim amount, which accounts for both the number of claims (frequency) and the size of each claim (severity). This aligns with the collective risk model, where:
+The auto insurance dataset used in this study includes policyholder demographics, claims history, and telematics data. The goal is to predict the expected total claim cost per policyholder, denoted $Y_i$, using the Tweedie GLM. The response variable $Y_i$ represents the aggregate claim amount, which accounts for both the number of claims (frequency) and the size of each claim (severity). This aligns with the collective risk model, where:
 \[
 Y_i = \sum_{j=1}^{N_i} Z_j, \quad N_i \sim \text{Poisson}(\lambda_i), \quad Z_j \sim \text{Gamma}(\alpha, \beta)
 \]
@@ -315,9 +315,9 @@ The log-link function is used, so the predicted mean is given by:
 \begin{equation}
 	\mu_i = \exp\left( \hat{\beta_0} + \sum_{j=1}^{p} \hat{\beta_j} X_{ij} \right)
 \end{equation}
-This predicted value $\mu_i$ corresponds to the expected aggregate claim cost (pure premium) for each policyholder. 
+This predicted value $\mu_i$ corresponds to the expected total claim cost  for each policyholder. 
 \section{Checking the Accuracy of the Prediction}
-To evaluate the performance of the fitted Tweedie Generalized Linear Model, this section assesses how accurately the model predicts the aggregate claim amount for each policyholder. Since the Tweedie distribution accommodates both claim frequency and severity within a single compound Poisson-Gamma framework, the model directly predicts the total expected claims. To quantify prediction performance, we employ the Mean Squared Error and Mean Absolute Error. 
+To evaluate the performance of the fitted Tweedie Generalized Linear Model, this section assesses how accurately the model predicts the total claim amount for each policyholder. Since the Tweedie distribution accommodates both claim frequency and severity within a single compound Poisson-Gamma framework, the model directly predicts the total expected claims. To quantify prediction performance, we employ the Mean Squared Error and Mean Absolute Error. 
 \subsection{Mean Square Error}
 The Mean Squared Error quantifies the degree of inaccuracies in statistical models by evaluating the average of the squared differences between observed and predicted values. It is alternatively referred to as the mean squared deviation. Ideally, the observed and predicted values should exhibit a high degree of proximity to each other. Mathematically, the MSE is expressed as follows:
 \begin{equation}

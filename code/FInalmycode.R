@@ -355,3 +355,34 @@ mae <- mean(abs(resid(reduced_cpg_model, type = "response")))
 print(mae)
 
 
+# Compute summary statistics for claim frequency (N)
+summary_freq <- data.frame(
+  Variable = "N",
+  Min = min(data$NB_Claim),
+  Q1 = quantile(data$NB_Claim, 0.25),
+  Median = median(data$NB_Claim),
+  Mean = mean(data$NB_Claim),
+  Q3 = quantile(data$NB_Claim, 0.75),
+  Max = max(data$NB_Claim),
+  Variance = var(data$NB_Claim)
+)
+
+summary_total <- data.frame(
+  Variable = "S",
+  Min = min(data$Total_Claim),
+  Q1 = quantile(data$Total_Claim, 0.25),
+  Median = median(data$Total_Claim),
+  Mean = mean(data$Total_Claim),
+  Q3 = quantile(data$Total_Claim, 0.75),
+  Max = max(data$Total_Claim),
+  Variance = var(data$Total_Claim)
+)
+
+summary_table <- bind_rows(summary_freq, summary_total)
+summary_table <- summary_table %>%
+  mutate(across(where(is.numeric), \(x) round(x, 2)))
+print(summary_table)
+
+
+
+
