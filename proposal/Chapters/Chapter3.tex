@@ -10,33 +10,27 @@ Generalized Linear Models provide a flexible framework for modeling response var
 	g(\mathbb{E}[Y_i]) = \mathbf{x}_i^\top \boldsymbol{\beta}
 	\quad \text{with} \quad Y_i \sim \text{a distribution from the exponential family}
 \]
-where $g(\cdot)$ is the link function, $\boldsymbol{\beta}$ is the vector of coefficients, $\mathbf{x}_i$ is the vector of predictor variables, and $^\top$ denotes the transpose.
-
-		
+where $g(\cdot)$ is the link function, $\boldsymbol{\beta}$ is the vector of coefficients, $\mathbf{x}_i$ is the vector of predictor variables, and $^\top$ denotes the transpose.		
 \subsection*{Assumptions of the Generalized Linear Models}
 The performance of Generalized Linear Models  relies on a set of core assumptions that distinguish them from other statistical modeling techniques. For GLMs to produce reliable and interpretable results, these assumptions must be compatible with the characteristics of the data. GLMs assumes that, the response variables are independent and follow a distribution from the exponential family. The relationship between the mean of the response variable and the linear predictor is specified via a link function. Parameters are estimated using maximum likelihood estimation.The functional form of the distribution remains consistent even as the mean response changes. The residuals are independent and may not follow a normal distribution.
-
 \subsection{Components of Generalized Linear Models}
 The general linear models are normally expressed as a function of three components namely, the random component, linear predictor and the link function.
-
 \subsubsection*{Random Component}
 The random component in a Generalized Linear Model specifies the probability distribution of the
 response variable, denoted by $ Y_i $ , which is often a member of the exponential family of distributions.
 The response variable is conditioned on $ X_i $s, which are the explanatory variables. The distribution of
 $ Y_i $ belongs to the exponential family, which means $ Y_i $ has a specific form.
-
 \subsubsection*{Linear Predictor}
 The linear predictor $\eta_i$ is one of the three components of GLM, along with the link function and the probability distribution. The linear predictor is the quantity that merges the information about the independent variables into the model. It is a linear combination of the explanatory variables and the regression coefficients.
 \begin{equation}
 	\eta_i = \mathbf{x}_i^\top \boldsymbol{\beta} = \beta_0 + \beta_1 x_{i1} + \dots + \beta_p x_{ip}
 \end{equation}
-The linear predictor is a linear combination of unknown parameters. It has a familiar structure as the linear model.
- 
- \subsubsection*{Link Function}
+The linear predictor is a linear combination of unknown parameters. It has a familiar structure as the linear model. 
+\subsubsection*{Link Function}
  The link function $g(\cdot)$ in a generalized linear model is a mathematical function that connects the linear predictor to the mean of the response variable. It relates the mean of the response variable $\mu_i = \mathbb{E}[Y_i]$ to the linear predictor
- \begin{equation}
+\begin{equation}
  	g(\mu_i) = \eta_i \quad \Rightarrow \quad \mu_i = g^{-1}(\eta_i)
- \end{equation}
+\end{equation}
 The link function is used to transform the response variable so that it can be modeled as a linear function of the predictor variables. The choice of link function depends on the type of response variable and the distribution of the data.
 \begin{table}[htp]
 	\centering
@@ -55,8 +49,6 @@ The link function is used to transform the response variable so that it can be m
 		\bottomrule
 	\end{tabular}
 \end{table}
-
-
 \subsection{Exponential Family of Distribution}
 The exponential family of distributions is a broad class of probability distributions that share a common functional form. A distribution belongs to this family if its probability density (or mass) function can be expressed as:
 \begin{equation}
@@ -88,13 +80,11 @@ Taking the expectation of the score function in Equation~\eqref{eq:score} and se
 	\mathbb{E}\left[\frac{\partial \log L(y; \theta, \phi)}{\partial \theta}\right] = \frac{\mathbb{E}[y] - b'(\theta)}{a(\phi)} = 0 \quad \Rightarrow \quad \mathbb{E}[y] = b'(\theta)
 	\label{eq:mean}
 \end{equation}
-
 Similarly, the variance of $y$ is derived by taking the second derivative of the log-likelihood, leading to:
 \begin{equation}
 	\text{Var}(y) = b''(\theta) \cdot a(\phi)
 	\label{eq:variance}
 \end{equation}
-
 Equations~\eqref{eq:mean} and~\eqref{eq:variance} show that the mean and variance of an exponential family distribution are directly tied to the derivatives of the cumulant function $b(\theta)$.
 \section{Tweedie Generalized Linear Model}
 The Tweedie Generalized Linear Model  is a specialized case within the broader GLM framework that is particularly suited for modeling insurance claim data, especially when the response variable displays both a high frequency of zero outcomes and a right-skewed continuous distribution for non-zero outcomes. Such characteristics are common in auto insurance datasets, where most policyholders make no claims, while a few incur significant losses. This dual nature of claims count (frequency) and size (severity) is effectively captured by the Tweedie distribution when the power parameter $p$ lies between 1 and 2, representing a Compound Poisson-Gamma process. In the GLM framework, the response variable $Y_i$ (total claim cost per policyholder) is modeled through a mean-variance relationship:
@@ -116,7 +106,6 @@ where $N_i$ represents the number of claims (frequency) and $Z_{ij}$ the individ
 	f(y \mid \mu, \phi, p) = a(y, \phi, p) \cdot \exp\left\{ \frac{1}{\phi} \left( y \cdot \frac{\mu^{1-p}}{1 - p} - \frac{\mu^{2-p}}{2 - p} \right) \right\}, \quad y > 0,\ p \in (1, 2)
 \]
 where $a(y, \phi, p)$ is a normalization constant that ensures the function integrates to one. The specific form of the Tweedie distribution depends on the value of $p$, which determines the specific type of distribution it represents. The Tweedie family includes five distributionswhich are Normal, Poisson, Gamma, Inverse Gaussian, and the Compound Poisson-Gamma. The behavior of the Tweedie distribution is influenced by the power parameter $p$, which determines the specific member of the exponential dispersion family it represents. Different values of $p$ correspond to different distributions, each suited for particular types of data. Table~\ref{tab:tweedie-family} summarizes the key distributions within the Tweedie family and their typical use cases based on the value of $p$.
-
 \begin{table}[h]
 	\centering
 	\caption{Summary of Tweedie Distribution family varying by power parameter $p$}
@@ -133,10 +122,8 @@ where $a(y, \phi, p)$ is a normalization constant that ensures the function inte
 		\bottomrule
 	\end{tabular}
 \end{table}
-
-
 \subsection*{Normal Distribution}
-Within the  Tweedie family of distributions, the normal distribution arises when the power parameter $p$ is equal to 0. It is a purely continuous distribution characterized by its mean ($\mu$) and variance ($\sigma^2$).It is appropriate for modeling claim severity
+Within the  Tweedie family of distributions, the normal distribution arises when the power parameter $p$ is equal to 0. It is a purely continuous distribution characterized by its mean, ($\mu$) and variance, ($\sigma^2$).It is appropriate for modeling claim severity
 when the data are continuous and symmetrically distributed around a mean. It is useful for scenarios where claim sizes vary but follow a bell-shaped curve, with equal dispersion around the mean. The PDF can be expressed as:
 \[
 	f(x \mid \mu, \sigma^2) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left( -\frac{(x - \mu)^2}{2\sigma^2} \right), \quad -\infty < x < \infty
@@ -160,7 +147,6 @@ Thus, the mean and variance of the Normal distribution are:
 \[
 \mathbb{E}[X] = \mu, \quad \text{Var}(X) = \sigma^2
 \]
-
 \subsection*{Gamma Distribution}
 
 The Gamma distribution is a continuous probability distribution commonly used to model positively skewed data, such as claim severity in insurance. It is a two-parameter distribution defined by a shape parameter $\alpha > 0$ and a rate parameter $\lambda > 0$. Within the Tweedie family, the Gamma distribution corresponds to the case when the power parameter $p = 2$. The probability density function (PDF) is given by:
@@ -250,7 +236,7 @@ A Compound Poisson-Gamma distribution is a special case of a compound distributi
 \]
 where the \( Z_i \) are independent and identically distributed, and independent of \( N \). This distribution forms the core of the Tweedie family when the power parameter \( p \in (1, 2) \), making it suitable for modeling insurance data that includes a mass at zero and continuous positive values.
 
-The probability density function (PDF) of this distribution does not have a simple closed form but is defined through convolution of the Gamma density, weighted by the Poisson probabilities:
+The PDF of this distribution does not have a simple closed form but is defined through convolution of the Gamma density, weighted by the Poisson probabilities:
 \[
 	f_Y(y) = e^{-\lambda} \sum_{n=1}^{\infty} \frac{\lambda^n}{n!} \cdot \frac{\beta^{n\alpha} y^{n\alpha - 1} e^{-\beta y}}{\Gamma(n\alpha)}, \quad y > 0
 	\label{eq:compound-density}
@@ -454,4 +440,4 @@ Mean Absolute Error measures the average absolute difference between predicted v
 \]
 where $y_i$ is the observed claim amount, $\hat{\mu}_i$ is the predicted value from the model, and $n$ is the number of observations. While MSE emphasizes large prediction errors, MAE provides a more balanced and interpretable view of the model's average performance. Using both metrics offers complementary insights into the model’s accuracy and reliability.
 \section{Data Source and Description}
-The dataset used in this study was obtained from \url{https://www2.math.uconn.edu/~valdez/data.html}. It consists of 100,000 auto insurance policies and includes detailed information on driver demographics, claims history, and telematics-based behavioral data. In total, the dataset contains 24 variables, comprising demographic attributes, telematics features, and claim-related information. The demographic variables include policy duration, insured driver's age, sex, vehicle age, marital status, car use, credit score, geographic region, annual miles driven, years without claims, and territory. The telematics variables capture various aspects of driving behavior, such as the annualized percentage of time on the road, total miles driven, and average driving percentages during specific periods including weekdays, weekends, within four hours, and during rush hours. Additional variables include the average number of active driving days per week, sudden accelerations and brakes per 1,000 miles, and sharp turns per 1,000 miles with an intensity between 8 m/s² and 12 m/s². The study uses the total aggregated amount of claims per policy as the response variable. This variable reflects both the number of claims and the associated claim costs.
+The dataset used in this study was obtained from \url{https://www2.math.uconn.edu/~valdez/data.html}. It consists of 100,000 auto insurance policies and includes detailed information on driver demographics, claims history, and telematics-based behavioral data. The dataset contains 22 variables, comprising demographic attributes, telematics features, and claim-related information. The demographic variables include insured policy duration, driver's age, sex, vehicle age, marital status, car use, credit score, geographic region, annual miles driven, years without claims, and territory. The telematics variables capture various aspects of driving behavior, such as  annualized percentage of time on the road, total miles driven, average percentage of driving during the week, average percentage of driving in four-hour intervals, average percentage of weekday driving, average percentage of rush-hour driving, mean number of days the vehicle was used per week, average number of sudden accelerations per 1000 miles, average number of sudden brakes per 1000 miles, and average number of turns per 1000 miles between 8 a.m. and 12 p.m. The response variable is the total claim amount per policyholder, which captures both claim frequency and severity in a single continuous measure. 

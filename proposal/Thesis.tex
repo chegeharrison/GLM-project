@@ -118,7 +118,6 @@ This is to certify that the project proposal entitled \textsl{\lq\ttitle\rq} sub
 	 \textbf{SWLE}&\textbf{S}core \textbf{W}eighted  \textbf{L}ikelihood \textbf{E}stimator\\
 	 \textbf{TGLM}&\textbf{T}weedie \textbf{G}eneralized \textbf{L}inear \textbf{M}odel\\
 	 \textbf{UBI}&\textbf{U}sage-\textbf{B}ased \textbf{I}nsurance\\
-	 \textbf{WT}&\textbf{W}ald \textbf{T}est\\
 	 \textbf{ZINB}&\textbf{Z}ero \textbf{I}nfated \textbf{N}egative \textbf{B}inomial\\
 	 \textbf{ZIP}&\textbf{Z}ero \textbf{I}nflated \textbf{P}oisson \\
 	 
@@ -135,12 +134,12 @@ This is to certify that the project proposal entitled \textsl{\lq\ttitle\rq} sub
 	$H_1$ & Alternative hypothesis \\
 	$\hat{Y_i}$ & Predicted response variable  \\
 	$Y_i$ & Response variable \\
-	$\beta_i$ & Coefficients \\
+	$\beta_i$ & Vector of regression coefficient \\
 	$\varepsilon$ & Error term \\
 	$g(\cdot)$ & Link function \\
 	$\mu$ & Mean response \\
 	$\eta$ & Linear predictor \\
-	$X_i$ & Predictor variables \\
+	$x_i$ & Predictor variables \\
 	$f(y|\theta, \phi)$ & Probability mass function of the exponential family \\
 	$\theta$ & Canonical parameter \\
 	$\phi$ & Dispersion parameter \\
@@ -149,18 +148,22 @@ This is to certify that the project proposal entitled \textsl{\lq\ttitle\rq} sub
 	$c(y, \phi)$ & Normalizing function in the exponential family density \\
 	$\alpha(x, \phi, p)$ & Normalisation constant to ensure a valid probability density function.\\
 	$l(\theta_i, \phi; y_i)$ & Log-likelihood function for an individual observation \\
-	$\mu_i$ & Expected value for the $i$-th observation \\
 	$E(\cdot)$ & Expectation operator \\
 	\text{var}$(\cdot)$ & Variance operator \\ 
 	$ \Gamma(\cdot) $ & \text{Gamma function (generalization of factorial for real and complex numbers)}\\
 	$\Gamma(\alpha, \beta)$ & Gamma function with parameters alpha and beta \\
 	$\sigma$ & Standard deviation \\
-	$\lambda$ & Rate parameter \\
+	$\lambda$ & Shape parameter \\
+	$^\top$ & Transpose\\
+	$ \mathbf{H}$ & Hessian matrix\\
+	$O_i$ & Observed values\\
+	$W_T$ & Wald test\\
 	}
 %\end{comment}
 %\clearpage 
 \abstract{
-	Accurate prediction of auto insurance claim costs is crucial for insurers to ensure fair premium pricing, effective risk management, and financial sustainability. Traditional approaches often model claim frequency and severity separately, which may lead to suboptimal predictions by failing to capture the inherent relationship between how often claims occur and how costly they are. This study proposes the use of the Tweedie Generalized Linear Model to jointly model the total claim amount, which naturally incorporates both the number of claims and the associated costs. This model selected for its suitability in handling insurance data characterized by a high proportion of zero claims and positively skewed non-zero outcomes. The methodology involves formulating the Tweedie Generalized Linear Model under the exponential family, estimating parameters using maximum likelihood estimation, and applying the Newton-Raphson method for iterative solution. Model adequacy will be assessed using statistical tests including the Chi-Square goodness-of-fit test and the Wald test. To identify the most suitable distributional assumptions, model selection criteria such as the Akaike Information Criterion and the Bayesian Information Criterion will be used. Predictions of claim amounts will be derived from the fitted model using policyholder-specific predictors, and the accuracy of these predictions will be evaluated using Mean Squared Error and Mean Absolute Error. The dataset used in this study is obtained from the University of Connecticut’s website and comprises 100,000 auto insurance policies. It contains 24 variables, including demographic characteristics, telematics-based driving behavior, and claim-related information. The total aggregated claim amount per policy serves as the response variable, while all other features are used as predictors. This research propose to provide a more robust and unified modeling approach for auto insurance claims, ultimately supporting more equitable and data-driven premium setting in the insurance industry.
+	Accurate prediction of auto insurance claim costs is essential for insurers to ensure fair premium pricing, maintain effective risk management practices, and achieve long-term financial stability. This task is complicated by the nature of insurance data, which often includes a high proportion of zero claims and a positively skewed distribution of non-zero amounts. Modeling claim frequency and severity separately may fail to capture their underlying dependency, leading to suboptimal pricing and reserve estimation. This study proposes the use of the Tweedie Generalized Linear Model, which jointly handles both zeros and positive continuous outcomes within a single framework. The model is formulated under the exponential dispersion family, and its parameters are estimated using maximum likelihood estimation method. Model adequacy will be evaluated through statistical tests including the Chi-square goodness-of-fit and Wald test, while model selection will be based on Akaike and Bayesian Information Criteria to determine the most suitable distributional form. Predictions of aggregate claim costs per policy will be generated using selected predictors, and their accuracy will be assessed using Mean Squared Error and Mean Absolute Error.  The data will be obtained from \url{https://www2.math.uconn.edu/~valdez/data.html} and comprises 100,000 auto insurance policies. The dataset contains 22 variables, comprising demographic attributes, telematics features, and claim-related information. The demographic variables include insured policy duration, driver's age, sex, vehicle age, marital status, car use, credit score, geographic region, annual miles driven, years without claims, and territory. The telematics variables capture various aspects of driving behavior, such as  annualized percentage of time on the road, total miles driven, average percentage of driving during the week, average percentage of driving in four-hour intervals, average percentage of weekday driving, average percentage of rush-hour driving, mean number of days the vehicle was used per week, average number of sudden accelerations per 1000 miles, average number of sudden brakes per 1000 miles, and average number of turns per 1000 miles between 8 a.m. and 12 p.m. The response variable is the total claim amount per policyholder, which captures both claim frequency and severity in a single continuous measure. 
+	
 }
 \mainmatter 
 \pagestyle{fancy}
