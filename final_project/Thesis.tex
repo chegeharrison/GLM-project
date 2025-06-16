@@ -103,18 +103,23 @@ This is to certify that the project entitled \textsl{\lq\ttitle\rq} submitted by
 {
 	 \textbf{AIC}&\textbf{A}kaike \textbf{I}nformation \textbf{C}riterion\\
 	 \textbf{BIC}&\textbf{B}ayesian \textbf{I}nformation \textbf{C}riterion\\
-	 \textbf{CPG}&\textbf{C}ompound \textbf{P}oisson \textbf{G}amma\\
+	 \textbf{BMS}&\textbf{B}onus \textbf{M}alus \textbf{S}cale\\
 	 \textbf{EDM}&\textbf{E}xponential \textbf{D}ispersion \textbf{M}odel\\
 	 \textbf{GLMs}&\textbf{G}eneralized \textbf{L}inear \textbf{M}odels\\
 	 \textbf{IRLS}&\textbf{I}teratively \textbf{L}east \textbf{S}quares\\
+	 \textbf{IG}&\textbf{I}nverse \textbf{G}aussian \\
 	 \textbf{MAE}&\textbf{M}ean \textbf{A}bsolute \textbf{E}rror\\
+	 \textbf{MGF}&\textbf{M}oment \textbf{G}enerating \textbf{F}unction\\
 	 \textbf{MLE}&\textbf{M}aximum \textbf{L}ikelihood \textbf{E}stimator\\
 	 \textbf{MSE}&\textbf{M}ean \textbf{S}quared \textbf{E}rror\\
 	 \textbf{PDF}&\textbf{P}robability \textbf{D}ensity \textbf{F}unction\\
 	 \textbf{PMF}&\textbf{P}robability \textbf{M}ass \textbf{F}unction\\
 	 \textbf{RMSE}&\textbf{R}oot \textbf{M}ean \textbf{S}quared \textbf{E}rror\\
+	 \textbf{SWLE}&\textbf{S}core \textbf{W}eighted  \textbf{L}ikelihood \textbf{E}stimator\\
+	 \textbf{TGLM}&\textbf{T}weedie \textbf{G}eneralized \textbf{L}inear \textbf{M}odel\\
 	 \textbf{UBI}&\textbf{U}sage-\textbf{B}ased \textbf{I}nsurance\\
-	 \textbf{WT}&\textbf{W}ald \textbf{T}est\\
+	 \textbf{ZINB}&\textbf{Z}ero \textbf{I}nfated \textbf{N}egative \textbf{B}inomial\\
+	 \textbf{ZIP}&\textbf{Z}ero \textbf{I}nflated \textbf{P}oisson \\
 	 
   
  
@@ -129,12 +134,12 @@ This is to certify that the project entitled \textsl{\lq\ttitle\rq} submitted by
 	$H_1$ & Alternative hypothesis \\
 	$\hat{Y_i}$ & Predicted response variable  \\
 	$Y_i$ & Response variable \\
-	$\beta_i$ & Coefficients \\
+	$\beta_i$ & Vector of regression coefficient \\
 	$\varepsilon$ & Error term \\
 	$g(\cdot)$ & Link function \\
 	$\mu$ & Mean response \\
 	$\eta$ & Linear predictor \\
-	$X_i$ & Predictor variables \\
+	$x_i$ & Predictor variables \\
 	$f(y|\theta, \phi)$ & Probability mass function of the exponential family \\
 	$\theta$ & Canonical parameter \\
 	$\phi$ & Dispersion parameter \\
@@ -143,13 +148,16 @@ This is to certify that the project entitled \textsl{\lq\ttitle\rq} submitted by
 	$c(y, \phi)$ & Normalizing function in the exponential family density \\
 	$\alpha(x, \phi, p)$ & Normalisation constant to ensure a valid probability density function.\\
 	$l(\theta_i, \phi; y_i)$ & Log-likelihood function for an individual observation \\
-	$\mu_i$ & Expected value for the $i$-th observation \\
 	$E(\cdot)$ & Expectation operator \\
 	\text{var}$(\cdot)$ & Variance operator \\ 
 	$ \Gamma(\cdot) $ & \text{Gamma function (generalization of factorial for real and complex numbers)}\\
 	$\Gamma(\alpha, \beta)$ & Gamma function with parameters alpha and beta \\
 	$\sigma$ & Standard deviation \\
-	$\lambda$ & Rate parameter \\
+	$\lambda$ & Shape parameter \\
+	$^\top$ & Transpose\\
+	$ \mathbf{H}$ & Hessian matrix\\
+	$O_i$ & Observed values\\
+	$W_T$ & Wald test\\
 	}
 %\end{comment}
 %\clearpage 
