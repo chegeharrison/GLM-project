@@ -15,7 +15,6 @@ library(xtable)
 library(dplyr)
 library(knitr)
 library(stats)
-# Load additional libraries if needed
 library(corrplot)
 library(naniar)     # For missing data visualization
 library(ggthemes)   # Optional for nicer themes
@@ -130,21 +129,6 @@ print(table_amount)
 # Filter for positive total claims only (if needed)
 positive_total_claims <- data %>% filter(Total_Claim > 0)
 
-# Create summary statistics table for Total_Claim
-summary_total_claim <- data.frame(
-  Statistic = c("Min", "1st Quartile", "Median", "Mean", "3rd Quartile", "Max"),
-  `Total Claim Amount (USD)` = round(c(
-    min(positive_total_claims$Total_Claim, na.rm = TRUE),
-    quantile(positive_total_claims$Total_Claim, 0.25, na.rm = TRUE),
-    median(positive_total_claims$Total_Claim, na.rm = TRUE),
-    mean(positive_total_claims$Total_Claim, na.rm = TRUE),
-    quantile(positive_total_claims$Total_Claim, 0.75, na.rm = TRUE),
-    max(positive_total_claims$Total_Claim, na.rm = TRUE)
-  ), 2)
-)
-
-# View the result
-print(summary_total_claim)
 
 #Data Split####
 data_split <- initial_split(positive_claims, strata = "Total_Claim", prop = 0.8)
@@ -165,9 +149,6 @@ models <- list(
 )
 
 ### Parameter estimations
-
-
-##trial
 # Load required packages
 # Extract coefficients from all models
 coef_lists <- lapply(models, coef)
@@ -189,32 +170,75 @@ coef_latex_table <- coef_df %>%
   pivot_wider(names_from = Model, values_from = estimate)
 
 # View the table in RStudio
-View(coef_latex_table)
+print(coef_latex_table)
 
 # Generate LaTeX table code using xtable
-xtable(coef_latex_table, digits = 4)  # You can change 'digits' to control decimal precision
+#xtable(coef_latex_table, digits = 4)  # You can change 'digits' to control decimal precision
 
 ####adequacy of the models
-# Pearson Chi-Square GOF for all models
-pearson_gof_results <- lapply(names(models), function(name) {
+## Deviance-Based Goodness-of-Fit (GOF) Testing for All Models
+## GLM models (Normal, Gamma, Inverse Gaussian) have built-in deviance. However, the
+## Compound Poisson Gamma model (`cpglm`) does not have those built in deviance.
+## Therefore, we handle it separately.
+
+# Step 1: Specify names of GLM-type models (excluding cpglm)
+glm_model_names <- setdiff(names(models), "Compound Poisson Gamma")
+
+# Step 2: Compute deviance-based chi-square test statistics and p-values
+# for GLM-type models using: 
+gof_deviance_results <- lapply(glm_model_names, function(name) {
   model <- models[[name]]
-  pred <- predict(model, type = "response")  # fitted values
-  obs <- data_train$Total_Claim              # observed values
-  chi_sq <- sum((obs - pred)^2 / pred)       # Pearson Chi-Square statistic
-  df <- length(obs) - length(coef(model))    # degrees of freedom
-  p_val <- 1 - pchisq(chi_sq, df)            # p-value
-  data.frame(Model = name, Chi_Square = chi_sq, DF = df, P_Value = p_val)
+  
+  # Extract deviance components
+  null_dev <- model$null.deviance
+  resid_dev <- model$deviance
+  df <- model$df.null - model$df.residual
+  
+  # Compute Chi-Square test statistic and p-value
+  chisq <- null_dev - resid_dev
+  p_val <- pchisq(chisq, df = df, lower.tail = FALSE)
+  
+  # Return result as a data frame
+  data.frame(
+    Model = name,
+    Chi_Square = round(chisq, 2),
+    DF = df,
+    P_Value = round(p_val, 4)
+  )
 })
+gof_deviance_table <- do.call(rbind, gof_deviance_results)
+## Step 4: Handle Compound Poisson Gamma model separately
+## The cpglm object does not contain null.deviance or df.null,
+## so we simulate the null model manually and compute the difference
+## in deviance between the full and null models.
 
-# Combine into a single table
-pearson_gof_table <- do.call(rbind, pearson_gof_results)
+# Fit null model with only intercept and offset
+null_cpg_model <- cpglm(Total_Claim ~ 1, data = data_train, offset = log(Duration))
 
-# Round numeric columns
-pearson_gof_table[, c("Chi_Square", "P_Value")] <- round(pearson_gof_table[, c("Chi_Square", "P_Value")], 4)
+# Compute deviance-like test statistic
+cpg_chisq <- deviance(null_cpg_model) - deviance(models[["Compound Poisson Gamma"]])
 
-# Print result
-print(pearson_gof_table)
+# Degrees of freedom = number of predictors in the full model
+cpg_df <- length(coef(models[["Compound Poisson Gamma"]])) - 1  # subtract intercept
 
+# Compute p-value
+cpg_pval <- pchisq(cpg_chisq, df = cpg_df, lower.tail = FALSE)
+
+# Store result in a consistent format
+cpg_result <- data.frame(
+  Model = "Compound Poisson Gamma",
+  Chi_Square = round(cpg_chisq, 2),
+  DF = cpg_df,
+  P_Value = round(cpg_pval, 4)
+)
+
+## -------------------------------------------------------------------
+## Step 5: Combine all results into a single GOF table
+## -------------------------------------------------------------------
+full_gof_table <- rbind(gof_deviance_table, cpg_result)
+
+# Step 6: Display the table
+print(full_gof_table)
 
 #Wald Teest
 # Function to compute Wald statistics and filter significant predictors
@@ -331,9 +355,7 @@ mse
 mae <- mean(abs(reduced_cpg_model$residuals))
 mae
 
-mape <- mean(abs(test_predictions$Actual - test_predictions$Predicted) / test_predictions$Actual) * 100
 
-print(mape)
 
 # Histogram of actual total claim costs
 p1 <- ggplot(test_predictions, aes(x = Actual)) +
@@ -350,38 +372,15 @@ p2 <- ggplot(test_predictions, aes(x = Predicted)) +
 # Display side by side
 grid.arrange(p1, p2, ncol = 2)
 
-resid(reduced_cpg_model, type = "response")
-mae <- mean(abs(resid(reduced_cpg_model, type = "response")))
-print(mae)
 
 
-# Compute summary statistics for claim frequency (N)
-summary_freq <- data.frame(
-  Variable = "N",
-  Min = min(data$NB_Claim),
-  Q1 = quantile(data$NB_Claim, 0.25),
-  Median = median(data$NB_Claim),
-  Mean = mean(data$NB_Claim),
-  Q3 = quantile(data$NB_Claim, 0.75),
-  Max = max(data$NB_Claim),
-  Variance = var(data$NB_Claim)
-)
 
-summary_total <- data.frame(
-  Variable = "S",
-  Min = min(data$Total_Claim),
-  Q1 = quantile(data$Total_Claim, 0.25),
-  Median = median(data$Total_Claim),
-  Mean = mean(data$Total_Claim),
-  Q3 = quantile(data$Total_Claim, 0.75),
-  Max = max(data$Total_Claim),
-  Variance = var(data$Total_Claim)
-)
 
-summary_table <- bind_rows(summary_freq, summary_total)
-summary_table <- summary_table %>%
-  mutate(across(where(is.numeric), \(x) round(x, 2)))
-print(summary_table)
+
+
+
+
+
 
 
 

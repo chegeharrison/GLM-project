@@ -4,4 +4,251 @@
 {0pt} {-50pt} {5pt}
 \chapter{Appendix} 
 \label{Appendix}
+\lhead{Appendix. \emph{R Program Codes}}
 \section{R Program Codes}
+\lstset{
+	basicstyle=\rmfamily, % Use Roman (serif) font
+	columns=fullflexible,
+	keepspaces=true,
+	frame=none,
+	breakatwhitespace=true,
+	breaklines=true,
+}
+
+\begin{lstlisting}[language=R]
+# Load necessary libraries
+library(tidyverse)
+library(cplm)
+library(readr)
+library(rsample)
+library(gridExtra)
+library(xtable)
+library(corrplot)
+library(naniar)
+library(ggthemes)
+library(broom)
+
+# Read and inspect data
+data <- read_csv("Documents/project/data/aggregated_telematics_24vars.csv")
+
+# Data Cleaning and Transformation
+# Check missing values
+colSums(is.na(data))
+# For Gamma and Inverse Gaussian, filter to positive claims only
+positive_data <- data %>% filter(AMT_Claim > 0 | NB_Claim > 0)
+# Create Total Claim variable (frequency * severity)
+data <- data %>%
+mutate(Total_Claim = NB_Claim * AMT_Claim)
+# Step 1: Convert categorical variables to factors
+data <- data %>%
+mutate(
+Insured.sex = as.factor(Insured.sex),
+Marital = as.factor(Marital),
+Car.use = as.factor(Car.use),
+Region = as.factor(Region)
+)
+# Step 2: Fix negative Car.age values
+# Either remove them OR replace with 0 (assume new car). We'll remove here:
+data <- data %>%
+filter(Car.age >= 0)
+
+# Cap at 99th percentile
+cap <- quantile(positive_data$AMT_Claim, 0.99)
+positive_data_trimmed <- positive_data %>% filter(AMT_Claim <= cap)
+
+summary(positive_data_trimmed$AMT_Claim)
+boxplot(positive_data_trimmed$AMT_Claim, main = "Boxplot After Trimming Outliers")
+
+
+# Recheck data after cleaning
+summary(data$Car.age)
+summary(data$AMT_Claim)
+
+# Create claim Amount groups
+# Filter to positive claims only
+positive_claims <- data %>% filter(AMT_Claim > 0)
+
+# Visualize distributions
+p1 <- ggplot(data, aes(x = NB_Claim)) +
+geom_histogram(binwidth = 1, fill = "skyblue", color = "black") +
+labs(title = "Number of Claims", x = "NB_Claim", y = "Count") +
+theme_minimal()
+
+p2 <- ggplot(data %>% filter(AMT_Claim > 0), aes(x = AMT_Claim)) +
+geom_histogram(bins = 20, fill = "tomato", color = "black") +
+scale_x_log10(labels = scales::comma) +
+labs(title = "Claim Amounts", x = "AMT_Claim", y = "Count") +
+theme_minimal()
+
+p3 <- ggplot(data %>% filter(Total_Claim > 0), aes(x = Total_Claim)) +
+geom_histogram(bins = 30, fill = "purple", color = "black") +
+scale_x_log10(labels = scales::comma) +
+labs(title = "Total Claims", x = "Total_Claim", y = "Count") +
+theme_minimal()
+
+grid.arrange(p1, p2, p3, ncol = 3)
+
+# Data Summary
+#Data Summary####
+# Create claim frequency groups
+table_frequecy <- data %>%
+mutate(claim_group = cut(NB_Claim,
+breaks = c(-1, 0, 1, 2, 3),
+labels = c("0", "1", "2", "3"))) %>%
+group_by(claim_group) %>%
+summarise(`Number of Policyholders` = n()) %>%
+mutate( `Percentage (%)` = round((`Number of Policyholders` / sum(`Number of Policyholders`)) * 100, 2))
+# View result
+print(table_frequecy)
+# Create claim Amount groups
+# Create summary table
+table_amount <- data.frame(
+Statistic = c("Min", "1st Quartile", "Median", "Mean", "3rd Quartile", "Max"),
+`Claim Amount (USD)` = round(c(
+min(positive_claims$AMT_Claim),
+quantile(positive_claims$AMT_Claim, 0.25),
+median(positive_claims$AMT_Claim),
+mean(positive_claims$AMT_Claim),
+quantile(positive_claims$AMT_Claim, 0.75),
+max(positive_claims$AMT_Claim)), 2))
+
+# View result
+print(table_amount)
+# Split data into training and testing sets
+data_split <- initial_split(positive_claims, strata = "Total_Claim", prop = 0.8)
+data_train <- training(data_split)
+data_test <- testing(data_split)
+
+# Define modeling formula
+formula_claim <- Total_Claim ~ Insured.age + Insured.sex + Car.age + Marital +
+Car.use + Credit.score + Region + Annual.miles.drive + Years.noclaims +
+Territory + Annualized.pct.time.road + Total.miles.driven + Avg.pct.drive.week +
+Avg.pct.drive.4hrs + Avg.pct.drive.wkday + Avg.pct.drive.rush +
+Mean.days.used.week + Avg.sudden.accel.per.1000mi + Avg.sudden.brakes.per.1000mi +
+Avg.turns.per.1000mi.int.8.12
+
+# Fit multiple models
+models <- list(
+Normal = glm(formula_claim, data = data_train, family = gaussian(link = "identity"), offset = log(Duration)),
+Compound_Poisson_Gamma = cpglm(formula_claim, data = data_train, offset = log(Duration)),
+Gamma = glm(formula_claim, data = data_train, family = Gamma(link = "log"), offset = log(Duration)),
+Inverse_Gaussian = glm(formula_claim, data = data_train, family = gaussian(link = "log"), offset = log(Duration))
+)
+
+# Coefficient summaries
+coef_tables <- lapply(names(models), function(name) {
+	data.frame(term = names(coef(models[[name]])), estimate = coef(models[[name]]), Model = name)
+})
+coef_df <- bind_rows(coef_tables)
+coef_latex_table <- coef_df %>% pivot_wider(names_from = Model, values_from = estimate)
+print(coef_latex_table)
+
+# Goodness-of-Fit tests
+glm_names <- setdiff(names(models), "Compound_Poisson_Gamma")
+gof_results <- lapply(glm_names, function(name) {
+	model <- models[[name]]
+	chisq <- model$null.deviance - model$deviance
+	df <- model$df.null - model$df.residual
+	p_val <- pchisq(chisq, df = df, lower.tail = FALSE)
+	data.frame(Model = name, Chi_Square = round(chisq, 2), DF = df, P_Value = round(p_val, 4))
+})
+
+# Compound Poisson Gamma GOF test
+null_cpg <- cpglm(Total_Claim ~ 1, data = data_train, offset = log(Duration))
+cpg_chisq <- deviance(null_cpg) - deviance(models[["Compound_Poisson_Gamma"]])
+cpg_df <- length(coef(models[["Compound_Poisson_Gamma"]])) - 1
+cpg_pval <- pchisq(cpg_chisq, df = cpg_df, lower.tail = FALSE)
+
+# Combine GOF results
+full_gof_table <- bind_rows(do.call(rbind, gof_results),
+data.frame(Model = "Compound_Poisson_Gamma", Chi_Square = round(cpg_chisq, 2), DF = cpg_df, P_Value = round(cpg_pval, 4)))
+print(full_gof_table)
+
+# Wald Test for significant predictors
+wald_test <- function(model, model_name, alpha = 0.05) {
+	coefs <- summary(model)$coefficients
+	w_stat <- (coefs[, "Estimate"] / coefs[, "Std. Error"])^2
+	p_vals <- 1 - pchisq(w_stat, df = 1)
+	sig <- p_vals < alpha
+	data.frame(Model = model_name, Variable = rownames(coefs)[sig],
+	Estimate = round(coefs[sig, "Estimate"], 4),
+	Std_Error = round(coefs[sig, "Std. Error"], 4),
+	Wald_Statistic = round(w_stat[sig], 4),
+	P_Value = signif(p_vals[sig], 4), row.names = NULL)
+}
+
+wald_significant <- bind_rows(lapply(names(models), function(name) wald_test(models[[name]], name)))
+print(wald_significant)
+
+# Model selection by AIC and BIC
+compare_models <- function(model_list, data) {
+	results <- lapply(names(model_list), function(name) {
+		model <- model_list[[name]]
+		k <- length(coef(model))
+		n <- nrow(data)
+		loglik <- as.numeric(logLik(model))
+		aic <- -2 * loglik + 2 * k
+		bic <- -2 * loglik + k * log(n)
+		data.frame(Model = name, AIC = round(aic, 2), BIC = round(bic, 2))
+	})
+	bind_rows(results) %>% arrange(AIC)
+}
+
+aic_bic_table <- compare_models(models, data_train)
+print(aic_bic_table)
+
+# Fit reduced CPG model with only significant predictors
+reduced_formula <- Total_Claim ~ Car.age + Car.use + Credit.score +
+Years.noclaims + Annualized.pct.time.road + Avg.pct.drive.4hrs +
+Mean.days.used.week + Avg.sudden.accel.per.1000mi + Avg.sudden.brakes.per.1000mi
+
+reduced_cpg <- cpglm(reduced_formula, data = data_train, offset = log(Duration))
+summary(reduced_cpg)
+
+
+# Generate predictions from the reduced Compound Poisson-Gamma model
+predictions <- data.frame(
+Actual = data_test$Total_Claim,
+Predicted = predict(reduced_cpg, newdata = data_test, type = "response")
+)
+
+# Remove any rows with missing values (optional safety check)
+predictions <- na.omit(predictions)
+
+# Compute evaluation metrics
+mse <- mean((predictions$Actual - predictions$Predicted)^2)
+mae <- mean(abs(predictions$Actual - predictions$Predicted))
+
+# Print the results
+cat("Predictive Accuracy Metrics:\n")
+cat("Mean Squared Error (MSE):", round(mse, 2), "\n")
+cat("Mean Absolute Error (MAE):", round(mae, 2), "\n")
+
+#Accuracy####
+# Calculate the Mean Squared Error (MSE) 
+mse <- mean((reduced_cpg$residuals)^2)
+mse
+
+# Calculate the Mean Absolute Error (MAE)
+mae <- mean(abs(reduced_cpg$residuals))
+mae
+
+
+# Visualization of actual vs predicted claims
+p_actual <- ggplot(predictions, aes(x = Actual)) +
+geom_histogram(fill = "blue", color = "black", bins = 30) +
+labs(title = "Actual Total Claim Costs", x = "Actual", y = "Frequency") +
+theme_minimal()
+
+p_pred <- ggplot(predictions, aes(x = Predicted)) +
+geom_histogram(fill = "green", color = "black", bins = 30) +
+labs(title = "Predicted Total Claim Costs", x = "Predicted", y = "Frequency") +
+theme_minimal()
+
+grid.arrange(p_actual, p_pred, ncol = 2)
+	
+\end{lstlisting}
+
+\begin{verbatim}
+	
+\end{verbatim}

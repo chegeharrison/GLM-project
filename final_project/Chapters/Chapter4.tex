@@ -107,21 +107,21 @@ The Compound Poisson Gamma (Tweedie) model, which accommodates both zero and pos
 \section{The adequacy of the fitted distributions}
 The adequacy of the fitted models was assessed using the Chi-square goodness-of-fit test and the Wald test. These tests were employed to evaluate how well each distribution captured the observed claim patterns and to verify the statistical significance of the estimated parameters.
 \subsection{Chi Square goodness of fit test}
-To assess the adequacy of the fitted models, we conducted the Chi-Square Goodness-of-Fit test, which evaluates how well the predicted claim amounts align with the observed data. Given that the models are fit using multiple explanatory variables, we adjusted the degrees of freedom for each test using the formula \( df = n - k \), where \( n \) is the number of observations and \( k \) is the number of estimated model parameters. This adjustment accounts for the model complexity and ensures valid inference. 
+As presented in Table~\ref{tab:chi_square_test}, all four models produce very large chi-square statistics, with associated p-values effectively equal to zero. This provides strong evidence against the null hypothesis of perfect fit for each model, indicating that the observed claim amounts deviate significantly from the model predictions. However, the scale of the chi-square statistics varies considerably across models, with the Compound Poisson Gamma model yielding a markedly lower test statistic compared to the Normal and Inverse Gaussian models.
 % latex table generated in R 4.5.0 by xtable 1.8-4 package
-% Tue Jun 10 03:36:18 2025
+% Mon Jun 16 14:14:01 2025
 \begin{table}[ht]
 	\centering
-	\caption{Chi-square Goodness-of-Fit Test Results} 
+	\caption{Chi Square Goodness of fit}
 	\label{tab:chi_square_test}
 	\begin{tabular}{rlrrr}
 		\hline
-		& Model & Chi\_Square & DF & P\_Value \\ 
+		& Model & Chi\_Square & df & p\_value \\ 
 		\hline
-		1 & Normal & 24157235.30 & 3001 & 0.00 \\ 
-		2 & Compound Poisson Gamma & 12093089416.53 & 3001 & 0.00 \\ 
-		3 & Gamma & 22732434.43 & 3001 & 0.00 \\ 
-		4 & Inverse Gaussian & 25072157.61 & 3001 & 0.00 \\ 
+		1 & Normal & 8320900045.17 &  22 & 0.00 \\ 
+		2 & Compound Poisson Gamma & 33201.59 &  22 & 0.00 \\ 
+		3 & Gamma & 556.47 &  22 & 0.00 \\ 
+		4 & Inverse Gaussian & 8862850059.84 &  22 & 0.00 \\ 
 		\hline
 	\end{tabular}
 \end{table}
@@ -133,7 +133,7 @@ Table~\ref{tab:wald_results} presents the parameter estimates, standard errors, 
 % Tue Jun 10 04:03:20 2025
 \begin{table}[ht]
 	\centering
-	\caption{Walt Test Results} 
+	\caption{Wald Test Results} 
 	\label{tab:wald_results}
 	\small
 	\begin{tabular}{llrrrrr}

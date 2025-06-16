@@ -153,7 +153,6 @@ The Gamma distribution is a continuous probability distribution commonly used to
 \[
 	f(y; \lambda, \alpha) = \frac{\lambda^\alpha}{\Gamma(\alpha)} y^{\alpha-1} \exp(-\lambda y), \quad y > 0
 \]
-
 The mean and variance are obtained using the MGF of the Gamma distribution:
 \[
 M_Y(t) = \left( \frac{\lambda}{\lambda - t} \right)^\alpha, \quad \text{for } t < \lambda
@@ -172,20 +171,15 @@ Hence, the mean and variance of the Gamma distribution are:
 \[
 \mathbb{E}[Y] = \frac{\alpha}{\lambda}, \quad \text{Var}(Y) = \frac{\alpha}{\lambda^2}
 \]
-
-
 \subsection*{Inverse Gaussian Distribution}
-
 The Inverse Gaussian distribution, also known as the Wald distribution, is a probability distribution over the non-negative real numbers. It is an exponential distribution with a single mode and long tail, used to model non-negative, positively skewed data. Within the Tweedie family, the Inverse Gaussian distribution is special case that arises when the power parameter $ p $ is equal to 3. A random variable $ y $ following an Inverse Gaussian distribution with mean $\mu$ and shape parameter $\lambda$ has its PDF given by:
 \[
 	f(y; \mu, \lambda) = \sqrt{\frac{\lambda}{2\pi y^3}} \exp\left( -\frac{\lambda(y - \mu)^2}{2\mu^2 y} \right), \quad y > 0
 \]
-
 The MGF of $Y \sim \text{IG}(\mu, \lambda)$ is:
 \[
 M_Y(t) = \exp\left\{ \frac{\lambda}{\mu} \left( 1 - \sqrt{1 - \frac{2\mu^2 t}{\lambda}} \right) \right\}, \quad \text{for } t < \frac{\lambda}{2\mu^2}
 \]
-
 To derive the first two moments:
 \[
 \mathbb{E}[Y] = M_Y'(0) = \mu
@@ -193,19 +187,16 @@ To derive the first two moments:
 \[
 \text{Var}(Y) = M_Y''(0) - (\mathbb{E}[Y])^2 = \frac{\mu^3}{\lambda}
 \]
-
 Thus, the Inverse Gaussian distribution has:
 \[
 \mathbb{E}[Y] = \mu, \quad \text{Var}(Y) = \frac{\mu^3}{\lambda}
 \]
-
 \subsection*{Poisson Distribution}
 The Poisson distribution is a discrete probability distribution ideal for modeling count data where each event occurs independently and the mean rate of occurrence is constant. Within the Tweedie family, the Poisson distribution arises when the power parameter $ p $ is equal to 1. It is commonly used in insurance to model claim frequency. A random variable y is said to follow a Poisson distribution if its probability function is
 of the form:
 \[
 	f(y; \mu) = \frac{e^{-\mu} \mu^y}{y!}, \quad y = 0, 1, 2, \dots
 \]
-
 The MGF of a Poisson-distributed random variable $Y \sim \text{Poisson}(\mu)$ is:
 \[
 M_Y(t) = \mathbb{E}[e^{tY}] = \exp\left( \mu (e^t - 1) \right)
@@ -216,18 +207,14 @@ Differentiating the MGF, we obtain:
 \mathbb{E}[Y] = M_Y'(0) = \mu, \quad
 \mathbb{E}[Y^2] = M_Y''(0) = \mu^2 + \mu
 \]
-
 Therefore, the variance is:
 \[
 \text{Var}(Y) = \mathbb{E}[Y^2] - (\mathbb{E}[Y])^2 = \mu^2 + \mu - \mu^2 = \mu
 \]
-
 Hence, for the Poisson distribution, the mean and variance are equal:
 \[
 \mathbb{E}[Y] = \mu, \quad \text{Var}(Y) = \mu
 \]
-
-
 \subsection*{Compound Poisson-Gamma Distribution }
 A Compound Poisson-Gamma distribution is a special case of a compound distribution, where the total sum of random variables is itself random due to a random number of summands. Specifically, let the number of claims \( N \) follow a Poisson distribution with mean \( \lambda \), and let the individual claim amounts \( Z_i \) follow a Gamma distribution with shape parameter \( \alpha \) and rate parameter \( \beta \). Then, the aggregate claim amount is defined as:
 \[
@@ -235,7 +222,6 @@ A Compound Poisson-Gamma distribution is a special case of a compound distributi
 	\label{eq:compound-sum}
 \]
 where the \( Z_i \) are independent and identically distributed, and independent of \( N \). This distribution forms the core of the Tweedie family when the power parameter \( p \in (1, 2) \), making it suitable for modeling insurance data that includes a mass at zero and continuous positive values.
-
 The PDF of this distribution does not have a simple closed form but is defined through convolution of the Gamma density, weighted by the Poisson probabilities:
 \[
 	f_Y(y) = e^{-\lambda} \sum_{n=1}^{\infty} \frac{\lambda^n}{n!} \cdot \frac{\beta^{n\alpha} y^{n\alpha - 1} e^{-\beta y}}{\Gamma(n\alpha)}, \quad y > 0
@@ -246,7 +232,6 @@ To derive the first two  moments of \( Y \), we apply the laws of total expectat
 	\mathbb{E}[Y] = \mathbb{E}[N] \cdot \mathbb{E}[Z_i] = \lambda \cdot \frac{\alpha}{\beta}
 	\label{eq:compound-mean}
 \]
-
 The variance is obtained via:
 \[
 	\mathrm{Var}(Y) = \mathbb{E}[N] \cdot \mathrm{Var}(Z_i) + \mathrm{Var}(N) \cdot (\mathbb{E}[Z_i])^2
@@ -304,12 +289,11 @@ Using the moments above, the skewness \( \gamma_1 \) and excess kurtosis \( \gam
 
 These expressions confirm that the distribution is positively skewed and leptokurtic (heavy-tailed), especially when \( \alpha \) is small. The Compound Poisson-Gamma distribution not only captures claim frequency (via the Poisson component) and claim severity (via the Gamma component), but also exhibits realistic distributional features such as asymmetry and fat tails, making it ideal for modeling insurance loss data.
 
-
 \section{Parameter Estimation for the Tweedie Generalized Linear Model}
 
 Parameter estimation in Generalized Linear Models is commonly performed using the method of Maximum Likelihood Estimation. Assuming the response variable \( Y_i \) follows a distribution from the exponential family, its density is given by equation~\eqref{eq:expfamily2}.
 
-For \( n \) independent observations \( (y_i, \mathbf{x}_i) \), the likelihood function of the data is the product of the individual densities, expressed in Equation~\eqref{eq:likelihood}. Taking the natural logarithm of this likelihood yields the log-likelihood function shown in Equation~\eqref{eq:loglikelihood}. This log-likelihood depends on the canonical parameters \( \theta_i \), which themselves are functions of the mean \( \mu_i \) through the link function \( g(\mu_i) = \eta_i = \mathbf{x}_i^\top \boldsymbol{\beta} \).
+For \( n \) independent observations \( (y_i, \mathbf{x}_i) \), the likelihood function of the data is the product of the individual densities, expressed in equation~\eqref{eq:likelihood}. Taking the natural logarithm of this likelihood yields the log-likelihood function shown in equation~\eqref{eq:loglikelihood}. This log-likelihood depends on the canonical parameters \( \theta_i \), which themselves are functions of the mean \( \mu_i \) through the link function \( g(\mu_i) = \eta_i = \mathbf{x}_i^\top \boldsymbol{\beta} \).
 
 To estimate the regression coefficients \( \boldsymbol{\beta} \), we differentiate the log-likelihood function with respect to each \( \beta_j \), using the chain rule. The full derivative is written as:
 \begin{equation}
@@ -324,8 +308,8 @@ To estimate the regression coefficients \( \boldsymbol{\beta} \), we differentia
 	\label{eq:chainrule}
 \end{equation}
 
-Each component in Equation~\eqref{eq:chainrule} can be derived as follows:
-From the form of the log-likelihood in Equation~\eqref{eq:loglikelihood}, the partial derivative with respect to \( \theta_i \) is
+Each component in equation~\eqref{eq:chainrule} can be derived as follows:
+From the form of the log-likelihood in equation~\eqref{eq:loglikelihood}, the partial derivative with respect to \( \theta_i \) is
 \begin{equation}
 	\frac{\partial \ell}{\partial \theta_i} = \frac{y_i - b'(\theta_i)}{a(\phi)} = \frac{y_i - \mu_i}{a(\phi)}
 	\label{eq:partial_theta}
@@ -347,7 +331,7 @@ Finally, the derivative of the linear predictor with respect to the parameter \(
 	\label{eq:eta_beta}
 \end{equation}
 
-Substituting Equations~\eqref{eq:partial_theta} through \eqref{eq:eta_beta} into Equation~\eqref{eq:chainrule} gives the score function:
+Substituting equations~\eqref{eq:partial_theta} through \eqref{eq:eta_beta} into equation~\eqref{eq:chainrule} gives the score function:
 \begin{equation}
 	\frac{\partial \ell(\boldsymbol{\beta}, \phi)}{\partial \beta_j} 
 	= \sum_{i=1}^{n} 

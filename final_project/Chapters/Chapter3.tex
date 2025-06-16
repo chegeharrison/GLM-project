@@ -309,7 +309,7 @@ These expressions confirm that the distribution is positively skewed and leptoku
 
 Parameter estimation in Generalized Linear Models is commonly performed using the method of Maximum Likelihood Estimation. Assuming the response variable \( Y_i \) follows a distribution from the exponential family, its density is given by equation~\eqref{eq:expfamily2}.
 
-For \( n \) independent observations \( (y_i, \mathbf{x}_i) \), the likelihood function of the data is the product of the individual densities, expressed in Equation~\eqref{eq:likelihood}. Taking the natural logarithm of this likelihood yields the log-likelihood function shown in Equation~\eqref{eq:loglikelihood}. This log-likelihood depends on the canonical parameters \( \theta_i \), which themselves are functions of the mean \( \mu_i \) through the link function \( g(\mu_i) = \eta_i = \mathbf{x}_i^\top \boldsymbol{\beta} \).
+For \( n \) independent observations \( (y_i, \mathbf{x}_i) \), the likelihood function of the data is the product of the individual densities, expressed in equation~\eqref{eq:likelihood}. Taking the natural logarithm of this likelihood yields the log-likelihood function shown in equation~\eqref{eq:loglikelihood}. This log-likelihood depends on the canonical parameters \( \theta_i \), which themselves are functions of the mean \( \mu_i \) through the link function \( g(\mu_i) = \eta_i = \mathbf{x}_i^\top \boldsymbol{\beta} \).
 
 To estimate the regression coefficients \( \boldsymbol{\beta} \), we differentiate the log-likelihood function with respect to each \( \beta_j \), using the chain rule. The full derivative is written as:
 \begin{equation}
@@ -324,8 +324,8 @@ To estimate the regression coefficients \( \boldsymbol{\beta} \), we differentia
 	\label{eq:chainrule}
 \end{equation}
 
-Each component in Equation~\eqref{eq:chainrule} can be derived as follows:
-From the form of the log-likelihood in Equation~\eqref{eq:loglikelihood}, the partial derivative with respect to \( \theta_i \) is
+Each component in equation~\eqref{eq:chainrule} can be derived as follows:
+From the form of the log-likelihood in equation~\eqref{eq:loglikelihood}, the partial derivative with respect to \( \theta_i \) is
 \begin{equation}
 	\frac{\partial \ell}{\partial \theta_i} = \frac{y_i - b'(\theta_i)}{a(\phi)} = \frac{y_i - \mu_i}{a(\phi)}
 	\label{eq:partial_theta}
@@ -347,7 +347,7 @@ Finally, the derivative of the linear predictor with respect to the parameter \(
 	\label{eq:eta_beta}
 \end{equation}
 
-Substituting Equations~\eqref{eq:partial_theta} through \eqref{eq:eta_beta} into Equation~\eqref{eq:chainrule} gives the score function:
+Substituting equations~\eqref{eq:partial_theta} through \eqref{eq:eta_beta} into equation~\eqref{eq:chainrule} gives the score function:
 \begin{equation}
 	\frac{\partial \ell(\boldsymbol{\beta}, \phi)}{\partial \beta_j} 
 	= \sum_{i=1}^{n} 
@@ -423,20 +423,20 @@ The goal of this modeling task is to estimate the expected total claim cost per 
 
 In equation~\eqref{eq:prediction_equation}, \( \hat{\mu}_i \) denotes the predicted aggregate claim cost for policyholder \( i \), and \( \hat{\beta}_0, \hat{\beta}_1, \dots, \hat{\beta}_p \) are the estimated model parameters. These coefficients will be obtained through maximum likelihood estimation based on the training dataset. The final fitted model will provide individualized predictions of expected claim costs.
 
-
 \section{Evaluating the Predictive Accuracy of Aggregate Claim Estimates}
-To evaluate the performance of the fitted TGLM, this section examines how accurately the model predicts the aggregate claim amount for each policyholder. To quantify predictive accuracy, standard evaluation metrics such as the Mean Squared Error and Mean Absolute Error are employed. These metrics measure the deviation between the observed and predicted aggregate claims, offering insight into the model’s effectiveness in practical applications.
+To evaluate the performance of the fitted TGLM, this section examines how accurately the model predicts the aggregate claim amount for each policyholder. To quantify predictive accuracy, standard evaluation metrics such as the Mean Squared Error and Mean Absolute Error are employed. These metrics measure the deviation between observed and predicted aggregate claims, providing insight into the model’s effectiveness for practical insurance applications.
 
-\subsection{Mean Square Error}
-The Mean Squared Error quantifies the degree of inaccuracies in statistical models by evaluating the average of the squared differences between observed and predicted values. It is alternatively referred to as the mean squared deviation. Ideally, the observed and predicted values should exhibit a high degree of proximity to each other. Mathematically, the MSE is expressed as follows:
+\subsection{Mean Squared Error}
+The Mean Squared Error quantifies the degree of inaccuracy in statistical models by evaluating the average of the squared differences between observed and predicted values. Mathematically, it is expressed as:
 \[
-MSE = \frac{1}{n} \sum_{i=1}^{n} (Y_i - \hat{Y_i})^2
+\text{MSE} = \frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y}_i)^2
 \]
-The MSE measures how close the regression line is to a set of data points. A high MSE means that data points are spread out widely from their average, while a low MSE means that the data points are closely clustered around the average. A lower MSE is preferred because it signifies that our predictions are more accurate compared to a situation with a higher MSE. In the context of auto insurance claim frequency prediction, a lower MSE indicates that the model's predictions of the number of claims are closer to the actual observed claim frequencies, thus demonstrating better predictive accuracy.
+where $y_i$ denotes the actual aggregate claim amount for observation $i$, $\hat{y}_i$ is the corresponding predicted value from the model, and $n$ is the total number of observations. A lower MSE indicates that the predicted values are, on average, closer to the actual observed values, reflecting higher predictive accuracy. Because squaring emphasizes larger errors, MSE is particularly sensitive to large deviations.
+
 \subsection{Mean Absolute Error}
-Mean Absolute Error measures the average absolute difference between predicted values and observed values. Unlike Mean Squared Error (MSE), which squares the errors and therefore penalizes large deviations more heavily, MAE treats all errors equally, making it more robust to outliers. It is calculated as:
+The Mean Absolute Error measures the average magnitude of the prediction errors without considering their direction. It is defined as:
 \[
-\text{MAE} = \frac{1}{n} \sum_{i=1}^{n} |y_i - \hat{\mu}_i|
+\text{MAE} = \frac{1}{n} \sum_{i=1}^{n} |y_i - \hat{y}_i|
 \]
-where $y_i$ is the observed claim amount, $\hat{\mu}_i$ is the predicted value from the model, and $n$ is the number of observations. While MSE emphasizes large prediction errors, MAE provides a more balanced and interpretable view of the model's average performance. Using both metrics offers complementary insights into the model’s accuracy and reliability.
+Unlike MSE, MAE treats all errors equally and is more robust to outliers. It provides an easily interpretable measure of the average size of prediction errors in the same units as the outcome variable. Using both MSE and MAE offers complementary insights into model performance, where MSE penalizes larger errors more heavily and MAE gives a general sense of average deviation.
 

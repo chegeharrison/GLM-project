@@ -12,8 +12,8 @@ library(mgcv)         # used by tweedie for fitting
 library(rsample)
 #Read the aggregated data set####
 data <- read_csv("Documents/project/data/aggregated_telematics_24vars.csv")
-glimpse(data)
-summary(data)
+#glimpse(data)
+#summary(data)
 #View(data)
 
 #Data cleaning & Transformation####
@@ -168,7 +168,7 @@ formula_claim <- Total_Claim ~ Insured.age + Insured.sex + Car.age + Marital +
 models <- list(
   #Poisson = glm(formula_freq, data = data, family = poisson(link = "log")),
   Normal = glm(formula_claim, data = data_train, family = gaussian(link = "identity")),
-  `Compound Poisson Gamma` = cpglm(formula_claim, data = data_train, family = tweedie(var.power = 1.5, link.power = 0)),
+  `Compound Poisson Gamma` = glm(formula_claim, data = data_train, family = tweedie(var.power = 1.5, link.power = 0)),
   Gamma = glm(formula_claim, data = data_train, family = Gamma(link = "log")),
   `Inverse Gaussian` = glm(formula_claim, data = data_train, family = gaussian(link = "log"))
 )
