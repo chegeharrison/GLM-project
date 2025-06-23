@@ -3,7 +3,7 @@
 \lhead{Chapter 3. \emph{Methodology}} 
 %----------------------------------------------------------------------------------------
 \section{Introduction}
-This chapter outlines the methodological framework adopted in this study. It begins in Section~3.2 with a discussion of Generalized Linear Models, including their components, key assumptions, and the exponential family of distributions. Section~3.3 introduces the Tweedie Generalized Linear Model. Section~3.4 presents the approach used for parameter estimation using maximum likelihood estimation. In Section~3.5, the adequacy of the fitted model is assessed through standard diagnostic techniques which include Chi-Square Goodness of Fit Test and Wald Test. Section~3.6 describes the process of selecting an appropriate distribution for modeling claims using model selection criteria such as Alkaike Information Criterion and Bayesian Information Criterion. Section~3.7 focuses on predicting aggregate claim amounts using the selected model, while Section~3.8 evaluates the prediction accuracy using appropriate error metrics including Mean Square Error and Mean Absolute Error. Finally, Section~3.9 provides details on the data source and a detailed  description  of the dataset to be used in the study.
+This chapter outlines the methodological framework adopted in this study. It begins in section~3.2 with a discussion of Generalized Linear Models, including their components, key assumptions, and the exponential family of distributions. Section~3.3 introduces the Tweedie Generalized Linear Model. section~3.4 presents the approach used for parameter estimation using maximum likelihood estimation. In section~3.5, the adequacy of the fitted model is assessed through standard diagnostic techniques which include Chi-Square Goodness of Fit Test and Wald Test. Section~3.6 describes the process of selecting an appropriate distribution for modeling claims using model selection criteria such as Akaike Information Criterion and Bayesian Information Criterion. Section~3.7 focuses on predicting aggregate claim amounts using the selected model, while section~3.8 evaluates the prediction accuracy using appropriate error metrics including Mean Square Error and Mean Tweedie Deviance. Finally, section~3.9 provides details on the data source and a detailed  description  of the dataset to be used in the study.
 \section{Generalized Linear Models}
 Generalized Linear Models provide a flexible framework for modeling response variables that do not necessarily follow a normal distribution. In this study, GLMs was employed to model key aspects of auto insurance claims data, which are expected to exhibit both discrete claim counts (frequency) and continuous claim amounts (severity). The general form of a GLM is:
 \[
@@ -365,12 +365,12 @@ where \( \mathbf{U} \) is the score vector (first derivative of the log-likeliho
 To check the adequacy of the fitted models, this study will employ two statistical tests: the Chi-square goodness-of-fit test and the Wald test. These tests assess how well the model explains the observed data by measuring the variation between the predicted and actual values.
 \subsection{Chi-Squared Goodness-of-Fit Test}
 The chi-square goodness of fit test assesses how closely the observed data align with the fitted model. It serves as a statistical hypothesis test to ascertain if a variable conforms to a specified distribution. The hypotheses are:
-\[
+\begin{equation}
 \begin{aligned}
 	H_0 &: \text{Claims data follows a particular distribution in the Tweedie family.} \\
 	H_1 &: \text{Claims data does not follow the particular distribution in the Tweedie family.}
 \end{aligned}
-\]
+\end{equation}
 
 
 The test statistic is calculated as:
@@ -383,35 +383,32 @@ where $O_i$ represents the observed values, and $E_i$ represents the expected va
 The Wald test is a hypothesis test conducted on parameters obtained through maximum likelihood estimation, aiming to determine if the true input parameters possess the same likelihood as the estimated parameters.
 The hypotheses are:
 
-\[
+\begin{equation}
 \begin{aligned}
 	H_0 &: \beta_i = 0 \\
 	H_1 &: \beta_i \neq 0
 \end{aligned}
-\]
+\end{equation}
 
 The Wald test statistic is:
 \[
 W_T = \frac{(\hat{\beta_i})^2}{var(\beta_i)}
 \]
 where $\hat{\beta_i}$ represents the maximum likelihood estimator. Under $ H_0 $, the calculated test statistic approximately follows a $\chi^2_{(1)}$. distribution. If the calculated test statistic exceeds the critical value at a predetermined significance level, there is sufficient evidence to reject the null hypothesis; otherwise, it is not rejected. If the null hypothesis is not rejected, it implies that removing the variable $\beta_i$ will not significantly impact the model’s fit.
-
-
-
 \section{Model Selection Criterion}
 This section discusses the process of selecting the most appropriate probability distribution for modeling the response variable aggregate insurance claim amounts. The selection process is guided by information criteria such as the Akaike Information Criterion and Bayesian Information Criterion.
 
 \subsection{Akaike Information Criterion}
 The Akaike Information Criterion is a commonly used metric for model selection, particularly when comparing multiple models fitted to the same dataset. It balances model goodness-of-fit with model complexity, penalizing models with more parameters to avoid overfitting. The AIC is defined as:
-\[
+\begin{equation}
 AIC = 2k - 2 \log(\hat{L})
-\]
+\end{equation}
 where $k$ is the number of parameters in the model, and $\hat{L}$ is the maximized value of the likelihood function for the model. Lower AIC values indicate a better model fit.
 \subsection{Bayesian Information Criterion}
 The Bayesian Information Criterion is another widely used criterion for model selection. While similar to AIC, BIC introduces a stronger penalty for model complexity based on sample size. It is calculated as:
-\[
+\begin{equation}
 BIC = -2 \log(\hat{L}) + k \log(n)
-\]
+\end{equation}
 where $\hat{L}$ is the maximized value of the likelihood function for the model, $k$ is the number of parameters in the model, and $n$ is the sample size, which represents the number of observations in the data.
 \section{Predicting Aggregate Claims Using the Selected Model}
 The goal of this modeling task is to estimate the expected total claim cost per policyholder, denoted by \( Y_i \), based on available features such as policyholder demographics, driving behavior, and telematics data. The response variable \( Y_i \), representing the aggregate claim amount for the \( i \)-th policyholder, can be modeled as a function of predictor variables \( \mathbf{X}_i = (x_{i1}, x_{i2}, \dots, x_{ip}) \). Using the log-link function commonly applied in Tweedie models, the conditional expectation of the claim amount is expressed as:
@@ -424,7 +421,7 @@ The goal of this modeling task is to estimate the expected total claim cost per 
 In equation~\eqref{eq:prediction_equation}, \( \hat{\mu}_i \) denotes the predicted aggregate claim cost for policyholder \( i \), and \( \hat{\beta}_0, \hat{\beta}_1, \dots, \hat{\beta}_p \) are the estimated model parameters. These coefficients will be obtained through maximum likelihood estimation based on the training dataset. The final fitted model will provide individualized predictions of expected claim costs.
 
 \section{Evaluating the Predictive Accuracy of Aggregate Claim Estimates}
-To evaluate the performance of the fitted TGLM, this section examines how accurately the model predicts the aggregate claim amount for each policyholder. To quantify predictive accuracy, standard evaluation metrics such as the Mean Squared Error and Mean Absolute Error are employed. These metrics measure the deviation between observed and predicted aggregate claims, providing insight into the model’s effectiveness for practical insurance applications.
+To evaluate the performance of the fitted TGLM, this section examines how accurately the model predicts the aggregate claim amount for each policyholder. To quantify predictive accuracy, two standard evaluation metrics are employed: the Mean Squared Error and the Mean Tweedie Deviance. These metrics offer complementary perspectives on model performance, with MSE focusing on squared prediction errors and Tweedie deviance accounting for the probabilistic structure of the response variable.
 
 \subsection{Mean Squared Error}
 The Mean Squared Error quantifies the degree of inaccuracy in statistical models by evaluating the average of the squared differences between observed and predicted values. Mathematically, it is expressed as:
@@ -433,10 +430,15 @@ The Mean Squared Error quantifies the degree of inaccuracy in statistical models
 \]
 where $y_i$ denotes the actual aggregate claim amount for observation $i$, $\hat{y}_i$ is the corresponding predicted value from the model, and $n$ is the total number of observations. A lower MSE indicates that the predicted values are, on average, closer to the actual observed values, reflecting higher predictive accuracy. Because squaring emphasizes larger errors, MSE is particularly sensitive to large deviations.
 
-\subsection{Mean Absolute Error}
-The Mean Absolute Error measures the average magnitude of the prediction errors without considering their direction. It is defined as:
+\subsection{Mean Tweedie Deviance}
+The Mean Tweedie Deviance is a likelihood-based metric that measures the discrepancy between observed values and model predictions under the Tweedie distributional assumption. Unlike MSE, which simply quantifies squared errors, the Tweedie deviance is rooted in the model's probabilistic structure and is particularly suited to insurance data that are zero-inflated and right-skewed. The general form of the Tweedie deviance for a single observation is:
 \[
-\text{MAE} = \frac{1}{n} \sum_{i=1}^{n} |y_i - \hat{y}_i|
+d_i = \frac{2}{(1 - p)(2 - p)} \left[ y_i^{2 - p} - (2 - p) y_i \mu_i^{1 - p} + (1 - p) \mu_i^{2 - p} \right]
 \]
-Unlike MSE, MAE treats all errors equally and is more robust to outliers. It provides an easily interpretable measure of the average size of prediction errors in the same units as the outcome variable. Using both MSE and MAE offers complementary insights into model performance, where MSE penalizes larger errors more heavily and MAE gives a general sense of average deviation.
+where $y_i$ is the actual claim, $\mu_i$ is the predicted claim amount, and $p$ is the Tweedie index parameter that defines the variance-mean relationship. The mean Tweedie deviance across all observations is then computed as:
+\[
+\text{Mean Tweedie Deviance} = \frac{1}{n} \sum_{i=1}^{n} d_i
+\]
+This metric directly incorporates the underlying distribution of the outcome variable, making it particularly appropriate for compound models like the Tweedie GLM. A smaller mean deviance indicates better model fit, with the predictions more closely aligned with the observed data, both in the zero and positive claim regions.
+
 
