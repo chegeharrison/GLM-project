@@ -3,10 +3,10 @@
 \lhead{Chapter 3. \emph{Methodology}} 
 %----------------------------------------------------------------------------------------
 \section{Introduction}
-This chapter outlines the methodological framework adopted in this study. Section~3.2 provides an overview of Generalized Linear Models, including their components, key assumptions, and the exponential family of distributions. Section~3.3 introduces the Tweedie Generalized Linear Model discussing five distributions within Tweedie family of Distribution. Section~3.4 presents the approach used for parameter estimation based on maximum likelihood estimation. In Section~3.5, the adequacy of the fitted model is assessed using standard diagnostic techniques, specifically the deviance test and the Wald test. Section~3.6 describes the process of selecting an appropriate distribution within the Tweedie family using model selection criteria such as the Akaike Information Criterion and Bayesian Information Criterion. Section~3.7 focuses on predicting aggregate claim amounts using the selected model, while Section~3.8 evaluates the prediction accuracy using two error metrics, the Mean Squared Error and Mean Tweedie Deviance. Finally, Section~3.9 outlines the data source and provides a detailed description of the dataset used in the study.
+This chapter outlines the methodological framework adopted in this study. Section~3.2 provides an overview of Generalized linear models, including their components, key assumptions, and the exponential family of distributions. Section~3.3 introduces the Tweedie Generalized linear model discussing five distributions within Tweedie family of Distribution. Section~3.4 presents the approach used for parameter estimation based on maximum likelihood estimation. In Section~3.5, the adequacy of the fitted model is assessed using standard diagnostic techniques, specifically the deviance test and the Wald test. Section~3.6 describes the process of selecting an appropriate distribution within the Tweedie family using model selection criteria such as the Akaike Information Criterion and Bayesian Information Criterion. Section~3.7 focuses on predicting aggregate claim amounts using the selected model, while Section~3.8 evaluates the prediction accuracy using two error metrics, the Mean Squared Error and Mean Tweedie Deviance. Finally, Section~3.9 outlines the data source and provides a detailed description of the dataset used in the study.
 
 \section{Generalized linear models}
-Generalized linear models provide a flexible statistical framework for modeling response variables that deviate from the normal distribution. GLMs are proposed for modeling key components of auto insurance claims data, which typically include discrete claim counts (frequency) and continuous claim amounts (severity). 
+Generalized linear models provide a flexible statistical framework for modeling response variables that deviate from the normal distribution. GLMs are used for modeling key components of auto insurance claims data, which typically include discrete claim counts (frequency) and continuous claim amounts (severity). 
 
 Let \( Y_i \) denote the response variable for observation \( i \), which may represent either the number of claims filed or the total claim amount. The general form of a Generalized linear models is expressed as:
 \[
@@ -18,7 +18,7 @@ For GLMs to produce reliable and interpretable results, these assumptions must b
 		
 The general linear models are normally expressed as a function of three components namely, the random component, linear predictor and the link function.
 \subsection{Random Component}
-The random component in a Generalized Linear Model specifies the probability distribution of the
+The random component in a Generalized linear model specifies the probability distribution of the
 response variable, denoted by $ Y_i $ , which is often a member of the exponential family of distributions.
 The response variable is conditioned on $ X_i $s, which are the explanatory variables. The distribution of
 $ Y_i $ belongs to the exponential family, which means $ Y_i $ has a specific form.
@@ -96,7 +96,7 @@ which shows that the variance is proportional to the second derivative of the cu
 Together, equations~\eqref{eq:e-mean} and~\eqref{eq:e-variance} demonstrate that both the mean and variance in exponential family distributions are tightly linked to the function \( b(\theta) \). This structure makes the exponential family particularly convenient for modeling in the generalized linear model framework, including the Tweedie GLM.
 
 \section{Tweedie Generalized linear model}
-The Tweedie Generalized Linear Model  is a specialized case within the broader GLM framework that is particularly suited for modeling insurance claim data, especially when the response variable displays both a high frequency of zero outcomes and a right-skewed continuous distribution for non-zero outcomes. Such characteristics are common in auto insurance datasets, where most policyholders make no claims, while a few incur significant losses. This dual nature of claims count (frequency) and size (severity) is effectively captured by the Tweedie distribution when the power parameter $p$ lies between 1 and 2, representing a Compound Poisson-Gamma process. In the GLM framework, the response variable $Y_i$ (total claim cost per policyholder) is modeled through a mean-variance relationship:
+The Tweedie Generalized linear model  is a specialized case within the broader GLM framework that is particularly suited for modeling insurance claim data, especially when the response variable displays both a high frequency of zero outcomes and a right-skewed continuous distribution for non-zero outcomes. Such characteristics are common in auto insurance datasets, where most policyholders make no claims, while a few incur significant losses. This dual nature of claims count (frequency) and size (severity) is effectively captured by the Tweedie distribution when the power parameter $p$ lies between 1 and 2, representing a Compound Poisson-Gamma process. In the GLM framework, the response variable $Y_i$ (total claim cost per policyholder) is modeled through a mean-variance relationship:
 \[
 \mathrm{Var}(Y_i) = \phi \mu_i^p
 \]
@@ -251,7 +251,7 @@ The Compound Poisson-Gamma distribution is a special case of a compound distribu
 \end{equation}
 where the \( Z_i \) are independent and identically distributed and are also independent of \( N \). This distribution corresponds to the Tweedie distribution when the power parameter \( p \in (1, 2) \), making it suitable for modeling insurance data with a point mass at zero and a continuous positive component.
 
-Although the probability density function (PDF) does not have a simple closed form, it can be represented as a convolution of Gamma densities weighted by Poisson probabilities, as shown in equation~\eqref{eq:compound_density}:
+Although the probability density function does not have a simple closed form, it can be represented as a convolution of Gamma densities weighted by Poisson probabilities, as shown in equation~\eqref{eq:compound_density}:
 \begin{equation}
 	f_Y(y) = e^{-\lambda} \sum_{n=1}^{\infty} \frac{\lambda^n}{n!} \cdot \frac{\beta^{n\alpha} y^{n\alpha - 1} e^{-\beta y}}{\Gamma(n\alpha)}, \quad y > 0.
 	\label{eq:compound_density}
@@ -356,9 +356,9 @@ In general, equation~\eqref{eq:score} does not lead to a closed-form solution fo
 where \( \mathbf{U} \) is the score vector (first derivative of the log-likelihood with respect to \( \boldsymbol{\beta} \)), and \( \mathbf{H} \) is the Hessian matrix of second derivatives. This iterative process continues until convergence, yielding the maximum likelihood estimates for the regression coefficients in the Tweedie GLM.
 
 
-\section{Assessing the Adequacy of the Tweedie Generalized Linear Model}
-To evaluate the adequacy of the fitted Tweedie Generalized linear model, this study employs two statistical procedures: the deviance test and the Wald test. These methods assess different aspects of model performance. 
-\subsection{Deviance}
+\section{Assessing the Adequacy of the Tweedie Generalized linear model}
+To evaluate the adequacy of the fitted Tweedie Generalized linear model, this study employs two statistical procedures: the deviance statistic and the Wald test. These methods assess different aspects of model performance. 
+\subsection{Deviance Statistic}
 The deviance statistic is a likelihood-based measure used to assess the overall fit of a generalized linear model. In the context of the Tweedie GLM, deviance compares how well the fitted model explains the data relative to a simpler model with no predictors (the null model).
 The hypotheses are:
 \begin{equation}
@@ -393,7 +393,7 @@ W_T = \frac{(\hat{\beta_i})^2}{var(\beta_i)}
 \]
 where $\hat{\beta_i}$ represents the maximum likelihood estimator. Under $ H_0 $, the calculated test statistic approximately follows a $\chi^2_{(1)}$. distribution. If the calculated test statistic exceeds the critical value at a predetermined significance level, there is sufficient evidence to reject the null hypothesis; otherwise, it is not rejected. If the null hypothesis is not rejected, it implies that removing the variable $\beta_i$ will not significantly impact the model’s fit.
 \section{Model Selection within the Tweedie Generalized Linear Model Framework}
-This section outlines the approach used to select the most appropriate distributional assumption within the Tweedie GLM framework for modeling aggregate insurance claim amounts. While the overall modeling framework is based on the Tweedie GLM, different members of the Tweedie family, including the Normal, Gamma, Inverse Gaussian, and Compound Poisson-Gamma distributions  can be specified depending on the value of the power parameter \( p \). To identify the distribution that best fits the data, model selection criteria such as the Akaike Information Criterion (AIC) and the Bayesian Information Criterion (BIC) are employed.
+This section outlines the approach used to select the most appropriate distributional assumption within the Tweedie GLM framework for modeling aggregate insurance claim amounts. While the overall modeling framework is based on the Tweedie GLM, different members of the Tweedie family, including the Normal, Gamma, Inverse Gaussian, and Compound Poisson-Gamma distributions  can be specified depending on the value of the power parameter \( p \). To identify the distribution that best fits the data, model selection criteria such as the Akaike Information Criterion and the Bayesian Information Criterion are employed.
 
 \subsection{Akaike Information Criterion}
 The Akaike Information Criterion is a commonly used metric for model selection, particularly when comparing multiple models fitted to the same dataset. It balances model goodness-of-fit with model complexity, penalizing models with more parameters to avoid overfitting. The AIC is defined as:
@@ -443,7 +443,7 @@ In Equation~\eqref{eq:prediction_equation}, \( \hat{\mu}_i \) denotes the expect
 
 
 \section{Predictive Accuracy of Aggregate Claim Estimates}
-This section assesses how accurately the fitted Tweedie Generalized Linear Model predicts the aggregate claim amount for each policyholder. Two widely used evaluation metrics are employed: the Mean Squared Error and the Mean Tweedie Deviance. Mean Squared Error quantifies the average squared differences between observed and predicted values, while the Tweedie deviance incorporates the distributional assumptions of the GLM, providing a likelihood-based measure of predictive performance.
+This section assesses how accurately the fitted Tweedie Generalized linear model predicts the aggregate claim amount for each policyholder. Two widely used evaluation metrics are employed: the Mean Squared Error and the Mean Tweedie Deviance. Mean Squared Error quantifies the average squared differences between observed and predicted values, while the Tweedie deviance incorporates the distributional assumptions of the GLM, providing a likelihood-based measure of predictive performance.
 
 
 \subsection{Mean Squared Error}

@@ -4,14 +4,14 @@
 \setstretch{1.5} 
 %-------------------------------------------------------------------------
 \section{Introduction}
-This chapter presents the results of the data analysis and interprets the findings of the fitted statistical models. Section 4.2 begins with a detailed description of the dataset, including summary statistics of key variables. Section 4.3  outline parameter estimates of Tweedie Generalized Linear Model and Model Selection . In Section 4.4, the adequacy of the fitted models is evaluated using Chi-square goodness-of-fit and Wald test statistical tests. Section 4.5 discusses the prediction of total auto insurance claims using the selected Compound Poisson-Gamma model, and section 4.6 assesses the predictive accuracy of the model.
+This chapter presents the results of the data analysis and interprets the findings of the fitted statistical models. Section 4.2 begins with a detailed description of the dataset, including summary statistics of key variables. Section 4.3  outline parameter estimates of Tweedie Generalized linear model and Model Selection . In Section 4.4, the adequacy of the fitted models is evaluated using Chi-square goodness-of-fit and Wald test statistical tests. Section 4.5 discusses the prediction of total auto insurance claims using the selected Compound Poisson-Gamma model, and section 4.6 assesses the predictive accuracy of the model.
 
 \section{Data Description and Summary Statistics}
 The dataset used in this study was obtained from \url{https://www2.math.uconn.edu/~valdez/data.html}. It consists of 100,000 auto insurance policies and includes detailed information on driver demographics, claims history, and telematics-based behavioral data. The dataset contains 22 variables, comprising demographic attributes, telematics features, and claim-related information. The demographic variables include insured driver's age, sex, vehicle age, marital status, car use, credit score, geographic region, annual miles driven, years without claims, and territory. The telematics variables capture various aspects of driving behavior, such as  annualized percentage of time on the road, total miles driven, average percentage of driving during the week, average percentage of driving in four-hour intervals, average percentage of weekday driving, average percentage of rush-hour driving, mean number of days the vehicle was used per week, average number of sudden accelerations per 1000 miles, average number of sudden brakes per 1000 miles, and average number of turns per 1000 miles between 8 a.m. and 12 p.m. The response variable is the total claim amount per policyholder, which captures both claim frequency and severity in a single continuous measure. The model also includes an offset variable, the natural logarithm of policy duration, to account for differences in exposure time among policyholders. 
 
 \begin{figure}
 	\centering
-	\includegraphics[width=0.78\linewidth]{../../../Rplot02.png}
+	\includegraphics[width=0.9\linewidth]{../../../visuals.png}
 	\caption{Histograms of claims frequency, severity, and total claims for the auto insurance dataset.}
 	\label{fig:enter-label}
 \end{figure}
@@ -56,7 +56,7 @@ Table \ref{tab:freq_severity_summary} presents a joint summary of claim frequenc
 \end{table}
 Table \ref{tab:summary_claims_amount} shows the distribution of non-zero claim amounts. The values indicate that most claim amounts are relatively low, but a few very large claims increase the overall average. The difference between the central tendency and dispersion measures suggests substantial variability among claim amounts, with most values concentrated in the lower range and a few extreme values stretching the upper tail.
 
-\section{Parameter Estimates of Tweedie Generalized Linear Model}
+\section{Parameter estimates of Tweedie Generalized Linear Model}
 The normal, gamma, inverse Gaussian, and compound Poisson-Gamma distributions were fitted to the auto insurance data to model the total claim amounts. Although the Poisson distribution, which is a member of the Tweedie family, is appropriate for modeling claim counts, it is not suitable for modeling total claim amounts, which are continuous. The response variable in the model was the total claim amount per policyholder. The independent variables included: insured age, insured sex, car age, marital status, car use, credit score, region, annual miles driven, years with no claims, territory, annualized percentage of time on the road, total miles driven, average percentage of driving during the week, average percentage of driving in four-hour intervals, average percentage of weekday driving, average percentage of rush-hour driving, mean number of days the vehicle was used per week, average number of sudden accelerations per 1000 miles, average number of sudden brakes per 1000 miles, and average number of turns per 1000 miles between 8 a.m. and 12 p.m.
 
 Table~\ref{tab:all_significant_params} presents the statistically significant parameter estimates at the 5\% significance level from the four fitted models Gamma, Normal, Inverse Gaussian, and Compound Poisson Gamma. These models were used to examine the influence of policyholder, vehicle, and telematics-based covariates on the total auto insurance claim cost. All estimates were obtained using Maximum Likelihood Estimation, and an offset term for policy duration was included to adjust for varying exposure times across policyholders.
@@ -144,15 +144,14 @@ Table \ref{tab:model_selection} shows the AIC and BIC values for four different 
 \end{table}
 
 \section{The adequacy of the fitted distributions}
-The adequacy of the fitted models was assessed using the Chi-square goodness-of-fit test and the Wald test. These tests were employed to evaluate how well each distribution captured the observed claim patterns and to verify the statistical significance of the estimated parameters.
-\subsection{Chi Square goodness of fit test}
-To evaluate the adequacy of the Compound Poisson Gamma model, a chi-squared goodness-of-fit test was performed. The goal was to assess whether the observed distribution of total claim amounts significantly deviates from the distribution assumed by the fitted model. The resulting test yielded a Chi-Square statistic of 4254.44 with 22 degrees of freedom and a p-value of 0.
-Given that the p-value is far below the conventional significance threshold of 0.05, we reject the null hypothesis that the claims data follows the specified distribution within the Tweedie family. This implies that the observed distribution significantly differs from the expected
-distribution.
+To evaluate how well the fitted models explain the variability in total claim amounts, two diagnostic approaches were employed: the deviance statistic and the Wald test. 
+\subsection{Deviance Statistic}
+The deviance statistic was used to assess the overall adequacy of the Compound Poisson Gamma model in comparison to a null model that includes only an intercept term. The null deviance was 4881.98, whereas the residual deviance of the fitted model was 4237.51. This resulted in a deviance difference of 644.48 with 22 degrees of freedom. The associated p-value was 0, which is well below the conventional 5\% significance level. This provides strong evidence against the null hypothesis that the predictors do not improve model fit. It is therefore concluded that the inclusion of explanatory variables significantly enhances the model’s ability to capture the variation in total claim costs, supporting the adequacy of the fitted Compound Poisson Gamma model.
+
 \subsection{Wald test}
 The Wald test was applied to assess whether each regression coefficient in the Compound Poisson Gamma model significantly differs from zero. This test evaluates the null hypothesis $ H_0:\beta_i = 0 $ against the alternative $ H_1:\beta_i \neq 0 $ using a test statistic that approximately follows a chi-squared distribution with one degree of freedom. The resulting Wald test statistic for each parameter was compared to the chi-squared distribution to determine statistical significance. As presented in Table~\ref{tab:wald_significant}, several covariates yielded statistically significant results at the 5\% level, with p-values below 0.05. The significant chi-square values for these variables indicate strong evidence to reject the null hypothesis, confirming their importance in explaining the variation in total claim costs.
-% latex table generated in R 4.5.0 by xtable 1.8-4 package
-% Sun Jun 22 18:29:41 2025
+% latex table generated in R 4.5.1 by xtable 1.8-4 package
+% Sat Jun 28 01:40:09 2025
 \begin{table}[ht]
 	\centering
 	\caption{Wald Test Results for Significant Predictors in the Compound Poisson Gamma Model} 
@@ -161,19 +160,20 @@ The Wald test was applied to assess whether each regression coefficient in the C
 		\hline
 		Term & Test Statistic & df & p-value \\ 
 		\hline
-		(Intercept) & 107.9760 & 1 & 0.0000 \\ 
-		Car.age & 20.0220 & 1 & 0.0000 \\ 
-		Car.useFarmer & 7.0770 & 1 & 0.0078 \\ 
-		Credit.score & 80.5050 & 1 & 0.0000 \\ 
-		Years.noclaims & 10.9010 & 1 & 0.0010 \\ 
-		Annualized.pct.time.road & 23.7120 & 1 & 0.0000 \\ 
-		Avg.pct.drive.4hrs & 5.7130 & 1 & 0.0168 \\ 
-		Avg.sudden.accel.per.1000mi & 4.7780 & 1 & 0.0288 \\ 
-		Avg.sudden.brakes.per.1000mi & 15.5610 & 1 & 0.0001 \\ 
+		(Intercept) & 107.3930 & 1 & 0.0000 \\ 
+		Car.age & 27.3780 & 1 & 0.0000 \\ 
+		Car.useFarmer & 8.3510 & 1 & 0.0039 \\ 
+		Credit.score & 82.5120 & 1 & 0.0000 \\ 
+		Years.noclaims & 9.6570 & 1 & 0.0019 \\ 
+		Annualized.pct.time.road & 19.6380 & 1 & 0.0000 \\ 
+		Total.miles.driven & 7.3460 & 1 & 0.0067 \\ 
+		Avg.pct.drive.4hrs & 6.4440 & 1 & 0.0111 \\ 
+		Avg.sudden.accel.per.1000mi & 5.5410 & 1 & 0.0186 \\ 
+		Avg.sudden.brakes.per.1000mi & 15.3970 & 1 & 0.0001 \\ 
 		\hline
 	\end{tabular}
 \end{table}
-\section{Prediction of Auto Insurance total Claim}
+\section{Prediction of Auto Insurance total Claims}
 Figure~\ref{fig:predicted_vs_actual_dist} presents two histograms: the left panel shows the empirical distribution of actual total claims, while the right panel illustrates the distribution of predicted total claims from the CPG model.
 \begin{figure}[ht]
 	\centering

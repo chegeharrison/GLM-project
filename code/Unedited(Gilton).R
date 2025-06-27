@@ -10,9 +10,8 @@ library(readr)
 library(performance)  # for model diagnostics
 library(mgcv)         # used by tweedie for fitting
 library(rsample)
-library(gridExtra)
 #Read the aggregated data set####
-data <- read_csv("/home/harrry/Documents/project/data/telematics_data.csv")
+data <- read_csv("Documents/project/data/aggregated_telematics_24vars.csv")
 #glimpse(data)
 #summary(data)
 #View(data)

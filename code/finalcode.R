@@ -11,6 +11,7 @@ library(performance)  # for model diagnostics
 library(mgcv)         # used by tweedie for fitting
 library(rsample)
 library(gridExtra)
+library(xtable)
 
 #Read the aggregated data set####
 data <- read_csv("/home/harrry/Documents/project/data/telematics_data.csv")
@@ -263,28 +264,35 @@ aic_bic_table <- compare_models_aic_bic(models, data_train)
 print(aic_bic_table)
 
 ####adequacy of the models
-# Chi-Square GOF
-cpglm_model <- models[["Compound Poisson Gamma"]]
+# Define full model from the model list
+full_model <- models[["Compound Poisson Gamma"]]
 
-# Residual deviance and df
-res_dev <- deviance(cpglm_model)
-df_res <- length(cpglm_model$fitted.values) -1 - cpglm_model$df.residual
+# Fit null model with only intercept
+null_model <- cpglm(Total_Claim ~ 1, data = data_train, offset = log(Duration))
 
-# p-value for goodness-of-fit test
-p_val_dev <- pchisq(res_dev, df = df_res, lower.tail = FALSE)
+# Residual and null deviances
+residual_dev <- deviance(full_model)
+null_dev <- deviance(null_model)
 
-# Print results
-cat("Chi-Square statistic:", round(res_dev, 2), "\n")
-cat("Degrees of Freedom:", df_res, "\n")
-cat("p-value:", round(p_val_dev, 4), "\n")
+# Compare
+deviance_diff <- null_dev - residual_dev
+df_diff <- null_model$df.residual - full_model$df.residual
+p_val <- pchisq(deviance_diff, df = df_diff, lower.tail = FALSE)
+
+# Output results
+cat("Null Deviance: ", round(null_dev, 2), "\n")
+cat("Residual Deviance: ", round(residual_dev, 2), "\n")
+cat("Deviance Difference: ", round(deviance_diff, 2), "\n")
+cat("Degrees of Freedom Difference: ", df_diff, "\n")
+cat("p-value: ", round(p_val, 4), "\n")
 
 #Wald Teest
 # Extract variable names from the model
-term_labels <- names(coef(cpglm_model))
+term_labels <- names(coef(full_model))
 
 # Initialize a list to store test results
 wald_results <- lapply(1:length(term_labels), function(term) {
-  test <- wald.test(Sigma = vcov(cpglm_model), b = coef(cpglm_model), Terms = term)
+  test <- wald.test(Sigma = vcov(full_model), b = coef(full_model), Terms = term)
   data.frame(
     Term = term_labels[term],
     Chi_Square = round(test$result$chi2[1], 3),
@@ -381,6 +389,6 @@ print(mean_deviance)
 
 
 
-summary(cpglm_model)$logLik
+summary(full_model)$logLik
 
 

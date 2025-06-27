@@ -19,16 +19,19 @@
 
 \begin{lstlisting}[language=R]
 # Load essential libraries
-library(tidyverse)   # data manipulation and visualization
-library(cplm)        # Compound Poisson Gamma GLM
-library(rsample)     # train-test split
-library(xtable)      # for LaTeX export
-library(broom)       # for model tidying
-library(purrr)       # for mapping
-library(aod)         # for Wald test
-library(numDeriv)    # for derivatives in Wald test
-library(gridExtra)
-library(tweedie)
+library(tidyverse)    # Data manipulation and visualization 
+library(aod)          # For conducting Wald tests
+library(tweedie)      # Functions for Tweedie distribution and likelihoods
+library(statmod)      # Supports Tweedie GLM fitting and dispersion estimation
+library(ggplot2)      # Grammar of graphics for custom visualizations
+library(cplm)         # Fitting Compound Poisson Generalized Linear Models
+library(zoo)          # Time series infrastructure 
+library(readr)        # Efficient CSV and flat-file reading
+library(performance)  # Model diagnostics and checks
+library(mgcv)         # Required by 'tweedie' for model fitting 
+library(rsample)      # Creating training/testing splits for model validation
+library(gridExtra)    # Arranging multiple ggplot2 plots in a grid layout
+
 #Read the aggregated data set####
 data <- read_csv("/home/harrry/Documents/project/data/telematics_data.csv")
 summary(data)
@@ -193,9 +196,7 @@ compare_models_aic_bic <- function(model_list, data) {
 		n <- nrow(data)
 		aic <- -2 * loglik_val + 2 * k
 		bic <- -2 * loglik_val + k * log(n)
-		return(c(AIC = aic, BIC = bic))
-	}
-	
+		return(c(AIC = aic, BIC = bic))}
 	results <- lapply(names(model_list), function(name) {
 		vals <- compute_aic_bic(model_list[[name]], data)
 		data.frame(Model = name, AIC = round(vals["AIC"], 2), BIC = round(vals["BIC"], 2))
@@ -209,44 +210,42 @@ compare_models_aic_bic <- function(model_list, data) {
 aic_bic_table <- compare_models_aic_bic(models, data_train)
 print(aic_bic_table)
 ####adequacy of the models
-# Chi-Square GOF
-cpglm_model <- models[["Compound Poisson Gamma"]]
-# Residual deviance and df
-res_dev <- deviance(cpglm_model)
-df_res <- length(cpglm_model$fitted.values) -1 - cpglm_model$df.residual
-# p-value for goodness-of-fit test
-p_val_dev <- pchisq(res_dev, df = df_res, lower.tail = FALSE)
-# Print results
-cat("Chi-Square statistic:", round(res_dev, 2), "\n")
-cat("Degrees of Freedom:", df_res, "\n")
-cat("p-value:", round(p_val_dev, 4), "\n")
-
+# Define full model from the model list
+full_model <- models[["Compound Poisson Gamma"]]
+# Fit null model with only intercept
+null_model <- cpglm(Total_Claim ~ 1, data = data_train, offset = log(Duration))
+# Residual and null deviances
+residual_dev <- deviance(full_model)
+null_dev <- deviance(null_model)
+# Compare
+deviance_diff <- null_dev - residual_dev
+df_diff <- null_model$df.residual - full_model$df.residual
+p_val <- pchisq(deviance_diff, df = df_diff, lower.tail = FALSE)
+# Output results
+cat("Null Deviance: ", round(null_dev, 2), "\n")
+cat("Residual Deviance: ", round(residual_dev, 2), "\n")
+cat("Deviance Difference: ", round(deviance_diff, 2), "\n")
+cat("Degrees of Freedom Difference: ", df_diff, "\n")
+cat("p-value: ", round(p_val, 4), "\n")
 #Wald Test
 # Extract variable names from the model
-term_labels <- names(coef(cpglm_model))
+term_labels <- names(coef(full_model))
 # Initialize a list to store test results
 wald_results <- lapply(1:length(term_labels), function(term) {
-	test <- wald.test(Sigma = vcov(cpglm_model), b = coef(cpglm_model), Terms = term)
-	data.frame(
-	Term = term_labels[term],
-	Chi_Square = round(test$result$chi2[1], 3),
-	df = test$result$chi2[2],
-	p_value = round(test$result$chi2[3], 4)
-	)
-})
+	test <- wald.test(Sigma = vcov(full_model), b = coef(full_model), Terms = term)
+	data.frame( Term = term_labels[term], Chi_Square = round(test$result$chi2[1], 3), df = test$result$chi2[2], p_value = round(test$result$chi2[3], 4))})
 # Combine into a single data frame
 wald_summary <- do.call(rbind, wald_results)
 rownames(wald_summary) <- NULL
 # Display the summary
 print(wald_summary)
 # Filter significant variables
-wald_significant <- wald_summary %>%
-filter(p_value < 0.05) %>% rename( `Test Statistic` = Chi_Square, `p-value` = p_value)
+wald_significant <- wald_summary %>%filter(p_value < 0.05) %>% rename(`Test Statistic` = Chi_Square,
+`p-value` = p_value)
 # Ensure degrees of freedom is an integer (if not already)
 wald_significant$df <- as.integer(wald_significant$df)
 # Print as LaTeX table
-print( xtable::xtable( wald_significant, caption = "Wald Test Results for Significant Predictors in the Compound Poisson Gamma Model", label = "tab:wald_significant", digits = c(0, 0, 4, 0, 4) ),
-include.rownames = FALSE)
+print( xtable::xtable( wald_significant, caption = "Wald Test Results for Significant Predictors in the Compound Poisson Gamma Model", label = "tab:wald_significant", digits = c(0, 0, 4, 0, 4)),include.rownames = FALSE)
 # Reduced formula using only significant predictors based on full model results
 reduced_formula <- Total_Claim ~ Car.age + Car.use + Credit.score +
 Years.noclaims + Annualized.pct.time.road + Avg.pct.drive.4hrs + Avg.sudden.accel.per.1000mi + Avg.sudden.brakes.per.1000mi
