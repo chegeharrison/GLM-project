@@ -3,7 +3,7 @@
 \lhead{Chapter 3. \emph{Methodology}} 
 %----------------------------------------------------------------------------------------
 \section{Introduction}
-This chapter outlines the methodological framework adopted in this study. Section~3.2 provides an overview of Generalized Linear Models, including their components, key assumptions, and the exponential family of distributions. Section~3.3 introduces the Tweedie Generalized Linear Model discussing the five distributions within Tweedie family of Distribution. Section~3.4 presents the approach used for parameter estimation based on maximum likelihood estimation. In Section~3.5, the adequacy of the fitted model is assessed using standard diagnostic techniques, specifically the deviance test and the Wald test. Section~3.6 describes the process of selecting an appropriate distribution within the Tweedie family using model selection criteria such as the Akaike Information Criterion and Bayesian Information Criterion. Section~3.7 focuses on predicting aggregate claim amounts using the selected model, while Section~3.8 evaluates the prediction accuracy using two error metrics, the Mean Squared Error and Mean Tweedie Deviance. Finally, Section~3.9 outlines the data source and provides a detailed description of the dataset used in the study.
+This chapter outlines the methodological framework adopted in this study. Section~3.2 provides an overview of Generalized linear models, including their components, key assumptions, and the exponential family of distributions. Section~3.3 introduces the Tweedie Generalized linear model discussing the five distributions within Tweedie family of Distribution. Section~3.4 presents the approach used for parameter estimation based on maximum likelihood estimation. In Section~3.5, the adequacy of the fitted model is assessed using standard diagnostic techniques, specifically the deviance test and the Wald test. Section~3.6 describes the process of selecting an appropriate distribution within the Tweedie family using model selection criteria such as the Akaike Information Criterion and Bayesian Information Criterion. Section~3.7 focuses on predicting aggregate claim amounts using the selected model, while Section~3.8 evaluates the prediction accuracy using two error metrics, the Mean Squared Error and Mean Tweedie Deviance. Finally, Section~3.9 outlines the data source and provides a detailed description of the dataset used in the study.
 
 \section{Generalized linear models}
 Generalized linear models provide a flexible statistical framework for modeling response variables that deviate from the normal distribution. GLMs are proposed for modeling key components of auto insurance claims data, which typically include discrete claim counts (frequency) and continuous claim amounts (severity). 
@@ -18,7 +18,7 @@ For GLMs to produce reliable and interpretable results, these assumptions must b
 
 The general linear models are normally expressed as a function of three components namely, the random component, linear predictor and the link function.
 \subsection{Random Component}
-The random component in a Generalized Linear Model specifies the probability distribution of the
+The random component in a Generalized linear model specifies the probability distribution of the
 response variable, denoted by $ Y_i $ , which is often a member of the exponential family of distributions.
 The response variable is conditioned on $ X_i $s, which are the explanatory variables. The distribution of
 $ Y_i $ belongs to the exponential family, which means $ Y_i $ has a specific form.
@@ -92,9 +92,8 @@ showing that the mean of the response variable is given by the first derivative 
 which shows that the variance is proportional to the second derivative of the cumulant function, scaled by the dispersion parameter.
 
 Together, equations~\eqref{eq:e-mean} and~\eqref{eq:e-variance} demonstrate that both the mean and variance in exponential family distributions are tightly linked to the function \( b(\theta) \). This structure makes the exponential family particularly convenient for modeling in the generalized linear model framework, including the Tweedie GLM.
-
 \section{Tweedie Generalized linear model}
-The Tweedie Generalized Linear Model  is a specialized case within the broader GLM framework that is particularly suited for modeling insurance claim data, especially when the response variable displays both a high frequency of zero outcomes and a right-skewed continuous distribution for non-zero outcomes. Such characteristics are common in auto insurance datasets, where most policyholders make no claims, while a few incur significant losses. This dual nature of claims count (frequency) and size (severity) is effectively captured by the Tweedie distribution when the power parameter $p$ lies between 1 and 2, representing a Compound Poisson-Gamma process. In the GLM framework, the response variable $Y_i$ (total claim cost per policyholder) is modeled through a mean-variance relationship:
+The Tweedie Generalized linear model  is a specialized case within the broader GLM framework that is particularly suited for modeling insurance claim data, especially when the response variable displays both a high frequency of zero outcomes and a right-skewed continuous distribution for non-zero outcomes. Such characteristics are common in auto insurance datasets, where most policyholders make no claims, while a few incur significant losses. This dual nature of claims count (frequency) and size (severity) is effectively captured by the Tweedie distribution when the power parameter $p$ lies between 1 and 2, representing a Compound Poisson-Gamma process. In the GLM framework, the response variable $Y_i$ (total claim cost per policyholder) is modeled through a mean-variance relationship:
 \[
 \mathrm{Var}(Y_i) = \phi \mu_i^p
 \]
@@ -249,7 +248,7 @@ The Compound Poisson-Gamma distribution is a special case of a compound distribu
 \end{equation}
 where the \( Z_i \) are independent and identically distributed and are also independent of \( N \). This distribution corresponds to the Tweedie distribution when the power parameter \( p \in (1, 2) \), making it suitable for modeling insurance data with a point mass at zero and a continuous positive component.
 
-Although the probability density function (PDF) does not have a simple closed form, it can be represented as a convolution of Gamma densities weighted by Poisson probabilities, as shown in equation~\eqref{eq:compound_density}:
+Although the probability density function does not have a simple closed form, it can be represented as a convolution of Gamma densities weighted by Poisson probabilities, as shown in equation~\eqref{eq:compound_density}:
 \begin{equation}
 	f_Y(y) = e^{-\lambda} \sum_{n=1}^{\infty} \frac{\lambda^n}{n!} \cdot \frac{\beta^{n\alpha} y^{n\alpha - 1} e^{-\beta y}}{\Gamma(n\alpha)}, \quad y > 0.
 	\label{eq:compound_density}
