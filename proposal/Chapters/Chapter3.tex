@@ -3,33 +3,35 @@
 \lhead{Chapter 3. \emph{Methodology}} 
 %----------------------------------------------------------------------------------------
 \section{Introduction}
-This chapter outlines the methodological framework adopted in this study. It begins in Section~3.2 with a discussion of Generalized Linear Models, including their components, key assumptions, and the exponential family of distributions. Section~3.3 introduces the Tweedie Generalized Linear Model. Section~3.4 presents the approach used for parameter estimation using maximum likelihood estimation. In Section~3.5, the adequacy of the fitted model is assessed through standard diagnostic techniques which include Chi-Square Goodness of Fit Test and Wald Test. Section~3.6 describes the process of selecting an appropriate distribution for modeling claims using model selection criteria such as Alkaike Information Criterion and Bayesian Information Criterion. Section~3.7 focuses on predicting aggregate claim amounts using the selected model, while Section~3.8 evaluates the prediction accuracy using appropriate error metrics including Mean Square Error and Mean Tweedie Deviance. Finally, Section~3.9 provides details on the data source and a detailed  description  of the dataset to be used in the study.
-\section{Generalized Linear Models}
-Generalized Linear Models provide a flexible framework for modeling response variables that do not necessarily follow a normal distribution. In this study, GLMs will be employed to model key aspects of auto insurance claims data, which are expected to exhibit both discrete claim counts (frequency) and continuous claim amounts (severity). The general form of a GLM is:
+This chapter outlines the methodological framework adopted in this study. Section~3.2 provides an overview of Generalized Linear Models, including their components, key assumptions, and the exponential family of distributions. Section~3.3 introduces the Tweedie Generalized Linear Model discussing the five distributions within Tweedie family of Distribution. Section~3.4 presents the approach used for parameter estimation based on maximum likelihood estimation. In Section~3.5, the adequacy of the fitted model is assessed using standard diagnostic techniques, specifically the deviance test and the Wald test. Section~3.6 describes the process of selecting an appropriate distribution within the Tweedie family using model selection criteria such as the Akaike Information Criterion and Bayesian Information Criterion. Section~3.7 focuses on predicting aggregate claim amounts using the selected model, while Section~3.8 evaluates the prediction accuracy using two error metrics, the Mean Squared Error and Mean Tweedie Deviance. Finally, Section~3.9 outlines the data source and provides a detailed description of the dataset used in the study.
+
+\section{Generalized linear models}
+Generalized linear models provide a flexible statistical framework for modeling response variables that deviate from the normal distribution. GLMs are proposed for modeling key components of auto insurance claims data, which typically include discrete claim counts (frequency) and continuous claim amounts (severity). 
+
+Let \( Y_i \) denote the response variable for observation \( i \), which may represent either the number of claims filed or the total claim amount. The general form of a Generalized linear models is expressed as:
 \[
-	g(\mathbb{E}[Y_i]) = \mathbf{x}_i^\top \boldsymbol{\beta}
-	\quad \text{with} \quad Y_i \sim \text{a distribution from the exponential family}
+g(\mathbb{E}[Y_i]) = \mathbf{x}_i^\top \boldsymbol{\beta}, \quad \text{with} \quad Y_i \sim \text{Exponential Family}
 \]
-where $g(\cdot)$ is the link function, $\boldsymbol{\beta}$ is the vector of coefficients, $\mathbf{x}_i$ is the vector of predictor variables, and $^\top$ denotes the transpose.		
-\subsection*{Assumptions of the Generalized Linear Models}
-The performance of Generalized Linear Models  relies on a set of core assumptions that distinguish them from other statistical modeling techniques. For GLMs to produce reliable and interpretable results, these assumptions must be compatible with the characteristics of the data. GLMs assumes that, the response variables are independent and follow a distribution from the exponential family. The relationship between the mean of the response variable and the linear predictor is specified via a link function. Parameters are estimated using maximum likelihood estimation.The functional form of the distribution remains consistent even as the mean response changes. The residuals are independent and may not follow a normal distribution.
-\subsection{Components of Generalized Linear Models}
+where \( g(\cdot) \) is the link function, \( \mathbb{E}[Y_i] \) is the expected value of the response variable, \( \boldsymbol{\beta} \) is the vector of regression coefficients, and \( \mathbf{x}_i \) is the vector of predictor variables for the \( i^{th} \) observation. The superscript \( \top \) indicates the transpose of the predictor vector.
+
+For GLMs to produce reliable and interpretable results, these assumptions must be compatible with the characteristics of the data. GLMs assumes that, the response variables are independent and follow a distribution from the exponential family. The relationship between the mean of the response variable and the linear predictor is specified via a link function. Parameters are estimated using maximum likelihood estimation.The functional form of the distribution remains consistent even as the mean response changes. The residuals are independent and may not follow a normal distribution.
+
 The general linear models are normally expressed as a function of three components namely, the random component, linear predictor and the link function.
-\subsubsection*{Random Component}
+\subsection{Random Component}
 The random component in a Generalized Linear Model specifies the probability distribution of the
 response variable, denoted by $ Y_i $ , which is often a member of the exponential family of distributions.
 The response variable is conditioned on $ X_i $s, which are the explanatory variables. The distribution of
 $ Y_i $ belongs to the exponential family, which means $ Y_i $ has a specific form.
-\subsubsection*{Linear Predictor}
+\subsection{Linear Predictor}
 The linear predictor $\eta_i$ is one of the three components of GLM, along with the link function and the probability distribution. The linear predictor is the quantity that merges the information about the independent variables into the model. It is a linear combination of the explanatory variables and the regression coefficients.
 \begin{equation}
 	\eta_i = \mathbf{x}_i^\top \boldsymbol{\beta} = \beta_0 + \beta_1 x_{i1} + \dots + \beta_p x_{ip}
 \end{equation}
 The linear predictor is a linear combination of unknown parameters. It has a familiar structure as the linear model. 
-\subsubsection*{Link Function}
- The link function $g(\cdot)$ in a generalized linear model is a mathematical function that connects the linear predictor to the mean of the response variable. It relates the mean of the response variable $\mu_i = \mathbb{E}[Y_i]$ to the linear predictor
+\subsection{Link Function}
+The link function $g(\cdot)$ in a generalized linear model is a mathematical function that connects the linear predictor to the mean of the response variable. It relates the mean of the response variable $\mu_i = \mathbb{E}[Y_i]$ to the linear predictor
 \begin{equation}
- 	g(\mu_i) = \eta_i \quad \Rightarrow \quad \mu_i = g^{-1}(\eta_i)
+	g(\mu_i) = \eta_i \quad \Rightarrow \quad \mu_i = g^{-1}(\eta_i)
 \end{equation}
 The link function is used to transform the response variable so that it can be modeled as a linear function of the predictor variables. The choice of link function depends on the type of response variable and the distribution of the data.
 \begin{table}[htp]
@@ -49,51 +51,56 @@ The link function is used to transform the response variable so that it can be m
 		\bottomrule
 	\end{tabular}
 \end{table}
-\subsection{Exponential Family of Distribution}
-The exponential family of distributions is a broad class of probability distributions that share a common functional form. A distribution belongs to this family if its probability density (or mass) function can be expressed as:
+\subsection{Exponential Family of Distributions}
+The exponential family is a broad class of probability distributions that share a common functional form. A distribution belongs to this family if its probability density or mass function can be expressed in the form:
 \begin{equation}
-f(y; \theta) = h(y) \exp\left( \eta(\theta) T(y) - A(\theta) \right)
-\label{eq:expfamily1}
+	f(y; \theta) = h(y) \exp\left( \eta(\theta) T(y) - A(\theta) \right),
+	\label{eq:expfamily1}
 \end{equation}
-where $y$ is the response variable, $\theta$ is the canonical parameter, $\eta(\theta)$ is the natural (canonical) parameter, $T(y)$ is the sufficient statistic, $A(\theta)$ is the log-partition function (normalizing constant), and $h(y)$ is the base measure. Commonly used distributions such as Gaussian, Poisson, and Gamma are members of the exponential family because their probability functions can be rewritten to match the structure in equation \ref{eq:expfamily1}. A more general form of the exponential family is given by the PDF:
+where \( y \) is the response variable, \( \theta \) is the canonical parameter, \( \eta(\theta) \) is the natural (canonical) parameter, \( T(y) \) is the sufficient statistic, \( A(\theta) \) is the log-partition function, and \( h(y) \) is the base measure. This formulation unifies many standard distributions, including the Gaussian, Poisson, and Gamma distributions, under a single framework.
+A more general form of the exponential family PDF is given by:
 \begin{equation}
-	f(y; \theta, \phi) = \exp\left(\frac{y\theta - b(\theta)}{a(\phi)} + c(y, \phi)\right), \quad y > 0
-\label{eq:expfamily2}
+	f(y; \theta, \phi) = \exp\left(\frac{y\theta - b(\theta)}{a(\phi)} + c(y, \phi)\right), \quad y > 0,
+	\label{eq:e-expfamily2}
 \end{equation}
-In equation~\eqref{eq:expfamily2}, $\theta$ is  the canonical parameter, $\phi$ is the dispersion parameter (assumed constant across observations), $b(\theta)$ is the cumulant function, and $a(\phi)$ and $c(y, \phi)$ are normalization terms ensuring valid probability distribution. This form is particularly useful in GLMs, where $\theta$ is linked to predictors via $\theta = \mathbf{X}\beta$. The likelihood function for $n$ independent observations is then given by:
+where ($\theta$) is the canonical parameter, \( \phi \) is the dispersion parameter, \( b(\theta) \) is the cumulant function, and \( a(\phi) \), \( c(y, \phi) \) are normalization terms  ensuring valid probability distribution.
+
+Given \( n \) independent observations, the likelihood function is the product of the individual densities as expressed in equation~\eqref{eq:e-likelihood} and the corresponding log-likelihood as expressed in equation~\eqref{eq:e-loglikelihood}
 \begin{equation}
-	L(y; \theta, \phi) = \prod_{i=1}^{n} \exp\left(\frac{y_i\theta_i - b(\theta_i)}{a(\phi)} + c(y_i, \phi)\right)
-	\label{eq:likelihood}
+	L(y; \theta, \phi) = \prod_{i=1}^{n} \exp\left(\frac{y_i\theta_i - b(\theta_i)}{a(\phi)} + c(y_i, \phi)\right),
+	\label{eq:e-likelihood}
 \end{equation}
-Taking the natural logarithm of the likelihood in Equation~\eqref{eq:likelihood}, we obtain the log-likelihood:
 \begin{equation}
-	\log L(\theta, \phi) = \sum_{i=1}^n \left(\frac{y_i\theta_i - b(\theta_i)}{a(\phi)} + c(y_i, \phi)\right)
-	\label{eq:loglikelihood}
+	\log L(\theta, \phi) = \sum_{i=1}^n \left(\frac{y_i\theta_i - b(\theta_i)}{a(\phi)} + c(y_i, \phi)\right).
+	\label{eq:e-loglikelihood}
 \end{equation}
-To derive the mean and variance of the response variable $y$, we differentiate equation~\eqref{eq:loglikelihood} with respect to $\theta$ to obtain the score function:
+To derive the mean of the distribution, we take the derivative of the log-likelihood with respect to the canonical parameter \( \theta \), resulting in the score function:
 \begin{equation}
-	\frac{\partial \log L(y; \theta, \phi)}{\partial \theta} = \frac{y - b'(\theta)}{a(\phi)}
-	\label{eq:score}
+	\frac{\partial \log L(y; \theta, \phi)}{\partial \theta} = \frac{y - b'(\theta)}{a(\phi)}.
+	\label{eq:e-score}
 \end{equation}
-Taking the expectation of the score function in Equation~\eqref{eq:score} and setting it to zero gives:
+Taking the expectation of equation~\eqref{eq:e-score} and setting it to zero yields:
 \begin{equation}
-	\mathbb{E}\left[\frac{\partial \log L(y; \theta, \phi)}{\partial \theta}\right] = \frac{\mathbb{E}[y] - b'(\theta)}{a(\phi)} = 0 \quad \Rightarrow \quad \mathbb{E}[y] = b'(\theta)
-	\label{eq:mean}
+	\mathbb{E}[y] = b'(\theta),
+	\label{eq:e-mean}
 \end{equation}
-Similarly, the variance of $y$ is derived by taking the second derivative of the log-likelihood, leading to:
+showing that the mean of the response variable is given by the first derivative of the cumulant function. Similarly, the variance is derived from the second derivative of the log-likelihood, giving:
 \begin{equation}
-	\text{Var}(y) = b''(\theta) \cdot a(\phi)
-	\label{eq:variance}
+	\text{Var}(y) = b''(\theta) \cdot a(\phi),
+	\label{eq:e-variance}
 \end{equation}
-Equations~\eqref{eq:mean} and~\eqref{eq:variance} show that the mean and variance of an exponential family distribution are directly tied to the derivatives of the cumulant function $b(\theta)$.
-\section{Tweedie Generalized Linear Model}
+which shows that the variance is proportional to the second derivative of the cumulant function, scaled by the dispersion parameter.
+
+Together, equations~\eqref{eq:e-mean} and~\eqref{eq:e-variance} demonstrate that both the mean and variance in exponential family distributions are tightly linked to the function \( b(\theta) \). This structure makes the exponential family particularly convenient for modeling in the generalized linear model framework, including the Tweedie GLM.
+
+\section{Tweedie Generalized linear model}
 The Tweedie Generalized Linear Model  is a specialized case within the broader GLM framework that is particularly suited for modeling insurance claim data, especially when the response variable displays both a high frequency of zero outcomes and a right-skewed continuous distribution for non-zero outcomes. Such characteristics are common in auto insurance datasets, where most policyholders make no claims, while a few incur significant losses. This dual nature of claims count (frequency) and size (severity) is effectively captured by the Tweedie distribution when the power parameter $p$ lies between 1 and 2, representing a Compound Poisson-Gamma process. In the GLM framework, the response variable $Y_i$ (total claim cost per policyholder) is modeled through a mean-variance relationship:
 \[
-	\mathrm{Var}(Y_i) = \phi \mu_i^p
+\mathrm{Var}(Y_i) = \phi \mu_i^p
 \]
 where $\mu_i = \mathbb{E}[Y_i \mid \mathbf{X}_i]$ is the conditional mean, $\phi$ is the dispersion parameter, and $p$ is the power parameter governing the variance function. The log-link function ensures positivity of the predicted mean and allows multiplicative interpretation of the covariate effects:
 \[
-	\log(\mu_i) = \eta_i = \beta_0 + \sum_{j=1}^{p} \beta_j X_{ij}
+\log(\mu_i) = \eta_i = \beta_0 + \sum_{j=1}^{p} \beta_j X_{ij}
 \]
 This formulation maps the linear predictor $\eta_i$ to the expected claim cost $\mu_i$.
 
@@ -103,7 +110,7 @@ Y_i = \sum_{j=1}^{N_i} Z_{ij}, \quad N_i \sim \text{Poisson}(\lambda_i), \quad Z
 \]
 where $N_i$ represents the number of claims (frequency) and $Z_{ij}$ the individual claim amounts (severity) for policyholder $i$. The model thus jointly captures claim count and size in a single-stage estimation framework, making it highly suitable for actuarial applications such as pure premium estimation. Although the Tweedie distribution lacks a closed-form probability density function, it belongs to the exponential dispersion model family and is defined through its cumulant function. The density can be expressed in canonical exponential family form as:
 \[
-	f(y \mid \mu, \phi, p) = a(y, \phi, p) \cdot \exp\left\{ \frac{1}{\phi} \left( y \cdot \frac{\mu^{1-p}}{1 - p} - \frac{\mu^{2-p}}{2 - p} \right) \right\}, \quad y > 0,\ p \in (1, 2)
+f(y \mid \mu, \phi, p) = a(y, \phi, p) \cdot \exp\left\{ \frac{1}{\phi} \left( y \cdot \frac{\mu^{1-p}}{1 - p} - \frac{\mu^{2-p}}{2 - p} \right) \right\}, \quad y > 0,\ p \in (1, 2)
 \]
 where $a(y, \phi, p)$ is a normalization constant that ensures the function integrates to one. The specific form of the Tweedie distribution depends on the value of $p$, which determines the specific type of distribution it represents. The Tweedie family includes five distributionswhich are Normal, Poisson, Gamma, Inverse Gaussian, and the Compound Poisson-Gamma. The behavior of the Tweedie distribution is influenced by the power parameter $p$, which determines the specific member of the exponential dispersion family it represents. Different values of $p$ correspond to different distributions, each suited for particular types of data. Table~\ref{tab:tweedie-family} summarizes the key distributions within the Tweedie family and their typical use cases based on the value of $p$.
 \begin{table}[h]
@@ -123,300 +130,323 @@ where $a(y, \phi, p)$ is a normalization constant that ensures the function inte
 	\end{tabular}
 \end{table}
 \subsection*{Normal Distribution}
-Within the  Tweedie family of distributions, the normal distribution arises when the power parameter $p$ is equal to 0. It is a purely continuous distribution characterized by its mean, ($\mu$) and variance, ($\sigma^2$).It is appropriate for modeling claim severity
-when the data are continuous and symmetrically distributed around a mean. It is useful for scenarios where claim sizes vary but follow a bell-shaped curve, with equal dispersion around the mean. The PDF can be expressed as:
-\[
-	f(x \mid \mu, \sigma^2) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left( -\frac{(x - \mu)^2}{2\sigma^2} \right), \quad -\infty < x < \infty
-\]
-The MGF of a Normal random variable $X \sim \mathcal{N}(\mu, \sigma^2)$ is:
-\[
-M_X(t) = \exp\left( \mu t + \frac{1}{2} \sigma^2 t^2 \right), \quad \text{for all } t \in \mathbb{R}
-\]
+Within the Tweedie family of distributions, the Normal distribution arises when the power parameter $ p $ equal to 0. It is a continuous distribution that is fully characterized by its mean \( \mu \) and variance \( \sigma^2 \), and is commonly used to model claim severity when the data are symmetrically distributed around a central mean. This distribution is especially useful when claim amounts are continuous and approximately follow a bell-shaped curve, reflecting equal variability above and below the mean.
 
-Differentiating the MGF, we obtain:
-\[
-\mathbb{E}[X] = M_X'(0) = \mu, \quad
-\mathbb{E}[X^2] = M_X''(0) = \mu^2 + \sigma^2
-\]
-Therefore, the variance is:
-\[
-\text{Var}(X) = \mathbb{E}[X^2] - (\mathbb{E}[X])^2 = \mu^2 + \sigma^2 - \mu^2 = \sigma^2
-\]
-
-Thus, the mean and variance of the Normal distribution are:
-\[
-\mathbb{E}[X] = \mu, \quad \text{Var}(X) = \sigma^2
-\]
-\subsection*{Gamma Distribution}
-
-The Gamma distribution is a continuous probability distribution commonly used to model positively skewed data, such as claim severity in insurance. It is a two-parameter distribution defined by a shape parameter $\alpha > 0$ and a rate parameter $\lambda > 0$. Within the Tweedie family, the Gamma distribution corresponds to the case when the power parameter $p = 2$. The probability density function (PDF) is given by:
-\[
-	f(y; \lambda, \alpha) = \frac{\lambda^\alpha}{\Gamma(\alpha)} y^{\alpha-1} \exp(-\lambda y), \quad y > 0
-\]
-The mean and variance are obtained using the MGF of the Gamma distribution:
-\[
-M_Y(t) = \left( \frac{\lambda}{\lambda - t} \right)^\alpha, \quad \text{for } t < \lambda
-\]
-Differentiating the MGF:
-\[
-\mathbb{E}[Y] = M_Y'(0) = \frac{\alpha}{\lambda}, \quad
-\mathbb{E}[Y^2] = M_Y''(0) = \frac{\alpha(\alpha + 1)}{\lambda^2}
-\]
-Thus, the variance is:
-\[
-\text{Var}(Y) = \mathbb{E}[Y^2] - \left( \mathbb{E}[Y] \right)^2 = \frac{\alpha(\alpha + 1)}{\lambda^2} - \left( \frac{\alpha}{\lambda} \right)^2 = \frac{\alpha}{\lambda^2}
-\]
-
-Hence, the mean and variance of the Gamma distribution are:
-\[
-\mathbb{E}[Y] = \frac{\alpha}{\lambda}, \quad \text{Var}(Y) = \frac{\alpha}{\lambda^2}
-\]
-\subsection*{Inverse Gaussian Distribution}
-The Inverse Gaussian distribution, also known as the Wald distribution, is a probability distribution over the non-negative real numbers. It is an exponential distribution with a single mode and long tail, used to model non-negative, positively skewed data. Within the Tweedie family, the Inverse Gaussian distribution is special case that arises when the power parameter $ p $ is equal to 3. A random variable $ y $ following an Inverse Gaussian distribution with mean $\mu$ and shape parameter $\lambda$ has its PDF given by:
-\[
-	f(y; \mu, \lambda) = \sqrt{\frac{\lambda}{2\pi y^3}} \exp\left( -\frac{\lambda(y - \mu)^2}{2\mu^2 y} \right), \quad y > 0
-\]
-The MGF of $Y \sim \text{IG}(\mu, \lambda)$ is:
-\[
-M_Y(t) = \exp\left\{ \frac{\lambda}{\mu} \left( 1 - \sqrt{1 - \frac{2\mu^2 t}{\lambda}} \right) \right\}, \quad \text{for } t < \frac{\lambda}{2\mu^2}
-\]
-To derive the first two moments:
-\[
-\mathbb{E}[Y] = M_Y'(0) = \mu
-\]
-\[
-\text{Var}(Y) = M_Y''(0) - (\mathbb{E}[Y])^2 = \frac{\mu^3}{\lambda}
-\]
-Thus, the Inverse Gaussian distribution has:
-\[
-\mathbb{E}[Y] = \mu, \quad \text{Var}(Y) = \frac{\mu^3}{\lambda}
-\]
-\subsection*{Poisson Distribution}
-The Poisson distribution is a discrete probability distribution ideal for modeling count data where each event occurs independently and the mean rate of occurrence is constant. Within the Tweedie family, the Poisson distribution arises when the power parameter $ p $ is equal to 1. It is commonly used in insurance to model claim frequency. A random variable y is said to follow a Poisson distribution if its probability function is
-of the form:
-\[
-	f(y; \mu) = \frac{e^{-\mu} \mu^y}{y!}, \quad y = 0, 1, 2, \dots
-\]
-The MGF of a Poisson-distributed random variable $Y \sim \text{Poisson}(\mu)$ is:
-\[
-M_Y(t) = \mathbb{E}[e^{tY}] = \exp\left( \mu (e^t - 1) \right)
-\]
-
-Differentiating the MGF, we obtain:
-\[
-\mathbb{E}[Y] = M_Y'(0) = \mu, \quad
-\mathbb{E}[Y^2] = M_Y''(0) = \mu^2 + \mu
-\]
-Therefore, the variance is:
-\[
-\text{Var}(Y) = \mathbb{E}[Y^2] - (\mathbb{E}[Y])^2 = \mu^2 + \mu - \mu^2 = \mu
-\]
-Hence, for the Poisson distribution, the mean and variance are equal:
-\[
-\mathbb{E}[Y] = \mu, \quad \text{Var}(Y) = \mu
-\]
-\subsection*{Compound Poisson-Gamma Distribution }
-A Compound Poisson-Gamma distribution is a special case of a compound distribution, where the total sum of random variables is itself random due to a random number of summands. Specifically, let the number of claims \( N \) follow a Poisson distribution with mean \( \lambda \), and let the individual claim amounts \( Z_i \) follow a Gamma distribution with shape parameter \( \alpha \) and rate parameter \( \beta \). Then, the aggregate claim amount is defined as:
-\[
-	Y = \sum_{i=1}^{N} Z_i
-	\label{eq:compound-sum}
-\]
-where the \( Z_i \) are independent and identically distributed, and independent of \( N \). This distribution forms the core of the Tweedie family when the power parameter \( p \in (1, 2) \), making it suitable for modeling insurance data that includes a mass at zero and continuous positive values.
-The PDF of this distribution does not have a simple closed form but is defined through convolution of the Gamma density, weighted by the Poisson probabilities:
-\[
-	f_Y(y) = e^{-\lambda} \sum_{n=1}^{\infty} \frac{\lambda^n}{n!} \cdot \frac{\beta^{n\alpha} y^{n\alpha - 1} e^{-\beta y}}{\Gamma(n\alpha)}, \quad y > 0
-	\label{eq:compound-density}
-\]
-To derive the first two  moments of \( Y \), we apply the laws of total expectation and variance. Given \( N = n \), the sum of \( n \) i.i.d. Gamma random variables is itself a Gamma random variable with shape \( n\alpha \) and rate \( \beta \). The expected value is:
-\[
-	\mathbb{E}[Y] = \mathbb{E}[N] \cdot \mathbb{E}[Z_i] = \lambda \cdot \frac{\alpha}{\beta}
-	\label{eq:compound-mean}
-\]
-The variance is obtained via:
-\[
-	\mathrm{Var}(Y) = \mathbb{E}[N] \cdot \mathrm{Var}(Z_i) + \mathrm{Var}(N) \cdot (\mathbb{E}[Z_i])^2
-\]
-Since for Gamma(\( \alpha, \beta \)), we have:
-\[
-\mathbb{E}[Z_i] = \frac{\alpha}{\beta}, \quad \mathrm{Var}(Z_i) = \frac{\alpha}{\beta^2}
-\]
-and \( \mathbb{E}[N] = \mathrm{Var}(N) = \lambda \), it follows that:
-\[
-	\mathrm{Var}(Y) = \lambda \cdot \frac{\alpha}{\beta^2} + \lambda \cdot \left( \frac{\alpha}{\beta} \right)^2 = \lambda \cdot \left( \frac{\alpha}{\beta^2} + \frac{\alpha^2}{\beta^2} \right)
-	\label{eq:compound-variance}
-\]
-The third and fourth central moments can be derived using the law of total moments, which accounts for both the randomness in the number of terms \( N \) and the distribution of each \( Z_i \).
-
-For the Gamma distribution \( Z_i \sim \text{Gamma}(\alpha, \beta) \), the third and fourth central moments are:
-\[
-\mu_3(Z_i) = \frac{2\alpha}{\beta^3}, \quad
-\mu_4(Z_i) = \frac{3\alpha(2\alpha + 1)}{\beta^4}
-\]
-
-Given that \( Y = \sum_{i=1}^N Z_i \), we derive the third central moment \( \mu_3(Y) \) by:
-\[
-	\mu_3(Y) = \mathbb{E}[N] \cdot \mu_3(Z_i) + 3 \cdot \mathrm{Var}(Z_i) \cdot \mathrm{Var}(N) \cdot \mathbb{E}[Z_i] + \mu_3(N) \cdot \mathbb{E}[Z_i]^3
-\]
-\[
-\mathbb{E}[N] = \lambda, \quad \mathrm{Var}(N) = \lambda, \quad \mu_3(N) = \lambda
-\]
-Substitute:
-\[
-\mu_3(Y) = \lambda \cdot \frac{2\alpha}{\beta^3} + 3 \cdot \frac{\alpha}{\beta^2} \cdot \lambda \cdot \frac{\alpha}{\beta} + \lambda \cdot \left( \frac{\alpha}{\beta} \right)^3 = \lambda \cdot \frac{2\alpha + 3\alpha^2 + \alpha^3}{\beta^3}
-\]
-\[
-	\mu_3(Y) = \lambda \cdot \frac{\alpha(2 + 3\alpha + \alpha^2)}{\beta^3}
-	\label{eq:compound-thirdmoment}
-\]
-
-Similarly, for the fourth moment using the law of total cumulants:
-\[
-	\mu_4(Y) = \lambda \cdot \frac{\alpha(6\alpha^2 + 3\alpha + 1)}{\beta^4}
-	\label{eq:compound-fourthmoment}
-\]
-
-Using the moments above, the skewness \( \gamma_1 \) and excess kurtosis \( \gamma_2 \) are given by:
-
-\[
-	\gamma_1 = \frac{\mu_3(Y)}{\sigma^3} = \frac{ \lambda \cdot \frac{\alpha(2 + 3\alpha + \alpha^2)}{\beta^3} }{ \left[ \lambda \cdot \left( \frac{\alpha}{\beta^2} + \left( \frac{\alpha}{\beta} \right)^2 \right) \right]^{3/2} }
-	\label{eq:compound-skewness}
-\]
-
-\[
-	\gamma_2 = \frac{\mu_4(Y)}{\sigma^4} - 3 = \frac{ \lambda \cdot \frac{\alpha(6\alpha^2 + 3\alpha + 1)}{\beta^4} }{ \left[ \lambda \cdot \left( \frac{\alpha}{\beta^2} + \left( \frac{\alpha}{\beta} \right)^2 \right) \right]^2 } - 3
-	\label{eq:compound-kurtosis}
-\]
-
-These expressions confirm that the distribution is positively skewed and leptokurtic (heavy-tailed), especially when \( \alpha \) is small. The Compound Poisson-Gamma distribution not only captures claim frequency (via the Poisson component) and claim severity (via the Gamma component), but also exhibits realistic distributional features such as asymmetry and fat tails, making it ideal for modeling insurance loss data.
-
-\section{Parameter Estimation for the Tweedie Generalized Linear Model}
-
-Parameter estimation in Generalized Linear Models is commonly performed using the method of Maximum Likelihood Estimation. Assuming the response variable \( Y_i \) follows a distribution from the exponential family, its density is given by equation~\eqref{eq:expfamily2}.
-
-For \( n \) independent observations \( (y_i, \mathbf{x}_i) \), the likelihood function of the data is the product of the individual densities, expressed in equation~\eqref{eq:likelihood}. Taking the natural logarithm of this likelihood yields the log-likelihood function shown in equation~\eqref{eq:loglikelihood}. This log-likelihood depends on the canonical parameters \( \theta_i \), which themselves are functions of the mean \( \mu_i \) through the link function \( g(\mu_i) = \eta_i = \mathbf{x}_i^\top \boldsymbol{\beta} \).
-
-To estimate the regression coefficients \( \boldsymbol{\beta} \), we differentiate the log-likelihood function with respect to each \( \beta_j \), using the chain rule. The full derivative is written as:
+The probability density function of a Normal random variable is given in equation~\eqref{eq:normal_pdf}, where the values of the variable span the entire real line:
 \begin{equation}
-	\frac{\partial \ell}{\partial \beta_j}
-	= \sum_{i=1}^{n} 
+	f(x \mid \mu, \sigma^2) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left( -\frac{(x - \mu)^2}{2\sigma^2} \right), \quad -\infty < x < \infty.
+	\label{eq:normal_pdf}
+\end{equation}
+To derive the theoretical moments of a Normal distribution, we consider the moment-generating function, which is defined in equation~\eqref{eq:normal_mgf}. The MGF for a random variable \( X \sim \mathcal{N}(\mu, \sigma^2) \) is:
+\begin{equation}
+	M_X(t) = \exp\left( \mu t + \frac{1}{2} \sigma^2 t^2 \right), \quad \text{for all } t \in \mathbb{R}.
+	\label{eq:normal_mgf}
+\end{equation}
+Differentiating the MGF with respect to \( t \), and evaluating the first derivative at \( t = 0 \), yields the expected value of \( X \), as shown in equation~\eqref{eq:normal_mean}:
+\begin{equation}
+	\mathbb{E}[X] = M_X'(0) = \mu.
+	\label{eq:normal_mean}
+\end{equation}
+Similarly, the second moment is obtained by taking the second derivative of the MGF and evaluating it at zero, as presented in equation~\eqref{eq:normal_secondmoment}:
+
+\begin{equation}
+	\mathbb{E}[X^2] = M_X''(0) = \mu^2 + \sigma^2.
+	\label{eq:normal_secondmoment}
+\end{equation}
+
+The variance of the Normal distribution is then computed using the identity \( \text{Var}(X) = \mathbb{E}[X^2] - (\mathbb{E}[X])^2 \), which simplifies to \( \sigma^2 \), as shown in equation~\eqref{eq:normal_variance}:
+
+\begin{equation}
+	\text{Var}(X) = \mathbb{E}[X^2] - (\mathbb{E}[X])^2 = \sigma^2.
+	\label{eq:normal_variance}
+\end{equation}
+
+As demonstrated in equations~\eqref{eq:normal_mean} and~\eqref{eq:normal_variance}, the mean and variance of the Normal distribution are \( \mu \) and \( \sigma^2 \), respectively.
+\subsection*{Gamma Distribution}
+The Gamma distribution is a continuous probability distribution that is frequently used to model positively skewed data, such as claim severity in insurance. It is characterized by two parameters: the shape parameter \( \alpha > 0 \) and the rate parameter \( \lambda > 0 \). Within the Tweedie family, the Gamma distribution corresponds to the special case where the power parameter \( p = 2 \). The probability density function of a Gamma-distributed random variable \( Y \) is given in equation~\eqref{eq:gamma_pdf}:
+\begin{equation}
+	f(y; \lambda, \alpha) = \frac{\lambda^\alpha}{\Gamma(\alpha)} y^{\alpha-1} \exp(-\lambda y), \quad y > 0.
+	\label{eq:gamma_pdf}
+\end{equation}
+To derive the mean and variance of the Gamma distribution, we first consider its moment-generating function (MGF), shown in equation~\eqref{eq:gamma_mgf}:
+\begin{equation}
+	M_Y(t) = \left( \frac{\lambda}{\lambda - t} \right)^\alpha, \quad \text{for } t < \lambda.
+	\label{eq:gamma_mgf}
+\end{equation}
+The expected value of \( Y \) is obtained by taking the first derivative of the MGF and evaluating it at \( t = 0 \), as expressed in equation~\eqref{eq:gamma_mean}:
+\begin{equation}
+	\mathbb{E}[Y] = M_Y'(0) = \frac{\alpha}{\lambda}.
+	\label{eq:gamma_mean}
+\end{equation}
+Similarly, the second moment is derived by evaluating the second derivative of the MGF at \( t = 0 \), as shown in equation~\eqref{eq:gamma_secondmoment}:
+\begin{equation}
+	\mathbb{E}[Y^2] = M_Y''(0) = \frac{\alpha(\alpha + 1)}{\lambda^2}.
+	\label{eq:gamma_secondmoment}
+\end{equation}
+Using the identity \( \text{Var}(Y) = \mathbb{E}[Y^2] - (\mathbb{E}[Y])^2 \), the variance of \( Y \) is calculated in equation~\eqref{eq:gamma_variance}:
+\begin{equation}
+	\text{Var}(Y) = \frac{\alpha(\alpha + 1)}{\lambda^2} - \left( \frac{\alpha}{\lambda} \right)^2 = \frac{\alpha}{\lambda^2}.
+	\label{eq:gamma_variance}
+\end{equation}
+Thus, as indicated in equations~\eqref{eq:gamma_mean} and~\eqref{eq:gamma_variance}, the Gamma distribution has a mean of \( \alpha / \lambda \) and a variance of \( \alpha / \lambda^2 \).
+
+\subsection*{Inverse Gaussian Distribution}
+The Inverse Gaussian distribution, also known as the Wald distribution, is a continuous probability distribution defined on the positive real line. It is used to model non-negative, positively skewed data, particularly when the data exhibit a single mode and a long right tail. Within the Tweedie family, the Inverse Gaussian distribution arises when the power parameter \( p = 3 \), making it a special case of the compound exponential dispersion models. A random variable \( Y \) that follows an Inverse Gaussian distribution with mean \( \mu \) and shape parameter \( \lambda \) has the PDF shown in equation~\eqref{eq:ig_pdf}:
+\begin{equation}
+	f(y; \mu, \lambda) = \sqrt{\frac{\lambda}{2\pi y^3}} \exp\left( -\frac{\lambda(y - \mu)^2}{2\mu^2 y} \right), \quad y > 0.
+	\label{eq:ig_pdf}
+\end{equation}
+The MGF for \( Y \sim \text{IG}(\mu, \lambda) \) is provided in equation~\eqref{eq:ig_mgf}, and it is defined as follows :
+\begin{equation}
+	M_Y(t) = \exp\left\{ \frac{\lambda}{\mu} \left( 1 - \sqrt{1 - \frac{2\mu^2 t}{\lambda}} \right) \right\}, \quad \text{for } t < \frac{\lambda}{2\mu^2}
+	\label{eq:ig_mgf}
+\end{equation}
+The mean of Inverse Gaussian distribution is derived by differentiating the MGF and evaluating at \( t = 0 \), yielding:
+\begin{equation}
+	\mathbb{E}[Y] = M_Y'(0) = \mu.
+	\label{eq:ig_mean}
+\end{equation}
+To find the variance, we apply the second derivative of the MGF and subtract the square of the mean, as shown in equation~\eqref{eq:ig_variance}:
+\begin{equation}
+	\text{Var}(Y) = M_Y''(0) - (\mathbb{E}[Y])^2 = \frac{\mu^3}{\lambda}.
+	\label{eq:ig_variance}
+\end{equation}
+
+As demonstrated in equations~\eqref{eq:ig_mean} and~\eqref{eq:ig_variance}, the Inverse Gaussian distribution has a mean of \( \mu \) and a variance of \( \mu^3 / \lambda \).
+\subsection*{Poisson Distribution}
+The Poisson distribution is a discrete probability distribution used to model the number of events occurring within a fixed interval of time or space, under the assumption that the events occur independently and at a constant average rate. Within the Tweedie family, the Poisson distribution corresponds to the special case where the power parameter \( p = 1 \). It is widely applied in insurance analytics to model claim frequency. A random variable \( y \) is said to follow a Poisson distribution with mean \( \mu \) if its PMF is given by equation~\eqref{eq:poisson_pmf}:
+\begin{equation}
+	f(y; \mu) = \frac{e^{-\mu} \mu^y}{y!}, \quad y = 0, 1, 2, \dots
+	\label{eq:poisson_pmf}
+\end{equation}
+The MGF of a Poisson-distributed random variable \( Y \sim \text{Poisson}(\mu) \) is provided in equation~\eqref{eq:poisson_mgf}:
+\begin{equation}
+	M_Y(t) = \mathbb{E}[e^{tY}] = \exp\left( \mu (e^t - 1) \right).
+	\label{eq:poisson_mgf}
+\end{equation}
+Differentiating the MGF in equation~\eqref{eq:poisson_mgf} yields the first and second moments. The expected value of \( Y \) is obtained from the first derivative, as shown in equation~\eqref{eq:poisson_mean}:
+\begin{equation}
+	\mathbb{E}[Y] = M_Y'(0) = \mu.
+	\label{eq:poisson_mean}
+\end{equation}
+The second moment is calculated by evaluating the second derivative of the MGF at zero:
+\begin{equation}
+	\mathbb{E}[Y^2] = M_Y''(0) = \mu^2 + \mu.
+	\label{eq:poisson_secondmoment}
+\end{equation}
+Using the identity \( \text{Var}(Y) = \mathbb{E}[Y^2] - (\mathbb{E}[Y])^2 \), the variance is derived in equation~\eqref{eq:poisson_variance}:
+\begin{equation}
+	\text{Var}(Y) = \mu^2 + \mu - \mu^2 = \mu.
+	\label{eq:poisson_variance}
+\end{equation}
+As shown in Equations~\eqref{eq:poisson_mean} and~\eqref{eq:poisson_variance}, the mean and variance of the Poisson distribution are both equal to \( \mu \).
+
+\subsection*{Compound Poisson-Gamma Distribution}
+The Compound Poisson-Gamma distribution is a special case of a compound distribution in which the total sum of random variables is itself random due to the stochastic number of summands. In the insurance context, this structure allows modeling the total claim amount \( Y \) by assuming that the number of claims \( N \) follows a Poisson distribution with mean \( \lambda \), while the individual claim amounts \( Z_i \) follow a Gamma distribution with shape parameter \( \alpha \) and rate parameter \( \beta \). The aggregate claim amount is then defined as the sum of the \( N \) individual claims, as expressed in equation~\eqref{eq:compound_sum}:
+\begin{equation}
+	Y = \sum_{i=1}^{N} Z_i,
+	\label{eq:compound_sum}
+\end{equation}
+where the \( Z_i \) are independent and identically distributed and are also independent of \( N \). This distribution corresponds to the Tweedie distribution when the power parameter \( p \in (1, 2) \), making it suitable for modeling insurance data with a point mass at zero and a continuous positive component.
+
+Although the probability density function (PDF) does not have a simple closed form, it can be represented as a convolution of Gamma densities weighted by Poisson probabilities, as shown in equation~\eqref{eq:compound_density}:
+\begin{equation}
+	f_Y(y) = e^{-\lambda} \sum_{n=1}^{\infty} \frac{\lambda^n}{n!} \cdot \frac{\beta^{n\alpha} y^{n\alpha - 1} e^{-\beta y}}{\Gamma(n\alpha)}, \quad y > 0.
+	\label{eq:compound_density}
+\end{equation}
+To derive the first two moments of \( Y \), we apply the laws of total expectation and variance. Since the sum of \( n \) i.i.d. Gamma random variables is itself Gamma-distributed with shape \( n\alpha \) and rate \( \beta \), the expected value of \( Y \) is given by equation~\eqref{eq:compound_mean}:
+\begin{equation}
+	\mathbb{E}[Y] = \mathbb{E}[N] \cdot \mathbb{E}[Z_i] = \lambda \cdot \frac{\alpha}{\beta}.
+	\label{eq:compound_mean}
+\end{equation}
+The variance is obtained using the law of total variance, as shown in equation~\eqref{eq:compound_variance}:
+\begin{equation}
+	\text{Var}(Y) = \lambda \cdot \frac{\alpha}{\beta^2} + \lambda \cdot \left( \frac{\alpha}{\beta} \right)^2 = \lambda \cdot \left( \frac{\alpha}{\beta^2} + \frac{\alpha^2}{\beta^2} \right).
+	\label{eq:compound_variance}
+\end{equation}
+For the third and fourth central moments, we use the laws of total moments. Given that \( Z_i \sim \text{Gamma}(\alpha, \beta) \), the third and fourth central moments are:
+\begin{equation}
+	\mu_3(Z_i) = \frac{2\alpha}{\beta^3}, \quad
+	\mu_4(Z_i) = \frac{3\alpha(2\alpha + 1)}{\beta^4}.
+	\label{eq:compound_moments_z}
+\end{equation}
+Using these, the third central moment of \( Y \) is derived in equation~\eqref{eq:compound_thirdmoment}:
+\begin{equation}
+	\mu_3(Y) = \lambda \cdot \frac{2\alpha}{\beta^3} + 3 \cdot \frac{\alpha}{\beta^2} \cdot \lambda \cdot \frac{\alpha}{\beta} + \lambda \cdot \left( \frac{\alpha}{\beta} \right)^3 = \lambda \cdot \frac{\alpha(2 + 3\alpha + \alpha^2)}{\beta^3}.
+	\label{eq:compound_thirdmoment}
+\end{equation}
+Similarly, the fourth central moment is given by:
+\begin{equation}
+	\mu_4(Y) = \lambda \cdot \frac{\alpha(6\alpha^2 + 3\alpha + 1)}{\beta^4}.
+	\label{eq:compound_fourthmoment}
+\end{equation}
+The skewness \( \gamma_1 \) and excess kurtosis \( \gamma_2 \) of \( Y \) can be expressed using these moments. The skewness is given by equation~\eqref{eq:compound_skewness} and the excess kurtosis is given by equation~\eqref{eq:compound_kurtosis};
+\begin{equation}
+	\gamma_1 = \frac{\mu_3(Y)}{\sigma^3} = \frac{ \lambda \cdot \frac{\alpha(2 + 3\alpha + \alpha^2)}{\beta^3} }{ \left[ \lambda \cdot \left( \frac{\alpha}{\beta^2} + \left( \frac{\alpha}{\beta} \right)^2 \right) \right]^{3/2} },
+	\label{eq:compound_skewness}
+\end{equation}
+
+\begin{equation}
+	\gamma_2 = \frac{\mu_4(Y)}{\sigma^4} - 3 = \frac{ \lambda \cdot \frac{\alpha(6\alpha^2 + 3\alpha + 1)}{\beta^4} }{ \left[ \lambda \cdot \left( \frac{\alpha}{\beta^2} + \left( \frac{\alpha}{\beta} \right)^2 \right) \right]^2 } - 3.
+	\label{eq:compound_kurtosis}
+\end{equation}
+As illustrated by equations~\eqref{eq:compound_skewness} and~\eqref{eq:compound_kurtosis}, the Compound Poisson-Gamma distribution exhibits positive skewness and excess kurtosis, especially when the shape parameter \( \alpha \) is small. These properties make it particularly suitable for modeling insurance loss data, as it captures both the frequency of claims through the Poisson component and the severity of claims through the Gamma component, while also accommodating heavy tails and a mass at zero.
+\section{Parameter estimation of Tweedie Generalized linear model}
+Parameter estimation in Generalized linear models, including the Tweedie GLM, is typically performed using the method of Maximum Likelihood Estimation. Assuming that the response variable \( Y_i \) follows a distribution from the exponential family, its probability density (or mass) function can be written in the general form:
+\begin{equation}
+	f(y_i; \theta_i, \phi) = \exp\left( \frac{y_i \theta_i - b(\theta_i)}{a(\phi)} + c(y_i, \phi) \right),
+	\label{eq:expfamily2}
+\end{equation}
+where \( \theta_i \) is the canonical parameter, \( \phi \) is the dispersion parameter, and the functions \( a(\cdot), b(\cdot), \) and \( c(\cdot) \) depend on the specific distribution. For \( n \) independent observations \( (y_i, \mathbf{x}_i) \), the likelihood function of the data is the product of the individual densities:
+\begin{equation}
+	L(\boldsymbol{\beta}, \phi) = \prod_{i=1}^{n} f(y_i; \theta_i, \phi),
+	\label{eq:likelihood}
+\end{equation}
+Taking the natural logarithm of the likelihood gives the log-likelihood function:
+\begin{equation}
+	\ell(\boldsymbol{\beta}, \phi) = \sum_{i=1}^{n} \left( \frac{y_i \theta_i - b(\theta_i)}{a(\phi)} + c(y_i, \phi) \right).
+	\label{eq:loglikelihood}
+\end{equation}
+The canonical parameter \( \theta_i \) is a function of the mean \( \mu_i \), which is linked to the linear predictor via the link function: \( g(\mu_i) = \eta_i = \mathbf{x}_i^\top \boldsymbol{\beta} \). To estimate the regression coefficients \( \boldsymbol{\beta} \), we differentiate the log-likelihood function with respect to each \( \beta_j \), applying the chain rule. The resulting derivative is expressed in equation~\eqref{eq:chainrule}:
+\begin{equation}
+	\frac{\partial \ell}{\partial \beta_j} = \sum_{i=1}^{n} 
 	\left( 
 	\frac{\partial \ell}{\partial \theta_i} 
 	\cdot \frac{d \theta_i}{d \mu_i} 
 	\cdot \frac{d \mu_i}{d \eta_i} 
 	\cdot \frac{d \eta_i}{d \beta_j} 
-	\right)
+	\right),
 	\label{eq:chainrule}
 \end{equation}
-
-Each component in equation~\eqref{eq:chainrule} can be derived as follows:
-From the form of the log-likelihood in equation~\eqref{eq:loglikelihood}, the partial derivative with respect to \( \theta_i \) is
+Each of the partial derivatives in equation~\eqref{eq:chainrule} can be calculated as follows. First, from equation~\eqref{eq:loglikelihood}, the partial derivative with respect to \( \theta_i \) is:
 \begin{equation}
-	\frac{\partial \ell}{\partial \theta_i} = \frac{y_i - b'(\theta_i)}{a(\phi)} = \frac{y_i - \mu_i}{a(\phi)}
+	\frac{\partial \ell}{\partial \theta_i} = \frac{y_i - b'(\theta_i)}{a(\phi)} = \frac{y_i - \mu_i}{a(\phi)},
 	\label{eq:partial_theta}
 \end{equation}
-since \( b'(\theta_i) = \mu_i \).
- The derivative of the canonical parameter with respect to the mean is
+since \( b'(\theta_i) = \mu_i \). The derivative of the canonical parameter with respect to the mean is:
 \begin{equation}
-	\frac{d \theta_i}{d \mu_i} = \frac{1}{b''(\theta_i)}
+	\frac{d \theta_i}{d \mu_i} = \frac{1}{b''(\theta_i)},
 	\label{eq:theta_mu}
 \end{equation}
-The derivative of the mean with respect to the linear predictor \( \eta_i \) is given by the inverse of the derivative of the link function:
+and the derivative of the mean with respect to the linear predictor is:
 \begin{equation}
-	\frac{d \mu_i}{d \eta_i} = \frac{1}{g'(\mu_i)}
+	\frac{d \mu_i}{d \eta_i} = \frac{1}{g'(\mu_i)}.
 	\label{eq:mu_eta}
 \end{equation}
-Finally, the derivative of the linear predictor with respect to the parameter \( \beta_j \) is simply the \( j \)-th covariate:
+Finally, the derivative of the linear predictor with respect to the coefficient \( \beta_j \) is:
 \begin{equation}
-	\frac{d \eta_i}{d \beta_j} = x_{ij}
+	\frac{d \eta_i}{d \beta_j} = x_{ij}.
 	\label{eq:eta_beta}
 \end{equation}
-
-Substituting equations~\eqref{eq:partial_theta} through \eqref{eq:eta_beta} into equation~\eqref{eq:chainrule} gives the score function:
+Substituting equations~\eqref{eq:partial_theta} to~\eqref{eq:eta_beta} into equation~\eqref{eq:chainrule} yields the score function:
 \begin{equation}
 	\frac{\partial \ell(\boldsymbol{\beta}, \phi)}{\partial \beta_j} 
 	= \sum_{i=1}^{n} 
-	\frac{(y_i - \mu_i) x_{ij}}{a(\phi) \cdot b''(\theta_i) \cdot g'(\mu_i)}
+	\frac{(y_i - \mu_i) x_{ij}}{a(\phi) \cdot b''(\theta_i) \cdot g'(\mu_i)}.
 	\label{eq:score}
 \end{equation}
-
-Equation~\eqref{eq:score}, known as the score function, generally does not have a closed-form solution for \( \boldsymbol{\beta} \). As a result, Newton-Raphson method is employed to obtain the maximum likelihood estimates. It updates the parameter estimates iteratively:
-\[
-	\boldsymbol{\beta}^{(k+1)} = \boldsymbol{\beta}^{(k)} - \mathbf{H}^{-1} \mathbf{U}
+In general, equation~\eqref{eq:score} does not lead to a closed-form solution for \( \boldsymbol{\beta} \), so iterative numerical methods are used. One widely used approach is the Newton-Raphson method, which updates parameter estimates by moving in the direction of the score function, scaled by the inverse of the observed information (Hessian matrix):
+\begin{equation}
+	\boldsymbol{\beta}^{(k+1)} = \boldsymbol{\beta}^{(k)} - \mathbf{H}^{-1} \mathbf{U},
 	\label{eq:newton_raphson}
-\]
-where \( \mathbf{U} \) is the score vector (first derivative of the log-likelihood, as shown in Equation~\eqref{eq:score}), and \( \mathbf{H} \) is the Hessian matrix containing the second derivatives with respect to \( \boldsymbol{\beta} \).
-\section{Assessing the Model Adequacy}
-To check the adequacy of the fitted models, this study will employ two statistical tests: the Chi-square goodness-of-fit test and the Wald test. These tests assess how well the model explains the observed data by measuring the variation between the predicted and actual values.
-\subsection{Chi-Squared Goodness-of-Fit Test}
-The chi-square goodness of fit test assesses how closely the observed data align with the fitted model. It serves as a statistical hypothesis test to ascertain if a variable conforms to a specified distribution. The hypotheses are:
-\[
+\end{equation}
+where \( \mathbf{U} \) is the score vector (first derivative of the log-likelihood with respect to \( \boldsymbol{\beta} \)), and \( \mathbf{H} \) is the Hessian matrix of second derivatives. This iterative process continues until convergence, yielding the maximum likelihood estimates for the regression coefficients in the Tweedie GLM.
+\section{Assessing the adequacy of Tweedie Generalized linear model}
+To evaluate the adequacy of the fitted Tweedie Generalized linear model, this study employs two statistical procedures: the deviance statistic and the Wald test. These methods assess different aspects of model performance. 
+\subsection{Deviance Statistic}
+The deviance statistic is a likelihood-based measure used to assess the overall fit of a generalized linear model. In the context of the Tweedie GLM, deviance compares how well the fitted model explains the data relative to a simpler model with no predictors (the null model).
+The hypotheses are:
+\begin{equation}
 	\begin{aligned}
-		H_0 &: \text{Claims data follows a particular distribution in the Tweedie family.} \\
-		H_1 &: \text{Claims data does not follow the particular distribution in the Tweedie family.}
+		H_0 &: \text{The Tweedie model fits the claims data adequately} \\
+		H_1 &: \text{The Tweedie model does not fit the claims data adequately}
 	\end{aligned}
-\]
-
-
-The test statistic is calculated as:
+\end{equation}
+The residual deviance is calculated as:
 \[
-	\chi^2_{(n-1)} \approx \sum_{i=1}^{n} \frac{(O_i - E_i)^2}{E_i}
+D(\hat{\boldsymbol{\beta}}) = -2 \sum_{i=1}^{n} (y_i \eta_i - b(\eta_i)),
 \]
 
-where $O_i$ represents the observed values, and $E_i$ represents the expected values. Under $ H_0 $, the calculated test statistic approximately follows a $\chi^2$ distribution with $n-1$ degrees of freedom, denoted as $\chi^2_{(n-1)}$. If the calculated Chi-Squared statistic exceeds the critical value at a predetermined significance level, there is substantial evidence to reject the null hypothesis. This indicates a significant deviation between observed and expected values, suggesting that the model does not adequately fit the data.
+where \( y_i \) is the observed response, \( \eta_i = \mathbf{x}_i^\top \hat{\boldsymbol{\beta}} \) is the predicted value on the link scale, and \( b(\eta_i) \) is the cumulant function of the exponential family distribution.
+
+The residual deviance is then compared to the null deviance, which is calculated from a model with only the intercept term. A substantial reduction in deviance indicates that the fitted model provides a better explanation of the variability in the claims data. If the residual deviance is much larger than the null deviance, this suggests poor model fit and provides evidence against the null hypothesis. This test helps determine whether the predictors included in the model significantly improve its ability to explain the response variable.
 \subsection{Wald Test}
 The Wald test is a hypothesis test conducted on parameters obtained through maximum likelihood estimation, aiming to determine if the true input parameters possess the same likelihood as the estimated parameters.
 The hypotheses are:
 
-\[
+\begin{equation}
 	\begin{aligned}
 		H_0 &: \beta_i = 0 \\
 		H_1 &: \beta_i \neq 0
 	\end{aligned}
-\]
+\end{equation}
 
 The Wald test statistic is:
 \[
-	W_T = \frac{(\hat{\beta_i})^2}{var(\beta_i)}
+W_T = \frac{(\hat{\beta_i})^2}{var(\beta_i)}
 \]
 where $\hat{\beta_i}$ represents the maximum likelihood estimator. Under $ H_0 $, the calculated test statistic approximately follows a $\chi^2_{(1)}$. distribution. If the calculated test statistic exceeds the critical value at a predetermined significance level, there is sufficient evidence to reject the null hypothesis; otherwise, it is not rejected. If the null hypothesis is not rejected, it implies that removing the variable $\beta_i$ will not significantly impact the model’s fit.
-
-
-
-\section{Model Selection Criterion}
-This section discusses the process of selecting the most appropriate probability distribution for modeling the response variable aggregate insurance claim amounts. The selection process is guided by information criteria such as the Akaike Information Criterion and Bayesian Information Criterion.
+\section{Model Selection within the Tweedie Generalized linear model framework}
+This section outlines the approach used to select the most appropriate distributional assumption within the Tweedie Generalized linear model framework for modeling aggregate insurance claim amounts. While the overall modeling framework is based on the Tweedie Generalized linear model, different members of the Tweedie family, including the Normal, Gamma, Inverse Gaussian, and Compound Poisson-Gamma distributions  can be specified depending on the value of the power parameter \( p \). To identify the distribution that best fits the data, model selection criteria such as the Akaike Information Criterion and the Bayesian Information Criterion are employed.
 
 \subsection{Akaike Information Criterion}
 The Akaike Information Criterion is a commonly used metric for model selection, particularly when comparing multiple models fitted to the same dataset. It balances model goodness-of-fit with model complexity, penalizing models with more parameters to avoid overfitting. The AIC is defined as:
-\[
+\begin{equation}
 	AIC = 2k - 2 \log(\hat{L})
-\]
+\end{equation}
 where $k$ is the number of parameters in the model, and $\hat{L}$ is the maximized value of the likelihood function for the model. Lower AIC values indicate a better model fit.
 \subsection{Bayesian Information Criterion}
 The Bayesian Information Criterion is another widely used criterion for model selection. While similar to AIC, BIC introduces a stronger penalty for model complexity based on sample size. It is calculated as:
-\[
+\begin{equation}
 	BIC = -2 \log(\hat{L}) + k \log(n)
-\]
+\end{equation}
 where $\hat{L}$ is the maximized value of the likelihood function for the model, $k$ is the number of parameters in the model, and $n$ is the sample size, which represents the number of observations in the data.
-\section{Predicting Aggregate Claims Using the Selected Model}
-The goal of this modeling task is to estimate the expected total claim cost per policyholder, denoted by \( Y_i \), based on available features such as policyholder demographics, driving behavior, and telematics data. The response variable \( Y_i \), representing the aggregate claim amount for the \( i \)-th policyholder, can be modeled as a function of predictor variables \( \mathbf{X}_i = (x_{i1}, x_{i2}, \dots, x_{ip}) \). Using the log-link function commonly applied in Tweedie models, the conditional expectation of the claim amount is expressed as:
+\section{Prediction of Aggregate Claims using Tweedie Generalized linear model}
+The goal of this modeling task is to estimate the expected total claim cost per policyholder, denoted by \( Y_i \), based on features such as policyholder demographics, driving behavior, and telematics data. Let \( Y_i \) denote the aggregate claim amount for the \( i \)-th policyholder, and let \( \mathbf{X}_i = (x_{i1}, x_{i2}, \dots, x_{ip}) \) represent the vector of explanatory variables.
+
+In the Tweedie GLM framework, the model assumes that the conditional mean of \( Y_i \) is related to the predictors via a linear predictor and a link function. Specifically, the model is defined as:
 
 \begin{equation}
-	\mathbb{E}(Y_i \mid \mathbf{X}_i) = \hat{\mu}_i = \exp(\hat{\beta}_0 + \hat{\beta}_1 x_{i1} + \hat{\beta}_2 x_{i2} + \cdots + \hat{\beta}_p x_{ip})
+	g(\mu_i) = \eta_i = \mathbf{X}_i^\top \boldsymbol{\beta} = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip},
+	\label{eq:linear_predictor}
+\end{equation}
+
+where \( \mu_i = \mathbb{E}[Y_i \mid \mathbf{X}_i] \), \( g(\cdot) \) is the link function, and \( \boldsymbol{\beta} \) is the vector of regression coefficients.
+
+For the Tweedie model, the canonical link function is the logarithmic link:
+
+\begin{equation}
+	g(\mu_i) = \log(\mu_i).
+	\label{eq:log_link}
+\end{equation}
+
+Substituting Equation~\eqref{eq:log_link} into Equation~\eqref{eq:linear_predictor}, we obtain:
+
+\begin{equation}
+	\log(\mu_i) = \mathbf{X}_i^\top \boldsymbol{\beta}.
+\end{equation}
+
+Solving for \( \mu_i \), the predicted mean claim amount for policyholder \( i \) is given by:
+
+\begin{equation}
+	\mathbb{E}[Y_i \mid \mathbf{X}_i] = \hat{\mu}_i = \exp(\hat{\beta}_0 + \hat{\beta}_1 x_{i1} + \hat{\beta}_2 x_{i2} + \cdots + \hat{\beta}_p x_{ip}).
 	\label{eq:prediction_equation}
 \end{equation}
 
-In equation~\eqref{eq:prediction_equation}, \( \hat{\mu}_i \) denotes the predicted aggregate claim cost for policyholder \( i \), and \( \hat{\beta}_0, \hat{\beta}_1, \dots, \hat{\beta}_p \) are the estimated model parameters. These coefficients will be obtained through maximum likelihood estimation based on the training dataset. The final fitted model will provide individualized predictions of expected claim costs.
+In Equation~\eqref{eq:prediction_equation}, \( \hat{\mu}_i \) denotes the expected aggregate claims for policyholder \( i \), and the coefficients \( \hat{\beta}_j \) are estimated using MLE from the training dataset. This prediction allows the model to generate individualized estimates of claim cost based on each policyholder’s attributes.
 
- 
-\section{Evaluating the Predictive Accuracy of Aggregate Claim Estimates}
-To evaluate the performance of the fitted TGLM, this section examines how accurately the model predicts the aggregate claim amount for each policyholder. To quantify predictive accuracy, standard evaluation metrics such as the Mean Squared Error and Mean Absolute Error are employed. These metrics measure the deviation between the observed and predicted aggregate claims, offering insight into the model’s effectiveness in practical applications.
- 
-\subsection{Mean Square Error}
-The Mean Squared Error quantifies the degree of inaccuracies in statistical models by evaluating the average of the squared differences between observed and predicted values. It is alternatively referred to as the mean squared deviation. Ideally, the observed and predicted values should exhibit a high degree of proximity to each other. Mathematically, the MSE is expressed as follows:
+
+\section{Predictive Accuracy of Aggregate Claim Estimates}
+This section assesses how accurately the fitted Tweedie Generalized linear model predicts the aggregate claim amount for each policyholder. Two widely used evaluation metrics are employed: the Mean Squared Error and the Mean Tweedie Deviance. Mean Squared Error quantifies the average squared differences between observed and predicted values, while the Tweedie deviance incorporates the distributional assumptions of the Generalized linear models, providing a likelihood-based measure of predictive performance.
+
+
+\subsection{Mean Squared Error}
+The Mean Squared Error quantifies the degree of inaccuracy in statistical models by evaluating the average of the squared differences between observed and predicted values. Mathematically, it is expressed as:
 \[
-MSE = \frac{1}{n} \sum_{i=1}^{n} (Y_i - \hat{Y_i})^2
+\text{MSE} = \frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y}_i)^2
 \]
-The MSE measures how close the regression line is to a set of data points. A high MSE means that data points are spread out widely from their average, while a low MSE means that the data points are closely clustered around the average. A lower MSE is preferred because it signifies that our predictions are more accurate compared to a situation with a higher MSE. In the context of auto insurance claim frequency prediction, a lower MSE indicates that the model's predictions of the number of claims are closer to the actual observed claim frequencies, thus demonstrating better predictive accuracy.
+where $y_i$ denotes the actual aggregate claim amount for observation $i$, $\hat{y}_i$ is the corresponding predicted value from the model, and $n$ is the total number of observations. A lower MSE indicates that the predicted values are, on average, closer to the actual observed values, reflecting higher predictive accuracy. Because squaring emphasizes larger errors, MSE is particularly sensitive to large deviations.
+
 \subsection{Mean Tweedie Deviance}
 The Mean Tweedie Deviance is a likelihood-based metric that measures the discrepancy between observed values and model predictions under the Tweedie distributional assumption. Unlike MSE, which simply quantifies squared errors, the Tweedie deviance is rooted in the model's probabilistic structure and is particularly suited to insurance data that are zero-inflated and right-skewed. The general form of the Tweedie deviance for a single observation is:
 \[

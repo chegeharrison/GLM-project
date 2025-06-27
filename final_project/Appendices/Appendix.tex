@@ -27,6 +27,8 @@ library(broom)       # for model tidying
 library(purrr)       # for mapping
 library(aod)         # for Wald test
 library(numDeriv)    # for derivatives in Wald test
+library(gridExtra)
+library(tweedie)
 #Read the aggregated data set####
 data <- read_csv("/home/harrry/Documents/project/data/telematics_data.csv")
 summary(data)

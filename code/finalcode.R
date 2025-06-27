@@ -1,12 +1,16 @@
 # Load essential libraries
-library(tidyverse)   # data manipulation and visualization
-library(cplm)        # Compound Poisson Gamma GLM
-library(rsample)     # train-test split
-library(xtable)      # for LaTeX export
-library(broom)       # for model tidying
-library(purrr)       # for mapping
-library(aod)         # for Wald test
-library(numDeriv)    # for derivatives in Wald test
+library(tidyverse)
+library(aod)
+library(tweedie)
+library(statmod)
+library(ggplot2)
+library(cplm)
+library(zoo)
+library(readr)
+library(performance)  # for model diagnostics
+library(mgcv)         # used by tweedie for fitting
+library(rsample)
+library(gridExtra)
 
 #Read the aggregated data set####
 data <- read_csv("/home/harrry/Documents/project/data/telematics_data.csv")
@@ -377,8 +381,6 @@ print(mean_deviance)
 
 
 
-
-
-
+summary(cpglm_model)$logLik
 
 
