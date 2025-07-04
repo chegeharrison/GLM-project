@@ -1,15 +1,28 @@
-# Load essential libraries
-library(tidyverse)   # data manipulation and visualization
-library(cplm)        # Compound Poisson Gamma GLM
-library(rsample)     # train-test split
-library(xtable)      # for LaTeX export
-library(broom)       # for model tidying
-library(purrr)       # for mapping
-library(aod)         # for Wald test
-library(numDeriv)    # for derivatives in Wald test
+#Load libraries####
+library(tidyverse)
+library(aod)
+library(tweedie)
+library(statmod)
+library(ggplot2)
+library(cplm)
+library(zoo)
+library(readr)
+library(performance)  # for model diagnostics
+library(mgcv)         # used by tweedie for fitting
+library(rsample)
+library(gridExtra)
+library(xtable)
+library(dplyr)
+library(knitr)
+library(stats)
+# Load additional libraries if needed
+library(corrplot)
+library(naniar)     # For missing data visualization
+library(ggthemes)   # Optional for nicer themes
+library(broom)
 
 #Read the aggregated data set####
-data <- read_csv("/home/harrry/Documents/project/data/telematics_data.csv")
+data <- read_csv("/home/harrry/Documents/project/data/aggregated_telematics_24vars.csv")
 summary(data)
 
 
@@ -77,25 +90,22 @@ grid.arrange(p1, p2, p3, ncol = 3)
 
 #Data Summary####
 # Create claim frequency groups
-table_summary <- data %>%
+table_frequecy <- data %>%
   mutate(claim_group = cut(
     NB_Claim,
-    breaks = c(-1, 0, 1, 2, 3, Inf),
-    labels = c("0", "1", "2", "3", "4+")
+    breaks = c(-1, 0, 1, 2, 3),
+    labels = c("0", "1", "2", "3")
   )) %>%
   group_by(claim_group) %>%
   summarise(
-    `Number of Policyholders` = n(),
-    `Percentage (%)` = round(n() / nrow(data) * 100, 2),
-    `Mean Claim Severity` = round(mean(AMT_Claim[AMT_Claim > 0], na.rm = TRUE), 2)
+    `Number of Policyholders` = n()
+  ) %>%
+  mutate(
+    `Percentage (%)` = round((`Number of Policyholders` / sum(`Number of Policyholders`)) * 100, 2)
   )
 
-# Fix 0s: For group "0", mean severity should be 0
-table_summary <- table_summary %>%
-  mutate(`Mean Claim Severity` = ifelse(claim_group == "0", 0, `Mean Claim Severity`))
-
-# View the final table
-print(table_summary)
+# View result
+print(table_frequecy)
 
 # Create claim Amount groups
 # Filter to positive claims only
@@ -117,25 +127,25 @@ table_amount <- data.frame(
 # View result
 print(table_amount)
 
-# Create a new variable for claim severity per policyholder
-positive_claims <- positive_claims %>%
-  mutate(Claim_Severity = AMT_Claim)
-
-# Group by number of claims (frequency) and compute mean severity
-severity_by_frequency <- positive_claims %>%
-  group_by(NB_Claim) %>%
-  summarise(
-    Count = n(),
-    Mean_Severity = mean(Claim_Severity),
-    Median_Severity = median(Claim_Severity),
-    SD_Severity = sd(Claim_Severity)
-  ) %>%
-  arrange(NB_Claim)
-# Print the table
-print(severity_by_frequency)
-
 # Filter for positive total claims only (if needed)
 positive_total_claims <- data %>% filter(Total_Claim > 0)
+
+# Create summary statistics table for Total_Claim
+summary_total_claim <- data.frame(
+  Statistic = c("Min", "1st Quartile", "Median", "Mean", "3rd Quartile", "Max"),
+  `Total Claim Amount (USD)` = round(c(
+    min(positive_total_claims$Total_Claim, na.rm = TRUE),
+    quantile(positive_total_claims$Total_Claim, 0.25, na.rm = TRUE),
+    median(positive_total_claims$Total_Claim, na.rm = TRUE),
+    mean(positive_total_claims$Total_Claim, na.rm = TRUE),
+    quantile(positive_total_claims$Total_Claim, 0.75, na.rm = TRUE),
+    max(positive_total_claims$Total_Claim, na.rm = TRUE)
+  ), 2)
+)
+
+# View the result
+print(summary_total_claim)
+
 #Data Split####
 data_split <- initial_split(positive_claims, strata = "Total_Claim", prop = 0.8)
 data_train <- training(data_split)
@@ -155,81 +165,86 @@ models <- list(
 )
 
 ### Parameter estimations
-# Tidy summaries for models compatible with broom
-tidy_summaries <- map(names(models), function(name) {
-  model <- models[[name]]
-  
-  # Skip cpglm for now
-  if (name != "Compound Poisson Gamma") {
-    broom::tidy(model) %>%
-      mutate(Model = name)
-  }
-}) %>%
-  bind_rows()
-# Extract summary for cpglm
-cpglm_summary <- summary(models[["Compound Poisson Gamma"]])
 
-# Create a data frame manually
-cpglm_df <- as.data.frame(cpglm_summary$coefficients) %>%
-  tibble::rownames_to_column("term") %>%
-  rename(
-    estimate = Estimate,
-    std.error = `Std. Error`,
-    p.value = `Pr(>|t|)`
-  ) %>%
-  mutate(Model = "Compound Poisson Gamma")
-# Combine all summaries
-all_model_summaries <- bind_rows(tidy_summaries, cpglm_df)
 
-gamma_table <- all_model_summaries %>%
-  filter(Model == "Gamma") %>%
-  select(term, estimate, std.error, p.value)
-# Filter to show only significant variables (p-value < 0.05)
-gamma_significant <- gamma_table %>% 
-  filter(p.value < 0.05)
-#print(gamma_table)
-# Extract and filter significant variables
-normal_table <- all_model_summaries %>%
-  filter(Model == "Normal") %>%
-  select(term, estimate, std.error, p.value)
+##trial
+# Load required packages
+# Extract coefficients from all models
+coef_lists <- lapply(models, coef)
 
-normal_significant <- normal_table %>%
-  filter(p.value < 0.05)
-
-ig_table <- all_model_summaries %>%
-  filter(Model == "Inverse Gaussian") %>%
-  select(term, estimate, std.error, p.value)
-
-ig_significant <- ig_table %>%
-  filter(p.value < 0.05)
-
-cpg_table <- all_model_summaries %>%
-  filter(Model == "Compound Poisson Gamma") %>%
-  select(term, estimate, std.error, p.value)
-
-cpg_significant <- cpg_table %>%
-  filter(p.value < 0.05)
-
-# Combine and filter significant parameters (p < 0.05)
-all_significant <- all_model_summaries %>%
-  filter(p.value < 0.05) %>%
-  select(Model, term, estimate, std.error, p.value) %>%
-  rename(
-    Model = Model,
-    Variable = term,
-    Estimate = estimate,
-    `Std. Error` = std.error,
-    `p-value` = p.value
+# Convert each model's coefficients into a data frame and tag with model name
+coef_tables <- lapply(names(coef_lists), function(name) {
+  data.frame(
+    term = names(coef_lists[[name]]),
+    estimate = as.numeric(coef_lists[[name]]),
+    Model = name
   )
+})
 
-# Print LaTeX table
-print(
-  xtable(all_significant, 
-         caption = "Significant Parameter Estimates Across All Models (p < 0.05)",
-         label = "tab:all_significant_params",
-         digits = 4),
-  include.rownames = FALSE
-)
+# Combine all into one long-format data frame
+coef_df <- bind_rows(coef_tables)
+
+# Convert to wide format: terms as rows, models as columns
+coef_latex_table <- coef_df %>%
+  pivot_wider(names_from = Model, values_from = estimate)
+
+# View the table in RStudio
+View(coef_latex_table)
+
+# Generate LaTeX table code using xtable
+xtable(coef_latex_table, digits = 4)  # You can change 'digits' to control decimal precision
+
+####adequacy of the models
+# Pearson Chi-Square GOF for all models
+pearson_gof_results <- lapply(names(models), function(name) {
+  model <- models[[name]]
+  pred <- predict(model, type = "response")  # fitted values
+  obs <- data_train$Total_Claim              # observed values
+  chi_sq <- sum((obs - pred)^2 / pred)       # Pearson Chi-Square statistic
+  df <- length(obs) - length(coef(model))    # degrees of freedom
+  p_val <- 1 - pchisq(chi_sq, df)            # p-value
+  data.frame(Model = name, Chi_Square = chi_sq, DF = df, P_Value = p_val)
+})
+
+# Combine into a single table
+pearson_gof_table <- do.call(rbind, pearson_gof_results)
+
+# Round numeric columns
+pearson_gof_table[, c("Chi_Square", "P_Value")] <- round(pearson_gof_table[, c("Chi_Square", "P_Value")], 4)
+
+# Print result
+print(pearson_gof_table)
+
+
+#Wald Teest
+# Function to compute Wald statistics and filter significant predictors
+wald_significant <- function(model, model_name, alpha = 0.05) {
+  coefs <- summary(model)$coefficients
+  wald_stat <- (coefs[, "Estimate"] / coefs[, "Std. Error"])^2
+  p_values <- 1 - pchisq(wald_stat, df = 1)
+  
+  # Filter by significance level
+  significant <- p_values < alpha
+  
+  # Create dataframe of significant predictors only
+  data.frame(
+    Model = model_name,
+    Variable = rownames(coefs)[significant],
+    Estimate = round(coefs[significant, "Estimate"], 4),
+    Std_Error = round(coefs[significant, "Std. Error"], 4),
+    Wald_Statistic = round(wald_stat[significant], 4),
+    P_Value = signif(p_values[significant], 4),
+    row.names = NULL
+  )
+}
+
+# Apply to all models and combine
+wald_significant_results <- do.call(rbind, lapply(names(models), function(name) {
+  wald_significant(models[[name]], name)
+}))
+
+# View the table
+print(wald_significant_results)
 
 ####Selection of the model
 # Calculate AIC and BIC for each model
@@ -258,67 +273,12 @@ compare_models_aic_bic <- function(model_list, data) {
 aic_bic_table <- compare_models_aic_bic(models, data_train)
 print(aic_bic_table)
 
-####adequacy of the models
-# Chi-Square GOF
-cpglm_model <- models[["Compound Poisson Gamma"]]
-
-# Residual deviance and df
-res_dev <- deviance(cpglm_model)
-df_res <- length(cpglm_model$fitted.values) -1 - cpglm_model$df.residual
-
-# p-value for goodness-of-fit test
-p_val_dev <- pchisq(res_dev, df = df_res, lower.tail = FALSE)
-
-# Print results
-cat("Chi-Square statistic:", round(res_dev, 2), "\n")
-cat("Degrees of Freedom:", df_res, "\n")
-cat("p-value:", round(p_val_dev, 4), "\n")
-
-#Wald Teest
-# Extract variable names from the model
-term_labels <- names(coef(cpglm_model))
-
-# Initialize a list to store test results
-wald_results <- lapply(1:length(term_labels), function(term) {
-  test <- wald.test(Sigma = vcov(cpglm_model), b = coef(cpglm_model), Terms = term)
-  data.frame(
-    Term = term_labels[term],
-    Chi_Square = round(test$result$chi2[1], 3),
-    df = test$result$chi2[2],
-    p_value = round(test$result$chi2[3], 4)
-  )
-})
-
-# Combine into a single data frame
-wald_summary <- do.call(rbind, wald_results)
-rownames(wald_summary) <- NULL
-# Display the summary
-print(wald_summary)
-
-# Filter significant variables
-wald_significant <- wald_summary %>%
-  filter(p_value < 0.05) %>%
-  rename(
-    `Test Statistic` = Chi_Square,
-    `p-value` = p_value
-  )
-
-# Ensure degrees of freedom is an integer (if not already)
-wald_significant$df <- as.integer(wald_significant$df)
-
-# Print as LaTeX table
-print(
-  xtable::xtable(
-    wald_significant,
-    caption = "Wald Test Results for Significant Predictors in the Compound Poisson Gamma Model",
-    label = "tab:wald_significant",
-    digits = c(0, 0, 4, 0, 4)  # Controls number formatting
-  ),
-  include.rownames = FALSE
-)
+#Parameter Estimates of the Reduced Compound Poisson Gamma Model
 # Reduced formula using only significant predictors based on full model results
+# Replace the variable names below with the English-formatted significant predictors from your earlier table
 reduced_formula <- Total_Claim ~ Car.age + Car.use + Credit.score +
-  Years.noclaims + Annualized.pct.time.road + Avg.pct.drive.4hrs + Avg.sudden.accel.per.1000mi + Avg.sudden.brakes.per.1000mi
+  Years.noclaims + Annualized.pct.time.road + Avg.pct.drive.4hrs +
+  Mean.days.used.week + Avg.sudden.accel.per.1000mi + Avg.sudden.brakes.per.1000mi
 
 # Fit the reduced Compound Poisson Gamma model
 reduced_cpg_model <- cpglm(reduced_formula, data = data_train, offset = log(Duration))
@@ -339,6 +299,7 @@ manual_aic <- -2 * loglik + 2 * k
 cat("Manual AIC for reduced CPG model:", round(manual_aic, 2), "\n")
 
 #--- PREDICTING TOTAL CLAIM COST PER POLICYHOLDER USING TWEEDIE GLM ---#
+
 # Predict on test set using reduced Compound Poisson Gamma model
 test_predictions <- data.frame(
   Actual = data_test$Total_Claim,
@@ -347,6 +308,32 @@ test_predictions <- data.frame(
 
 # Add policy ID or create an index for clarity
 test_predictions$Policy_ID <- 1:nrow(test_predictions)
+
+# Compute prediction error metrics
+mse <- mean((test_predictions$Actual - test_predictions$Predicted)^2)
+mae <- mean(abs(test_predictions$Actual - test_predictions$Predicted))
+
+cat("Mean Squared Error (MSE):", round(mse, 2), "\n")
+cat("Mean Absolute Error (MAE):", round(mae, 2), "\n")
+
+#Choosing model
+model_claim <- models$`Compound Poisson Gamma`
+
+predict_claim <- predict(model_claim, newdata = data_test, type = "response")
+
+
+#Accuracy####
+# Calculate the Mean Squared Error (MSE) 
+mse <- mean((reduced_cpg_model$residuals)^2)
+mse
+
+# Calculate the Mean Absolute Error (MAE)
+mae <- mean(abs(reduced_cpg_model$residuals))
+mae
+
+mape <- mean(abs(test_predictions$Actual - test_predictions$Predicted) / test_predictions$Actual) * 100
+
+print(mape)
 
 # Histogram of actual total claim costs
 p1 <- ggplot(test_predictions, aes(x = Actual)) +
@@ -363,21 +350,38 @@ p2 <- ggplot(test_predictions, aes(x = Predicted)) +
 # Display side by side
 grid.arrange(p1, p2, ncol = 2)
 
-#Accuracy####
-# Calculate the Mean Squared Error (MSE) 
-mse <- mean((reduced_cpg_model$residuals)^2)
-mse
-# Compute individual Tweedie deviances
-p <- summary(reduced_cpg_model)$p
-deviances <- tweedie.dev(y = test_predictions$Actual, mu = test_predictions$Predicted, power = p)
-
-# Mean deviance
-mean_deviance <- mean(deviances)
-print(mean_deviance)
+resid(reduced_cpg_model, type = "response")
+mae <- mean(abs(resid(reduced_cpg_model, type = "response")))
+print(mae)
 
 
+# Compute summary statistics for claim frequency (N)
+summary_freq <- data.frame(
+  Variable = "N",
+  Min = min(data$NB_Claim),
+  Q1 = quantile(data$NB_Claim, 0.25),
+  Median = median(data$NB_Claim),
+  Mean = mean(data$NB_Claim),
+  Q3 = quantile(data$NB_Claim, 0.75),
+  Max = max(data$NB_Claim),
+  Variance = var(data$NB_Claim)
+)
 
+summary_total <- data.frame(
+  Variable = "S",
+  Min = min(data$Total_Claim),
+  Q1 = quantile(data$Total_Claim, 0.25),
+  Median = median(data$Total_Claim),
+  Mean = mean(data$Total_Claim),
+  Q3 = quantile(data$Total_Claim, 0.75),
+  Max = max(data$Total_Claim),
+  Variance = var(data$Total_Claim)
+)
 
+summary_table <- bind_rows(summary_freq, summary_total)
+summary_table <- summary_table %>%
+  mutate(across(where(is.numeric), \(x) round(x, 2)))
+print(summary_table)
 
 
 

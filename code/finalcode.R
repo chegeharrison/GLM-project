@@ -159,83 +159,6 @@ models <- list(
   `Inverse Gaussian` = glm(formula_claim, data = data_train, family = gaussian(link = "log"), offset = log(Duration))
 )
 
-### Parameter estimations
-# Tidy summaries for models compatible with broom
-tidy_summaries <- map(names(models), function(name) {
-  model <- models[[name]]
-  
-  # Skip cpglm for now
-  if (name != "Compound Poisson Gamma") {
-    broom::tidy(model) %>%
-      mutate(Model = name)
-  }
-}) %>%
-  bind_rows()
-# Extract summary for cpglm
-cpglm_summary <- summary(models[["Compound Poisson Gamma"]])
-
-# Create a data frame manually
-cpglm_df <- as.data.frame(cpglm_summary$coefficients) %>%
-  tibble::rownames_to_column("term") %>%
-  rename(
-    estimate = Estimate,
-    std.error = `Std. Error`,
-    p.value = `Pr(>|t|)`
-  ) %>%
-  mutate(Model = "Compound Poisson Gamma")
-# Combine all summaries
-all_model_summaries <- bind_rows(tidy_summaries, cpglm_df)
-
-gamma_table <- all_model_summaries %>%
-  filter(Model == "Gamma") %>%
-  select(term, estimate, std.error, p.value)
-# Filter to show only significant variables (p-value < 0.05)
-gamma_significant <- gamma_table %>% 
-  filter(p.value < 0.05)
-#print(gamma_table)
-# Extract and filter significant variables
-normal_table <- all_model_summaries %>%
-  filter(Model == "Normal") %>%
-  select(term, estimate, std.error, p.value)
-
-normal_significant <- normal_table %>%
-  filter(p.value < 0.05)
-
-ig_table <- all_model_summaries %>%
-  filter(Model == "Inverse Gaussian") %>%
-  select(term, estimate, std.error, p.value)
-
-ig_significant <- ig_table %>%
-  filter(p.value < 0.05)
-
-cpg_table <- all_model_summaries %>%
-  filter(Model == "Compound Poisson Gamma") %>%
-  select(term, estimate, std.error, p.value)
-
-cpg_significant <- cpg_table %>%
-  filter(p.value < 0.05)
-
-# Combine and filter significant parameters (p < 0.05)
-all_significant <- all_model_summaries %>%
-  filter(p.value < 0.05) %>%
-  select(Model, term, estimate, std.error, p.value) %>%
-  rename(
-    Model = Model,
-    Variable = term,
-    Estimate = estimate,
-    `Std. Error` = std.error,
-    `p-value` = p.value
-  )
-
-# Print LaTeX table
-print(
-  xtable(all_significant, 
-         caption = "Significant Parameter Estimates Across All Models (p < 0.05)",
-         label = "tab:all_significant_params",
-         digits = 4),
-  include.rownames = FALSE
-)
-
 ####Selection of the model
 # Calculate AIC and BIC for each model
 compare_models_aic_bic <- function(model_list, data) {
@@ -262,6 +185,37 @@ compare_models_aic_bic <- function(model_list, data) {
 
 aic_bic_table <- compare_models_aic_bic(models, data_train)
 print(aic_bic_table)
+
+### Parameter estimations
+# Extract model
+cpglm_model <- models[["Compound Poisson Gamma"]]
+
+# Extract coefficient summary
+cpglm_summary <- summary(cpglm_model)
+
+# Convert to clean data frame
+cpg_df <- as.data.frame(cpglm_summary$coefficients) %>%
+  tibble::rownames_to_column("Variable") %>%
+  rename(
+    Estimate = Estimate,
+    `Std. Error` = `Std. Error`,
+    `p-value` = `Pr(>|t|)`
+  )
+
+# Filter significant parameters
+cpg_significant <- cpg_df %>% 
+  filter(`p-value` < 0.05)
+
+# Print LaTeX table (5 columns + 1 = 6 digits entries)
+print(
+  xtable::xtable(
+    cpg_significant,
+    caption = "Significant Parameter Estimates for the Compound Poisson Gamma Model (p < 0.05)",
+    label = "tab:cpg_significant_params",
+    digits = c(0, 0, 4, 4, 4, 4)  # Now 6 values = 1 for rownames + 5 for columns
+  ),
+  include.rownames = FALSE
+)
 
 ####adequacy of the models
 # Define full model from the model list
@@ -390,5 +344,10 @@ print(mean_deviance)
 
 
 summary(full_model)$logLik
+# --- Parameter Estimates for Compound Poisson Gamma Model Only ---
+
+
+
+
 
 
