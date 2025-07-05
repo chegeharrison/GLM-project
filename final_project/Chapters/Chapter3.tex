@@ -426,7 +426,7 @@ For the Tweedie model, the canonical link function is the logarithmic link:
 	\label{eq:log_link}
 \end{equation}
 
-Substituting Equation~\eqref{eq:log_link} into Equation~\eqref{eq:linear_predictor}, we obtain:
+Substituting equation~\eqref{eq:log_link} into equation~\eqref{eq:linear_predictor}, we obtain:
 
 \begin{equation}
 	\log(\mu_i) = \mathbf{X}_i^\top \boldsymbol{\beta}.
@@ -439,7 +439,7 @@ Solving for \( \mu_i \), the predicted mean claim amount for policyholder \( i \
 	\label{eq:prediction_equation}
 \end{equation}
 
-In Equation~\eqref{eq:prediction_equation}, \( \hat{\mu}_i \) denotes the expected aggregate claims for policyholder \( i \), and the coefficients \( \hat{\beta}_j \) are estimated using MLE from the training dataset. This prediction allows the model to generate individualized estimates of claim cost based on each policyholder’s attributes.
+In equation~\eqref{eq:prediction_equation}, \( \hat{\mu}_i \) denotes the expected aggregate claims for policyholder \( i \), and the coefficients \( \hat{\beta}_j \) are estimated using MLE from the training dataset. This prediction allows the model to generate individualized estimates of claim cost based on each policyholder’s attributes.
 
 
 \section{Predictive Accuracy of Aggregate Claim Estimates}
