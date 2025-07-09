@@ -343,8 +343,7 @@ print(mean_deviance)
 
 
 
-summary(full_model)$logLik
-# --- Parameter Estimates for Compound Poisson Gamma Model Only ---
+
 
 
 
