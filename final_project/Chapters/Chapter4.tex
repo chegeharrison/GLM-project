@@ -5,9 +5,9 @@
 %-------------------------------------------------------------------------
 \section{Introduction}
 This chapter presents the empirical results from the analysis and interprets the findings of the fitted statistical models. Section 4.2 describes the dataset and provides summary statistics for key variables. Section 4.3 evaluates alternative members of the Tweedie GLM family and justifies the selection of the Compound Poisson–Gamma model based on information criteria. Section 4.4 presents the estimated model parameters and interprets the significant predictors in terms of their practical impact on aggregate claims. Section 4.5 assesses model adequacy using deviance and Wald tests. Section 4.6 outlines the prediction procedure for aggregate claim amounts, compares the predicted and observed distributions, and discusses patterns revealed by the model. Finally, Section 4.7 evaluates prediction accuracy using appropriate error and deviance metrics, summarising the model’s reliability for actuarial applications.
-
-\section{Data Description and Summary Statistics}
-The dataset used in this study was obtained from \url{https://www2.math.uconn.edu/~valdez/data.html}.  It consists of 100,000 auto insurance policies and includes detailed information on driver demographics, claims history, and telematics-based behavioral data. The dataset contains 22 explanatory variables in addition to the response and offset variables.
+\section{Data Source and Data Description}
+The dataset used in this study was obtained from \url{https://www2.math.uconn.edu/~valdez/data.html}. It consists of 100,000 auto insurance policies and includes detailed information on driver demographics, claims history, and telematics-based behavioral data. The dataset contains 22 explanatory variables in addition to the response and offset variables. A description of these variables is provided in Table~\ref{tab:insurance_vars}.
+\newpage
 
 \begin{table}[hptb]
 	\centering
@@ -68,13 +68,15 @@ The dataset used in this study was obtained from \url{https://www2.math.uconn.ed
 \end{table}
 
 
-\begin{figure}
+\begin{figure}[hptb]
 	\centering
-	\includegraphics[width=0.9\linewidth]{Figures/Histograms}
+	\includegraphics[height=0.32\linewidth]{Figures/Histograms}
 	\caption{Histograms of log number of claims, claim amounts, and aggregate claims for the auto insurance data.}
 	\label{fig:enter-label}
 \end{figure}
+
 Figure \ref{fig:enter-label} presents histograms for claim frequency, claim severity, and total claim amounts after applying appropriate transformations to improve interpretability. The left panel illustrates the distribution of the natural logarithm of the number of claims, considering only policyholders with at least one claim. By removing zero claims, the large spike at zero observed previously is eliminated, revealing a distribution concentrated toward lower claim counts, with progressively fewer policyholders registering higher numbers of claims. The middle panel shows the histogram of non-zero claim amounts on a logarithmic x-axis, where the log scaling reduces skewness and produces a more symmetric distribution while still capturing a small number of high-cost claims that extend the upper tail. The right panel displays the distribution of total claim amounts, also on a log scale, which reflects the combined effects of claim frequency and severity. This transformation yields a more balanced shape compared to the raw scale, although large total losses remain visible in the right tail.
+
 
 \begin{table}[ht]
 	\small
@@ -121,7 +123,8 @@ Table~\ref{tab:model_selection} presents the AIC and BIC values for the four mod
 To model aggregate auto insurance claim amounts, four candidate distributions were considered: Normal, Gamma, Inverse Gaussian, and Compound Poisson–Gamma (Tweedie). In insurance modeling, claim frequency is typically modeled using count distributions such as the Poisson distribution, the Negative Binomial distribution when overdispersion is present, or zero-inflated versions of these when there are excess zeros. However, aggregate claim amounts are continuous, can take a value of zero, and often display strong positive skewness, making purely discrete models unsuitable. For this reason, continuous distributions capable of handling zero-inflated, right-skewed data were evaluated. 
 
 \subsection{Parameter estimates for the fitted Compound Poisson Gamma model}
-Table~\ref{tab:cpg_significant_params} presents the estimated coefficients, standard errors, t-values, and p-values for variables that were statistically significant at the 5\% level in the fitted Compound Poisson–Gamma model for aggregate claim amounts. The table is followed by a discussion interpreting the direction and practical meaning of each effect.
+Table~\ref{tab:cpg_significant_params} presents the estimated coefficients, standard errors, t-values, and p-values for variables that were statistically significant at the 5\% level in the fitted Compound Poisson–Gamma model for aggregate claim amounts.
+
 % latex table generated in R 4.5.1 by xtable 1.8-4 package
 % Fri Jul  4 23:20:36 2025
 \begin{table}[ht]
@@ -187,7 +190,7 @@ The results show that both demographic variables (such as car age, credit score,
 
 
 \section{Prediction of Auto Insurance Aggregate Claims}
-Predictions of total claim amounts were generated using the fitted Compound Poisson Gamma model, which included all significant predictors. The model was applied to the testing dataset to obtain predicted values on the response scale. These predictions were compared to the observed total claim amounts using histograms.
+Predictions of total claim amounts were generated using the fitted Compound Poisson Gamma model, which included all significant predictors. 
 
 \begin{figure}[ht]
 	\centering
@@ -195,7 +198,7 @@ Predictions of total claim amounts were generated using the fitted Compound Pois
 	\caption{Distributions of actual and predicted total claim costs using the Compound Poisson Gamma model.}
 	\label{fig:predicted_vs_actual_dist}
 \end{figure}
-Figure~\ref{fig:predicted_vs_actual_dist} present two histograms: left panel confirms that actual aggregate claims are highly skewed to the right, with the majority of claims concentrated near zero. This reflects the nature of insurance data where most policyholders file low or no claims, while a few submit large claims. In contrast, the predicted total claims (right panel) are more concentrated in the mid-range of values, showing a smoother and less extreme distribution. The Compound Poisson Gamma model captures the central tendency and shape of the claims reasonably well but slightly underestimates the number of zero or very low claims. This smoothing effect is typical for GLMs with a log link, as extreme values are shrunk toward the mean during prediction. The model also limits extreme predictions, as seen in the right tail of the predicted distribution, which is narrower than that of the actual distribution. This suggests that the model may not fully capture the variability of the largest claims. Overall, the predicted distribution aligns reasonably well with the actual claims in shape and range, indicating that the Compound Poisson Gamma model provides credible and robust predictions of total claim costs. The remaining discrepancies could be addressed with further model refinement or by incorporating additional interaction terms or non-linear effects.
+The model was applied to the testing dataset to obtain predicted values on the response scale. These predictions were compared to the observed total claim amounts using histograms. Figure~\ref{fig:predicted_vs_actual_dist} present two histograms: left panel confirms that actual aggregate claims are highly skewed to the right, with the majority of claims concentrated near zero. This reflects the nature of insurance data where most policyholders file low or no claims, while a few submit large claims. In contrast, the predicted total claims (right panel) are more concentrated in the mid-range of values, showing a smoother and less extreme distribution. The Compound Poisson Gamma model captures the central tendency and shape of the claims reasonably well but slightly underestimates the number of zero or very low claims. This smoothing effect is typical for GLMs with a log link, as extreme values are shrunk toward the mean during prediction. The model also limits extreme predictions, as seen in the right tail of the predicted distribution, which is narrower than that of the actual distribution. This suggests that the model may not fully capture the variability of the largest claims. Overall, the predicted distribution aligns reasonably well with the actual claims in shape and range, indicating that the Compound Poisson Gamma model provides credible and robust predictions of total claim costs. The remaining discrepancies could be addressed with further model refinement or by incorporating additional interaction terms or non-linear effects.
 
 
 \section{The Accuracy of Predicted Aggregate Claims}
