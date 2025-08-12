@@ -16,7 +16,7 @@ library(xtable)
 #Read the aggregated data set####
 data <- read_csv("/home/harrry/Documents/project/data/telematics_data.csv")
 summary(data)
-
+#str(data)
 
 #Data cleaning & Transformation####
 # Check missing values
@@ -58,10 +58,13 @@ summary(data$AMT_Claim)
 
 #Data visualization####
 # Plot 1: Histogram of Number of Claims
-p1 <- ggplot(data, aes(x = NB_Claim)) +
-  geom_histogram(binwidth = 1, fill = "skyblue", color = "black") +
-  labs(title = "Histogram of Number of Claims", x = "Number of Claims", y = "Count") +
-  theme_minimal()
+p1 <- data %>%
+  filter(NB_Claim > 0) %>%                         # Remove zeros
+  mutate(log_NB_Claim = log(NB_Claim)) %>%         # Take log
+  ggplot(aes(x = log_NB_Claim)) +
+  geom_histogram(binwidth = 0.5, fill = "skyblue", color = "black") +
+  labs(title = "Histogram of Log(No. of Claims)", x = "Log(Number of Claims)",
+       y = "Count") + theme_minimal()
 
 # Plot 2: Histogram of Non-Zero Claim Amounts
 p2 <- ggplot(data %>% filter(AMT_Claim > 0), aes(x = AMT_Claim)) +
@@ -344,6 +347,54 @@ print(mean_deviance)
 
 
 
+####testing
+library(dplyr)
+library(e1071)
+# Claim Frequency Summary
+freq_stats <- data %>%
+  summarise(
+    Min = min(NB_Claim),
+    Q1 = quantile(NB_Claim, 0.25),
+    Median = median(NB_Claim),
+    Mean = mean(NB_Claim),
+    Q3 = quantile(NB_Claim, 0.75),
+    Max = max(NB_Claim),
+    Variance = var(NB_Claim),
+    Skewness = skewness(NB_Claim),
+    Kurtosis = kurtosis(NB_Claim)
+  )
+
+# Claim Severity Summary (only for non-zero claims)
+sev_stats <- data %>%
+  filter(AMT_Claim > 0) %>%
+  summarise(
+    Min = min(AMT_Claim),
+    Q1 = quantile(AMT_Claim, 0.25),
+    Median = median(AMT_Claim),
+    Mean = mean(AMT_Claim),
+    Q3 = quantile(AMT_Claim, 0.75),
+    Max = max(AMT_Claim),
+    Variance = var(AMT_Claim),
+    Skewness = skewness(AMT_Claim),
+    Kurtosis = kurtosis(AMT_Claim)
+  )
+
+agg_stats <- data %>%
+  mutate(Aggregate_Claim = NB_Claim * AMT_Claim) %>%
+  summarise(
+    Min = min(Aggregate_Claim),
+    Median = median(Aggregate_Claim),
+    Mean = mean(Aggregate_Claim),
+    Max = max(Aggregate_Claim),
+    Variance = var(Aggregate_Claim),
+    Skewness = skewness(Aggregate_Claim),
+    Kurtosis = kurtosis(Aggregate_Claim)
+  )
+
+
+freq_stats
+sev_stats
+agg_stats
 
 
 

@@ -178,7 +178,7 @@
 %	DOCUMENT VARIABLES
 %----------------------------------------------------------------------------------------
 
-\thesistitle{Modeling Auto Insurance Claims using Tweedie Generalized Linear Model} 
+\thesistitle{Modeling Aggregate Auto Insurance Claims using Tweedie Generalized Linear Model} 
 %-------------------------------------------------  
 \supervisor{Mr. Andrew Kinyita}
 %-------------------------------------------------   
