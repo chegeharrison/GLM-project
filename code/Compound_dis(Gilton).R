@@ -1,22 +1,21 @@
 # Load essential libraries
-library(tidyverse)
-library(aod)
-library(tweedie)
-library(statmod)
-library(ggplot2)
-library(cplm)
-library(zoo)
-library(readr)
-library(performance)  # for model diagnostics
-library(mgcv)         # used by tweedie for fitting
-library(rsample)
+library(tidyverse)   # data manipulation and visualization
+library(cplm)        # Compound Poisson Gamma GLM
+library(rsample)     # train-test split
+library(xtable)      # for LaTeX export
+library(broom)       # for model tidying
+library(purrr)       # for mapping
+library(aod)         # for Wald test
+library(numDeriv)    # for derivatives in Wald test
 library(gridExtra)
-library(xtable)
+library(tweedie)
+library(MASS)
+library(gamlss)
 
 #Read the aggregated data set####
 data <- read_csv("/home/harrry/Documents/project/data/telematics_data.csv")
 summary(data)
-#str(data)
+
 
 #Data cleaning & Transformation####
 # Check missing values
@@ -58,13 +57,11 @@ summary(data$AMT_Claim)
 
 #Data visualization####
 # Plot 1: Histogram of Number of Claims
-p1 <- data %>%
-  filter(NB_Claim > 0) %>%                         # Remove zeros
-  mutate(log_NB_Claim = log(NB_Claim)) %>%         # Take log
-  ggplot(aes(x = log_NB_Claim)) +
-  geom_histogram(binwidth = 0.5, fill = "skyblue", color = "black") +
-  labs(title = "Histogram of Log(No. of Claims)", x = "Log(Number of Claims)",
-       y = "Count") + theme_minimal()
+p1 <- ggplot(data %>% filter(NB_Claim > 0), aes(x = NB_Claim)) +
+  geom_histogram(binwidth = 1, fill = "skyblue", color = "black") +
+  labs(title = "Histogram of Number of Claims", 
+       x = "Number of Claims", y = "Count") +
+  theme_minimal()
 
 # Plot 2: Histogram of Non-Zero Claim Amounts
 p2 <- ggplot(data %>% filter(AMT_Claim > 0), aes(x = AMT_Claim)) +
@@ -149,107 +146,108 @@ data_split <- initial_split(positive_claims, strata = "Total_Claim", prop = 0.8)
 data_train <- training(data_split)
 data_test <- testing(data_split)
 
-formula_claim <- Total_Claim ~ Insured.age + Insured.sex + Car.age + Marital +
-  Car.use + Credit.score + Region + Annual.miles.drive + Years.noclaims +
-  Territory + Annualized.pct.time.road + Total.miles.driven + Avg.pct.drive.week + Avg.pct.drive.4hrs +
-  Avg.pct.drive.wkday + Avg.pct.drive.rush + Mean.days.used.week + Avg.sudden.accel.per.1000mi +
-  Avg.sudden.brakes.per.1000mi + Avg.turns.per.1000mi.int.8.12
-
-models <- list(
-  Normal = glm(formula_claim, data = data_train, family = gaussian(link = "identity"), offset = log(Duration)),
-  `Compound Poisson Gamma` = cpglm(formula_claim, data = data_train, offset = log(Duration)),
-  Gamma = glm(formula_claim, data = data_train, family = Gamma(link = "log"), offset = log(Duration)),
-  `Inverse Gaussian` = glm(formula_claim, data = data_train, family = gaussian(link = "log"), offset = log(Duration))
+# === 1. Compound Poisson Gamma ===
+cp_gamma <- cpglm(
+  Total_Claim ~ Insured.age + Insured.sex + Car.age + Marital +
+    Car.use + Credit.score + Region + Annual.miles.drive + Years.noclaims +
+    Territory + Annualized.pct.time.road + Total.miles.driven + Avg.pct.drive.week + Avg.pct.drive.4hrs +
+    Avg.pct.drive.wkday + Avg.pct.drive.rush + Mean.days.used.week + Avg.sudden.accel.per.1000mi +
+    Avg.sudden.brakes.per.1000mi + Avg.turns.per.1000mi.int.8.12,
+  data = data_train,
+  offset = log(Duration),
+  link = "log"
 )
 
-####Selection of the model
-# Calculate AIC and BIC for each model
-compare_models_aic_bic <- function(model_list, data) {
-  compute_aic_bic <- function(model, data) {
-    loglik_val <- as.numeric(logLik(model))
-    k <- length(coef(model))
-    n <- nrow(data)
-    aic <- -2 * loglik_val + 2 * k
-    bic <- -2 * loglik_val + k * log(n)
-    return(c(AIC = aic, BIC = bic))
+# === 2. Compound Poisson Lognormal ===
+freq_model <- glm(
+  NB_Claim ~ Insured.age + Insured.sex + Car.age + Marital +
+    Car.use + Credit.score + Region + Annual.miles.drive + Years.noclaims +
+    Territory + Annualized.pct.time.road + Total.miles.driven + Avg.pct.drive.week + Avg.pct.drive.4hrs +
+    Avg.pct.drive.wkday + Avg.pct.drive.rush + Mean.days.used.week + Avg.sudden.accel.per.1000mi +
+    Avg.sudden.brakes.per.1000mi + Avg.turns.per.1000mi.int.8.12,
+  data = data_train,
+  family = poisson(link = "log"),
+  offset = log(Duration)
+)
+sev_lognorm <- gamlss(
+  AMT_Claim ~ Insured.age + Insured.sex + Car.age + Marital +
+    Car.use + Credit.score + Region + Annual.miles.drive + Years.noclaims +
+    Territory + Annualized.pct.time.road + Total.miles.driven + Avg.pct.drive.week + Avg.pct.drive.4hrs +
+    Avg.pct.drive.wkday + Avg.pct.drive.rush + Mean.days.used.week + Avg.sudden.accel.per.1000mi +
+    Avg.sudden.brakes.per.1000mi + Avg.turns.per.1000mi.int.8.12,
+  data = subset(data_train, AMT_Claim > 0),
+  family = LOGNO
+)
+
+# === 3. Compound Poisson Inverse Gaussian ===
+sev_ig <- gamlss(
+  AMT_Claim ~ Insured.age + Car.age + Car.use + Credit.score,
+  data = subset(data_train, AMT_Claim > 0),
+  family = IG
+)
+
+# === 4. Compound Poisson Exponential ===
+# Severity: Exponential is Gamma(shape=1) → GLM with Gamma(link="log") works
+sev_exp <- glm(
+  AMT_Claim ~ Insured.age + Car.age + Car.use + Credit.score,
+  data = subset(data_train, AMT_Claim > 0),
+  family = Gamma(link = "log")
+)
+
+# === AIC/BIC helper ===
+get_ic <- function(model, n, type = c("glm", "cpglm", "gamlss")) {
+  type <- match.arg(type)
+  
+  if (type == "glm" || type == "gamlss") {
+    k  <- attr(logLik(model), "df")
+  } else if (type == "cpglm") {
+    k  <- length(coef(model))
   }
-  
-  results <- lapply(names(model_list), function(name) {
-    vals <- compute_aic_bic(model_list[[name]], data)
-    data.frame(Model = name, AIC = round(vals["AIC"], 2), BIC = round(vals["BIC"], 2))
-  })
-  
-  # Combine and sort by AIC
-  result_df <- do.call(rbind, results)
-  result_df <- result_df[order(result_df$AIC), ]
-  rownames(result_df) <- NULL
-  return(result_df)
+  ll <- as.numeric(logLik(model))
+  aic <- 2 * k - 2 * ll
+  bic <- log(n) * k - 2 * ll
+  return(c(AIC = aic, BIC = bic))
 }
 
-aic_bic_table <- compare_models_aic_bic(models, data_train)
-print(aic_bic_table)
+n <- nrow(data_train)
 
-### Parameter estimations
-# Extract model
-cpglm_model <- models[["Compound Poisson Gamma"]]
+ic_gamma <- get_ic(cp_gamma, n, type = "cpglm")
+ic_log   <- get_ic(freq_model, n, "glm") + get_ic(sev_lognorm, n, "gamlss")
+ic_ig    <- get_ic(freq_model, n, "glm") + get_ic(sev_ig, n, "gamlss")
+ic_exp   <- get_ic(freq_model, n, "glm") + get_ic(sev_exp, n, "glm")
 
-# Extract coefficient summary
-cpglm_summary <- summary(cpglm_model)
-
-# Convert to clean data frame
-cpg_df <- as.data.frame(cpglm_summary$coefficients) %>%
-  tibble::rownames_to_column("Variable") %>%
-  rename(
-    Estimate = Estimate,
-    `Std. Error` = `Std. Error`,
-    `p-value` = `Pr(>|t|)`
-  )
-
-# Filter significant parameters
-cpg_significant <- cpg_df %>% 
-  filter(`p-value` < 0.05)
-
-# Print LaTeX table (5 columns + 1 = 6 digits entries)
-print(
-  xtable::xtable(
-    cpg_significant,
-    caption = "Significant Parameter Estimates for the Compound Poisson Gamma Model (p < 0.05)",
-    label = "tab:cpg_significant_params",
-    digits = c(0, 0, 4, 4, 4, 4)  # Now 6 values = 1 for rownames + 5 for columns
-  ),
-  include.rownames = FALSE
+comparison <- data.frame(
+  Model = c("Compound Poisson Gamma", "Compound Poisson Lognormal", "Compound Poisson Inverse Gaussian", "Compound Poisson Exponential"),
+  AIC   = c(ic_gamma["AIC"], ic_log["AIC"], ic_ig["AIC"], ic_exp["AIC"]),
+  BIC   = c(ic_gamma["BIC"], ic_log["BIC"], ic_ig["BIC"], ic_exp["BIC"])
 )
 
+print(comparison)
+
+
 ####adequacy of the models
-# Define full model from the model list
-full_model <- models[["Compound Poisson Gamma"]]
+# Chi-Square GOF
+cpglm_model <- cp_gamma
 
-# Fit null model with only intercept
-null_model <- cpglm(Total_Claim ~ 1, data = data_train, offset = log(Duration))
+# Residual deviance and df
+res_dev <- deviance(cpglm_model)
+df_res <- length(cpglm_model$fitted.values) -1 - cpglm_model$df.residual
 
-# Residual and null deviances
-residual_dev <- deviance(full_model)
-null_dev <- deviance(null_model)
+# p-value for goodness-of-fit test
+p_val_dev <- pchisq(res_dev, df = df_res, lower.tail = FALSE)
 
-# Compare
-deviance_diff <- null_dev - residual_dev
-df_diff <- null_model$df.residual - full_model$df.residual
-p_val <- pchisq(deviance_diff, df = df_diff, lower.tail = FALSE)
-
-# Output results
-cat("Null Deviance: ", round(null_dev, 2), "\n")
-cat("Residual Deviance: ", round(residual_dev, 2), "\n")
-cat("Deviance Difference: ", round(deviance_diff, 2), "\n")
-cat("Degrees of Freedom Difference: ", df_diff, "\n")
-cat("p-value: ", round(p_val, 4), "\n")
+# Print results
+cat("Chi-Square statistic:", round(res_dev, 2), "\n")
+cat("Degrees of Freedom:", df_res, "\n")
+cat("p-value:", round(p_val_dev, 4), "\n")
 
 #Wald Teest
 # Extract variable names from the model
-term_labels <- names(coef(full_model))
+term_labels <- names(coef(cpglm_model))
 
 # Initialize a list to store test results
 wald_results <- lapply(1:length(term_labels), function(term) {
-  test <- wald.test(Sigma = vcov(full_model), b = coef(full_model), Terms = term)
+  test <- wald.test(Sigma = vcov(cpglm_model), b = coef(cpglm_model), Terms = term)
   data.frame(
     Term = term_labels[term],
     Chi_Square = round(test$result$chi2[1], 3),
@@ -287,14 +285,33 @@ print(
 )
 # Reduced formula using only significant predictors based on full model results
 reduced_formula <- Total_Claim ~ Car.age + Car.use + Credit.score +
-  Years.noclaims + Annualized.pct.time.road + Avg.pct.drive.4hrs + Avg.sudden.accel.per.1000mi + Avg.sudden.brakes.per.1000mi
+  Years.noclaims + Annualized.pct.time.road + Total.miles.driven +
+  Avg.pct.drive.4hrs + Avg.sudden.accel.per.1000mi + 
+  Avg.sudden.brakes.per.1000mi
 
 # Fit the reduced Compound Poisson Gamma model
+# Fit reduced model
 reduced_cpg_model <- cpglm(reduced_formula, data = data_train, offset = log(Duration))
 
-# View summary of the model
-summary(reduced_cpg_model)
+# Extract coefficients
+coef_df <- as.data.frame(summary(reduced_cpg_model)$coefficients)
 
+# Format p-values: round to 4 decimals, force small values to 0.0000
+coef_df$`Pr(>|t|)` <- ifelse(
+  coef_df$`Pr(>|t|)` < 0.0001, 
+  "0.0000", 
+  formatC(round(coef_df$`Pr(>|t|)`, 4), format = "f", digits = 4)
+)
+
+# Export to LaTeX
+library(xtable)
+print(
+  xtable(coef_df, caption = "Parameter Estimates for the Reduced Compound Poisson-Gamma Model"),
+  include.rownames = TRUE,
+  digits = c(0, 4, 4, 4, 4),   # keeps 4 decimals for numeric cols
+  sanitize.text.function = identity,
+  comment = FALSE
+)
 # Extract log-likelihood
 loglik <- as.numeric(logLik(reduced_cpg_model))  # often correct even if AIC isn't
 
@@ -344,60 +361,21 @@ deviances <- tweedie.dev(y = test_predictions$Actual, mu = test_predictions$Pred
 mean_deviance <- mean(deviances)
 print(mean_deviance)
 
+# Extract coefficients table
+coef_table <- summary(cp_gamma)$coefficients
 
+# Convert to a data frame
+coef_df <- as.data.frame(coef_table)
 
+# Send to xtable with 4 sig figs for p-values (last column)
+print(
+  xtable(
+    coef_df,
+    caption = "Parameter Estimates for the Compound Poisson-Gamma Model",
+    digits = c(0, 4, 4, 4, 4) # Intercept, Std.Error, t-value, p-value
+  ),
+  include.rownames = TRUE,
+  comment = FALSE
+)
 
-####testing
-library(dplyr)
-library(e1071)
-# Claim Frequency Summary
-freq_stats <- data %>%
-  summarise(
-    Min = min(NB_Claim),
-    Q1 = quantile(NB_Claim, 0.25),
-    Median = median(NB_Claim),
-    Mean = mean(NB_Claim),
-    Q3 = quantile(NB_Claim, 0.75),
-    Max = max(NB_Claim),
-    Variance = var(NB_Claim),
-    Skewness = skewness(NB_Claim),
-    Kurtosis = kurtosis(NB_Claim)
-  )
-
-# Claim Severity Summary (only for non-zero claims)
-sev_stats <- data %>%
-  filter(AMT_Claim > 0) %>%
-  summarise(
-    Min = min(AMT_Claim),
-    Q1 = quantile(AMT_Claim, 0.25),
-    Median = median(AMT_Claim),
-    Mean = mean(AMT_Claim),
-    Q3 = quantile(AMT_Claim, 0.75),
-    Max = max(AMT_Claim),
-    Variance = var(AMT_Claim),
-    Skewness = skewness(AMT_Claim),
-    Kurtosis = kurtosis(AMT_Claim)
-  )
-
-agg_stats <- data %>%
-  mutate(Aggregate_Claim = NB_Claim * AMT_Claim) %>%
-  summarise(
-    Min = min(Aggregate_Claim),
-    Median = median(Aggregate_Claim),
-    Mean = mean(Aggregate_Claim),
-    Max = max(Aggregate_Claim),
-    Variance = var(Aggregate_Claim),
-    Skewness = skewness(Aggregate_Claim),
-    Kurtosis = kurtosis(Aggregate_Claim)
-  )
-
-
-freq_stats
-sev_stats
-agg_stats
-
-
-
-
-
-
+str(data)
