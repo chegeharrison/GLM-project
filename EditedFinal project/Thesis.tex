@@ -1,0 +1,187 @@
+\documentclass[12pt,a4paper,twoside]{Thesis}
+\usepackage{imakeidx,epigraph}
+\usepackage{titlesec}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\makeindex[columns=1, title=Index]
+\usepackage[english]{babel}
+\usepackage{verbatim,tabularx,enumitem,float,csquotes,mathptmx,multirow,pgfgantt,lscape,subfigure}
+\usepackage[maxbibnames=10,maxcitenames=1,giveninits=false,bibencoding=ascii,defernumbers=true,bibstyle=authoryear,citestyle=authoryear,natbib=true,backend=bibtex]{biblatex}
+
+\bibliography{library.bib}
+\overfullrule=2cm
+\graphicspath{{Figures/}} 
+\numberwithin{equation}{section}
+\hypersetup{urlcolor=black, colorlinks=true} 
+\title{\ttitle}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\titleformat{\chapter}[display]{\filleft\huge}{\chaptername\ \thechapter} {0ex} {\bfseries}%\MakeUppercase
+\titlespacing*{\chapter}{0pt} {-50pt} {5pt}
+%\titleformat{ %\chapter}[hang]{\huge\bfseries}{\thechapter.}{2pc}{}
+%\titlespacing\chapter{0pt}{2pt plus 2pt minus 2pt}{0pt plus 2pt minus 2pt}
+\titlespacing\section{0pt}{-5pt plus 2pt minus 2pt}{-10pt plus 2pt minus 2pt}
+\titlespacing\subsection{0pt}{-5pt plus 2pt minus 2pt}{-10pt plus 2pt minus 2pt}
+\titlespacing\subsubsection{0pt}{-5pt plus 2pt minus 2pt}{-10pt plus 2pt minus 2pt}
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\ttlh@hang}{\parindent\z@}{\parindent\z@\leavevmode}{}{}
+\patchcmd{\ttlh@hang}{\noindent}{}{}{}
+\makeatother
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+\sloppy
+\frontmatter 
+\setstretch{1.25} 
+\fancyhead{} 
+\rhead{\thepage} 
+\lhead{}
+\pagestyle{fancy} 
+\newcommand{\HRule}{\rule{\linewidth}{0.5mm}}
+% PDF meta-data
+\hypersetup{pdftitle={\ttitle}}
+\hypersetup{pdfsubject=\subjectname}
+\hypersetup{pdfauthor=\authornamea}
+\hypersetup{pdfauthor=\authornameb}
+\hypersetup{pdfkeywords=\keywordnames}
+%\begin{comment}
+
+\begin{titlepage}
+		\let\origbaselineskip\baselineskip
+		\begin{center} 	\hfill \\[0.5cm] 
+			\setlength{\baselineskip}{2\origbaselineskip}
+			{ \Huge \bfseries \ttitle }\\[3cm] 	
+			{\Large \href{\authornameamail}{\authornamea}\\and\\	
+				\href{\authornamebmail}{\authornameb}\\[2cm]
+				\emph{A Project submitted in partial fulfilment of the requirements for the award of the Degree of} \\[1cm]
+				\textbf{{\degreename} \\in\\ {\subjectname}} \\[3cm]		
+				{\univname}
+				\vfill {2025} }
+		\end{center}
+		\clearpage
+		\setcounter{page}{-0}
+	\end{titlepage}
+
+\clearpage 
+\Declaration{
+\enquote{We, \textsl{\authornamea} and \textsl{\authornameb}, declare that this project entitled, \textsl{\lq\ttitle\rq} submitted in partial fulfilment of the degree of \textsl{{ \degreename} in {\subjectname}}, is a record of original work carried out by us under the guidance of \textsl{\supname}, and has not formed a basis for the award of any other degree or diploma, in this or any other Institution or University. In line with the ethical practice in reporting scientific information, due acknowledgements have been made wherever the findings of others have been cited.}\\* [1.5cm]
+\noindent \namesigdate[7cm]{\centering \textsc{\authornamea} \\* {\textsl{(\authornameareg)}}} \hfill
+\namesigdate{\centering \textsc{\authornameb} \\* {\textsl{(\authornamebreg)}}}
+}      
+
+\clearpage 
+\Certificate{
+This is to certify that the project entitled \textsl{\lq\ttitle\rq} submitted by \textsl{\authornamea} and \textsl{\authornameb} to the \univname, in partial fulfilment for the  award  of the degree of \textsl{{\degreename} in {\subjectname}}, is a bona-fide record of research work carried out by them under my supervision. The contents of this project, in full or in parts, have not been submitted to any other Institution or University for the award of any degree.\\* [1.5cm]
+\noindent \namesigdate{\centering \textsc{\supname} \\* {\emph{(Supervisor)}}} \hfill
+\namesigdate{\centering \textsc{Mr. Andrew Kinyita} \\* {\emph{(Project Coordinator)}}}
+
+}      
+                                                       
+\cleardoublepage 
+\setstretch{1.25}                                                       
+\acknowledgement{
+We would like to express our sincere gratitude to our supervisor, Mr. Andrew Kinyita, for his excellent guidance and assistance towards completing this project. We also wish to acknowledge Dr. Ngunyi, Dr. Omari, and Dr. Mundia for their valuable support and academic input throughout the course of this research project.
+
+}
+
+\clearpage
+\setstretch{1.3} 
+\pagestyle{empty} 
+\dedicatory{To our cherished family and friends, whose steadfast support and encouragement have been instrumental throughout our academic journey. In particular, we extend deep gratitude to our parents, whose unwavering belief in our potential and persistent encouragement have been a source of strength and motivation. Their dedication and sacrifices have played a vital role in the successful completion of this research.} 
+\addtocontents{toc}
+
+%\clearpage 
+\pagestyle{fancy} 
+\lhead{\emph{Contents}} 
+\tableofcontents 
+\lhead{\emph{List of Figures}} 
+\listoffigures 
+\lhead{\emph{List of Tables}}
+\listoftables 
+
+%\clearpage
+\setstretch{1.5} 
+\lhead{\emph{Abbreviations}} 
+\listofsymbols{ll} 
+{
+	 \textbf{AIC}&\textbf{A}kaike \textbf{I}nformation \textbf{C}riterion\\
+	 \textbf{BIC}&\textbf{B}ayesian \textbf{I}nformation \textbf{C}riterion\\
+	 \textbf{BMS}&\textbf{B}onus \textbf{M}alus \textbf{S}cale\\
+	 \textbf{EDM}&\textbf{E}xponential \textbf{D}ispersion \textbf{M}odel\\
+	 \textbf{GLMs}&\textbf{G}eneralized \textbf{L}inear \textbf{M}odels\\
+	 \textbf{IRLS}&\textbf{I}teratively \textbf{L}east \textbf{S}quares\\
+	 \textbf{IG}&\textbf{I}nverse \textbf{G}aussian \\
+	 \textbf{MAE}&\textbf{M}ean \textbf{A}bsolute \textbf{E}rror\\
+	 \textbf{MGF}&\textbf{M}oment \textbf{G}enerating \textbf{F}unction\\
+	 \textbf{MLE}&\textbf{M}aximum \textbf{L}ikelihood \textbf{E}stimator\\
+	 \textbf{MSE}&\textbf{M}ean \textbf{S}quared \textbf{E}rror\\
+	 \textbf{PDF}&\textbf{P}robability \textbf{D}ensity \textbf{F}unction\\
+	 \textbf{PMF}&\textbf{P}robability \textbf{M}ass \textbf{F}unction\\
+	 \textbf{RMSE}&\textbf{R}oot \textbf{M}ean \textbf{S}quared \textbf{E}rror\\
+	 \textbf{SWLE}&\textbf{S}core \textbf{W}eighted  \textbf{L}ikelihood \textbf{E}stimator\\
+	 \textbf{TGLM}&\textbf{T}weedie \textbf{G}eneralized \textbf{L}inear \textbf{M}odel\\
+	 \textbf{UBI}&\textbf{U}sage-\textbf{B}ased \textbf{I}nsurance\\
+	 \textbf{ZINB}&\textbf{Z}ero \textbf{I}nfated \textbf{N}egative \textbf{B}inomial\\
+	 \textbf{ZIP}&\textbf{Z}ero \textbf{I}nflated \textbf{P}oisson \\
+	 
+  
+ 
+}
+
+%\clearpage 
+\lhead{\emph{Symbols}} 
+\listofnomenclature{lll} 
+{
+	% Symbol & Name & Unit \\
+	$H_0$ & Null hypothesis \\
+	$H_1$ & Alternative hypothesis \\
+	$\hat{Y_i}$ & Predicted response variable  \\
+	$Y_i$ & Response variable \\
+	$\beta_i$ & Vector of regression coefficient \\
+	$\varepsilon$ & Error term \\
+	$g(\cdot)$ & Link function \\
+	$\mu$ & Mean response \\
+	$\eta$ & Linear predictor \\
+	$x_i$ & Predictor variables \\
+	$f(y|\theta, \phi)$ & Probability mass function of the exponential family \\
+	$\theta$ & Canonical parameter \\
+	$\phi$ & Dispersion parameter \\
+	$a(\phi)$ & Function of the dispersion parameter in the exponential family \\
+	$b(\theta)$ & Cumulant function in the exponential family; defines mean and variance structure \\
+	$c(y, \phi)$ & Normalizing function in the exponential family density \\
+	$\alpha(x, \phi, p)$ & Normalisation constant to ensure a valid probability density function.\\
+	$l(\theta_i, \phi; y_i)$ & Log-likelihood function for an individual observation \\
+	$E(\cdot)$ & Expectation operator \\
+	\text{var}$(\cdot)$ & Variance operator \\ 
+	$ \Gamma(\cdot) $ & \text{Gamma function (generalization of factorial for real and complex numbers)}\\
+	$\Gamma(\alpha, \beta)$ & Gamma function with parameters alpha and beta \\
+	$\sigma$ & Standard deviation \\
+	$\lambda$ & Shape parameter \\
+	$^\top$ & Transpose\\
+	$ \mathbf{H}$ & Hessian matrix\\
+	$O_i$ & Observed values\\
+	$W_T$ & Wald test\\
+	}
+%\end{comment}
+%\clearpage 
+\abstract{
+	Accurately modeling total auto insurance claim costs presents a challenge due to the high proportion of policyholders with zero claims and the highly skewed distribution of positive claim amounts. Approaches that treat claim frequency and severity separately may fail to account for their dependence, resulting in biased pricing and unreliable reserve estimates. This study used the Tweedie Generalized Linear Model to jointly model these two components. The model was formulated within the exponential dispersion family and estimated using maximum likelihood. To identify the most appropriate distribution for modeling total claims, four candidates Normal, Gamma, Inverse Gaussian, and Compound Poisson-Gamma were compared using the Akaike and Bayesian Information Criteria. The Compound Poisson-Gamma model demonstrated superior performance and was selected for further analysis. Parameter estimation revealed that several covariates had statistically significant effects on total claim amounts, including car age, car use on farms, credit score, years without claims, annualized percentage of time on the road, total miles driven, average percentage of driving in four-hour intervals, mean days used per week, and average number of sudden brakes per 1000 miles. Model adequacy was assessed using the deviance statistic and the Wald test. The deviance analysis provided strong evidence to reject the null hypothesis that the predictors have no effect, confirming that their inclusion significantly improves model fit. The Wald test reinforced the significance of these variables. Model accuracy was evaluated using a test dataset, yielding a mean squared error of 1.9221 and a mean Tweedie deviance of 1.3646. These values are considered relatively low compared to the wide range of claim amounts in the dataset, which vary from under one dollar to over one hundred thousand, suggesting better predictive performance. These findings demonstrate that the Compound Poisson-Gamma model effectively captures the joint behavior of claim frequency and severity and is well-suited for applications in premium pricing, reserving, and insurance risk assessment.
+
+}
+\mainmatter 
+\pagestyle{fancy}
+\input{Chapters/Chapter1}
+\input{Chapters/Chapter2}
+\input{Chapters/Chapter3}
+\input{Chapters/Chapter4}
+\input{Chapters/Chapter5}
+
+\label{References}
+\lhead{\emph{References}} 
+\References
+\printbibliography[title={References}]
+
+
+\appendix
+\input{Appendices/Appendix}
+\backmatter
+\end{document} 
+

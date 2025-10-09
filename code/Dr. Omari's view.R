@@ -341,6 +341,112 @@ cat("Mean Squared Error (MSE):", round(mse, 4), "\n")
 cat("Mean Tweedie Deviance (p =", round(p, 2), "):", round(mean_tweedie_dev, 4), "\n")
 
 
+# Estimate Tweedie power parameter (p)
+# Use Total_Claim as the response variable
+# and your selected predictors
+p_est <- tweedie.profile(
+  Total_Claim ~ Insured.age + Insured.sex + Car.age + Marital +
+    Car.use + Credit.score + Region + Annual.miles.drive + Years.noclaims +
+    Territory + Annualized.pct.time.road + Total.miles.driven +
+    Avg.pct.drive.week + Avg.pct.drive.4hrs + Avg.pct.drive.wkday +
+    Avg.pct.drive.rush + Mean.days.used.week + Avg.sudden.accel.per.1000mi +
+    Avg.sudden.brakes.per.1000mi + Avg.turns.per.1000mi.int.8.12,
+  data = data_train,
+  p.vec = seq(1.1, 1.9, length = 15),
+  do.plot = TRUE,
+  do.smooth = TRUE,
+  do.ci = FALSE,
+  method = "interpolation"
+)
+
+# Extract optimal p
+best_p <- p_est$p.max
+best_p
 
 
+####
+# If AMT_Claim is NA when NB_Claim == 0, replace NA with 0:
+data <- data %>%
+  mutate(
+    AMT_Claim = if_else(is.na(AMT_Claim), 0, AMT_Claim),
+    NB_Claim  = if_else(is.na(NB_Claim), 0, NB_Claim),
+    Total_Claim = NB_Claim * AMT_Claim
+  )
 
+# Quick checks
+prop_zero <- mean(data$Total_Claim == 0)
+cat("Proportion zero Total_Claim:", round(prop_zero,3), "\n")
+summary(data$Total_Claim)
+
+# 2. Keep factor conversions as before
+data <- data %>%
+  mutate(
+    Insured.sex = as.factor(Insured.sex),
+    Marital = as.factor(Marital),
+    Car.use = as.factor(Car.use),
+    Region = as.factor(Region)
+  )
+
+# 3. OPTIONAL: If you have an exposure variable (policy duration, e.g. exposure_yrs),
+# include it as an offset: offset = log(exposure_yrs). If not, skip offset.
+
+# 4. Create training/test split using the full data (stratify on NB_Claim or a zero/nonzero flag)
+data <- data %>% mutate(HasLoss = as.factor(if_else(Total_Claim > 0, "yes", "no")))
+
+set.seed(123)
+library(rsample)
+data_split <- initial_split(data, prop = 0.8, strata = "HasLoss")
+data_train <- training(data_split)
+data_test  <- testing(data_split)
+
+# 5. Define formula (same predictors as you used)
+my_formula <- as.formula(
+  paste("Total_Claim ~",
+        paste(c("Insured.age", "Insured.sex", "Car.age", "Marital",
+                "Car.use", "Credit.score", "Region", "Annual.miles.drive", "Years.noclaims",
+                "Territory", "Annualized.pct.time.road", "Total.miles.driven",
+                "Avg.pct.drive.week", "Avg.pct.drive.4hrs", "Avg.pct.drive.wkday",
+                "Avg.pct.drive.rush", "Mean.days.used.week", "Avg.sudden.accel.per.1000mi",
+                "Avg.sudden.brakes.per.1000mi", "Avg.turns.per.1000mi.int.8.12"),
+              collapse = " + "))
+)
+
+# 6. Profile p on the training data (include zeros now)
+p_est <- tweedie.profile(
+  formula = my_formula,
+  data = data_train,
+  p.vec = seq(1.1, 1.9, length = 15),   # start here
+  do.plot = TRUE,
+  do.smooth = TRUE,
+  do.ci = TRUE,
+  method = "interpolation"
+)
+
+# If the warning "True maximum possibly not detected" appears, increase range:
+if (p_est$p.max == max(p_est$p.vec) | p_est$p.max == min(p_est$p.vec)) {
+  p_est <- tweedie.profile(my_formula, data = data_train,
+                           p.vec = seq(1.0, 2.2, length = 25),
+                           do.plot = TRUE, do.smooth = TRUE, do.ci = TRUE,
+                           method = "interpolation")
+}
+
+best_p <- p_est$p.max
+cat("Estimated p:", best_p, "\n")
+
+
+library(cplm)
+tweedie_glm <- cpglm(
+  Total_Claim ~ Insured.age + Insured.sex + Car.age + Marital +
+    Car.use + Credit.score + Region + Annual.miles.drive + Years.noclaims +
+    Territory + Annualized.pct.time.road + Total.miles.driven +
+    Avg.pct.drive.week + Avg.pct.drive.4hrs + Avg.pct.drive.wkday +
+    Avg.pct.drive.rush + Mean.days.used.week + Avg.sudden.accel.per.1000mi +
+    Avg.sudden.brakes.per.1000mi + Avg.turns.per.1000mi.int.8.12 +
+    offset(log(Duration)),
+  data = data_train,
+  link = "log",
+  p = best_p
+)
+summary(tweedie_glm)
+
+str(data)
