@@ -106,7 +106,7 @@ where \( w_+ = w_1 + w_2 + \ldots + w_n \), also follows an exponential dispersi
 This important property, known as reproducibility, ensures that the weighted mean of independent EDMs remains within the same model family, making EDMs especially useful for modeling aggregated data such as insurance claims.
 
 \section{Tweedie Generalized Linear Model}
-The Tweedie Generalized Linear Model (GLM) represents a flexible class within the family of exponential dispersion models, characterized by a mean–variance relationship of the form 
+The Tweedie Generalized Linear Model represents a flexible class within the family of exponential dispersion models, characterized by a mean–variance relationship of the form 
 \[
 \mathrm{Var}(Y_i) = \phi \mu_i^{p},
 \]
@@ -207,8 +207,8 @@ We can express $ M_Y(t) $ as a function of mean $\mu$by using identities in equa
 	M_Y(t) = \exp \left\{ \frac{w}{\phi} \frac{\mu^{2-p}}{2-p} \left[ \left( 1 - \frac{t\phi}{w} \frac{(p-1)}{\mu^{1-p}} \right)^{\frac{2-p}{1-p}} - 1 \right] \right\}, \quad p \neq 1,2.
 \end{equation}
 
-\subsection{Compound Poisson Model}
-The Tweedie distribution with power parameter \(1 < p < 2\) can be expressed as a compound Poisson–Gamma distribution. This representation provides a natural stochastic foundation for modeling insurance claims, which are characterized by a mixture of zero and positive continuous values. To establish this connection, consider a sequence of random variables \(N_i, Z_{i1}, Z_{i2}, \ldots\) satisfying the following assumptions. The number of reported claims \(N_i\) for policy \(i\) follows a Poisson distribution with rate parameter \(\lambda_i w_i > 0\), where \(w_i\) is a known exposure or volume measure. Conditional on \(N_i\), the individual claim amounts \(Z_{il}\) are independent and identically distributed Gamma random variables with shape parameter \(\alpha > 0\) and policy-specific scale parameter \(\tau_i > 0\). Finally, the claim frequency \(N_i\) and claim severities \(Z_{il}\) are assumed to be independent for all \(i\) (\citealp{jorgensen1994fitting}).
+\subsection{Tweedie Compound Poisson Model}
+The Tweedie distribution with power parameter \(1 < p < 2\) can be expressed as a compound Poisson–Gamma distribution. This representation provides a natural stochastic foundation for modeling insurance claims, which are characterized by a mixture of zero and positive continuous values. To establish this connection, consider a sequence of random variables \(N_i, Z_{i1}, Z_{i2}, \ldots\) satisfying the following assumptions. The number of reported claims \(N_i\) for policy \(i\) follows a Poisson distribution with rate parameter \(\lambda_i w_i > 0\), where \(w_i\) is a known exposure or volume measure. Conditional on \(N_i\), the individual claim amounts \(Z_{il}\) are independent and identically distributed Gamma random variables with shape parameter \(\alpha > 0\) and policy-specific scale parameter \(\tau_i > 0\). Finally, the claim frequency \(N_i\) and claim severities \(Z_{il}\) are assumed to be independent for all \(i\), \citet{jorgensen1997theory}.
 
 Under these assumptions, the aggregate claim amount for the \(i\)-th policy is defined as
 \[
@@ -228,7 +228,7 @@ with mean and variance
 \]
 where \(\mu_i\) is the expected claim cost for policy \(i\), and \(\phi\) is the dispersion parameter. 
 
-According to \citealp{jorgensen1994fitting}, the moment generating function (MGF) of \(Y\) is given by
+According to \citet{jorgensen1997theory}, the moment generating function (MGF) of \(Y\) is given by
 \begin{equation}
 	M_Y(t) = M_Z(t / w) = \exp\left\{ \lambda w \left[\left(1 - \frac{t}{\tau w}\right)^{-\alpha} - 1 \right] \right\}, \quad \text{for } \tau w > t.
 	\label{eq:cpg-mgf}
@@ -252,7 +252,7 @@ The requirement that the Gamma shape parameter \(\alpha\) be positive implies th
 
 
 \subsection*{The joint distribution of aggregate claim and claim count}
-Following \citealp{jorgensen1994fitting}, the Tweedie model with power parameter \(1 < p < 2\) can be represented as a compound Poisson–Gamma process. Let \(N\) denote the number of claims and \(Y\) the aggregate claim amount per unit exposure. The joint distribution of \(Y\) and \(N\) can be expressed as
+Following \citet{jorgensen1997theory}, the Tweedie model with power parameter \(1 < p < 2\) can be represented as a compound Poisson–Gamma process. Let \(N\) denote the number of claims and \(Y\) the aggregate claim amount per unit exposure. The joint distribution of \(Y\) and \(N\) can be expressed as
 \[
 f_{Y, N}(y, n) = f_{Y \mid N}(y \mid n) f_{N}(n), \quad y > 0, \, n > 0,
 \]
@@ -336,10 +336,10 @@ where the profile log-likelihood is expressed as
 
 
 
-Here, \(\ell(\widetilde{\boldsymbol{\beta}}_p, \widetilde{\phi}_p, p)\) denotes the joint profile log-likelihood evaluated at \((\widetilde{\boldsymbol{\beta}}_{p}, \widetilde{\phi}_{p}, p)\), computed using the Tweedie compound Poisson density approximation techniques described by \citet{dunn2005series}. Once \(\widehat{p}\) is obtained, the final maximum likelihood estimates \(\widehat{\boldsymbol{\beta}}\) and \(\widehat{\phi}\) are obtained by refitting the Tweedie GLM with the estimated power parameter.
+Here, \(\ell(\widetilde{\boldsymbol{\beta}}_p, \widetilde{\phi}_p, p)\) denotes the joint profile log-likelihood evaluated at \((\widetilde{\boldsymbol{\beta}}_{p}, \widetilde{\phi}_{p}, p)\), computed using the Tweedie compound Poisson density approximation techniques described by \citet{dunn2001}. Once \(\widehat{p}\) is obtained, the final maximum likelihood estimates \(\widehat{\boldsymbol{\beta}}\) and \(\widehat{\phi}\) are obtained by refitting the Tweedie GLM with the estimated power parameter.
 
 
-\section{Assessing the Adequacy of the Tweedie Generalized linear model}
+\section{Assessing the Adequacy of fitted Tweedie Generalized linear model}
 To evaluate the adequacy of the fitted Tweedie Generalized linear model, this study employs two statistical procedures: the deviance statistic and the Wald test. These methods assess different aspects of model performance. 
 \subsection{Deviance Statistic}
 The deviance statistic is a likelihood-based measure used to assess the overall fit of a generalized linear model. In the context of the Tweedie GLM, deviance compares how well the fitted model explains the data relative to a simpler model with no predictors (the null model).

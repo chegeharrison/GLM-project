@@ -1,159 +1,277 @@
-#Load Required Libraries
+########################################
+# 📘 Load Required Libraries
 ########################################
 library(tidyverse)
 library(cplm)
 library(rsample)
-library(statmod)   # for tweedie.profile
+library(statmod)
 library(gridExtra)
 library(scales)
+library(janitor)
+library(skimr)
+library(tweedie)
+library(broom)
+library(xtable)
+library(dplyr)
+library(aod)
 
-#Read the aggregated data set####
-data <- read_csv("/home/harrry/Documents/project/data/telematics_data.csv")
-
-
- #Data Preparation
 ########################################
+# 📂 Step 1: Load and Inspect Data
+########################################
+data <- read_csv("/home/harrry/Documents/project/data/cleaned_no_multicollinearity.csv", show_col_types = FALSE)
+str(data)
+colSums(is.na(data))
 
-# Replace missing values and compute Aggregate Claim
+########################################
+# 🧩 Step 2: Data Cleaning
+########################################
+categorical_vars <- c("Insured.sex", "Marital", "Car.use", "Region")
 data <- data %>%
-  mutate(
-    AMT_Claim = if_else(is.na(AMT_Claim), 0, AMT_Claim),
-    NB_Claim  = if_else(is.na(NB_Claim), 0, NB_Claim),
-    Aggregate_Claim = NB_Claim * AMT_Claim,
-    HasLoss = as.factor(if_else(Aggregate_Claim > 0, "yes", "no"))
-  )
+  mutate(across(all_of(categorical_vars), as.factor),
+         Car.age = ifelse(Car.age < 0, 0, Car.age),
+         Duration = ifelse(Duration <= 0, 1, Duration))
 
-# Convert categorical variables
-data <- data %>%
-  mutate(
-    Insured.sex = as.factor(Insured.sex),
-    Marital     = as.factor(Marital),
-    Car.use     = as.factor(Car.use),
-    Region      = as.factor(Region)
-  )
 
-# Filter out invalid car ages
-data <- data %>% filter(Car.age >= 0)
-
-########################################
-# 2. Exploratory Visualizations
-########################################
-
-# Number of claims distribution (include zeros)
-# 1. Claim frequency WITH zeros
-p1 <- ggplot(data, aes(x = NB_Claim)) +
-  geom_histogram(binwidth = 1, fill = "steelblue", color = "black") +
-  labs(title = "Claim Frequency (with zeros)",
+############################################
+# Visulations
+##########################################
+# Data visualization ####
+# Plot 1: Histogram of Number of Claims
+p1 <- ggplot(data %>% filter(NB_Claim > 0), aes(x = NB_Claim)) +
+  geom_histogram(binwidth = 1, fill = "skyblue", color = "black") +
+  labs(title = "Histogram of Number of Claims", 
        x = "Number of Claims", y = "Count") +
   theme_minimal()
 
-# 2. Claim frequency WITHOUT zeros
-p2 <- ggplot(subset(data, NB_Claim > 0), aes(x = NB_Claim)) +
-  geom_histogram(binwidth = 1, fill = "tomato", color = "black") +
-  labs(title = "Claim Frequency (without zeros)",
-       x = "Number of Claims", y = "Count") +
+# Plot 2: Histogram of Non-Zero Claim Amounts
+p2 <- ggplot(data %>% filter(AMT_Claim > 0), aes(x = AMT_Claim)) +
+  geom_histogram(bins = 20, fill = "tomato", color = "black") +
+  scale_x_log10(labels = scales::comma) +
+  labs(title = "Histogram of Claim Amounts", 
+       x = "Claim Amount (USD)", y = "Count") +
   theme_minimal()
 
-# 3. Aggregate claim distribution (without zeros)
-# Plot 3: Histogram of Aggreagate Claims (log scale)
+# Plot 3: Histogram of Aggregate Claims (log scale)
 p3 <- ggplot(data %>% filter(Aggregate_Claim > 0), aes(x = Aggregate_Claim)) +
   geom_histogram(bins = 30, fill = "purple", color = "black") +
   scale_x_log10(labels = scales::comma) +
-  labs(title = "Histogram of Aggregate Claims ", x = "Aggregate Claim", y = "Count") +
+  labs(title = "Histogram of Aggregate Claims", 
+       x = "Aggregate Claim (USD)", y = "Count") +
   theme_minimal()
 
-
-# Arrange the three plots side by side
+# Arrange all three side by side
 grid.arrange(p1, p2, p3, ncol = 3)
 
 ########################################
-# 3. Split Data into Training and Testing Sets
+# 🧮 Step 3: Define Response & HasLoss Indicator
+########################################
+data <- data %>%
+  mutate(
+    HasLoss = if_else(AMT_Claim > 0 | NB_Claim > 0, 1L, 0L),
+    Aggregate_Claim = AMT_Claim / Duration
+  )
+
+########################################
+# ✂️ Step 4: Stratified Train-Test Split
 ########################################
 set.seed(123)
-data_split <- initial_split(data, prop = 0.8, strata = "HasLoss")
-data_train <- training(data_split)
-data_test  <- testing(data_split)
+split <- initial_split(data, prop = 0.8, strata = "HasLoss")
+train <- training(split)
+test  <- testing(split)
 
 ########################################
-# 4. Model Specification
+# ⚙️ Step 5: Define Predictors and Model Formula
 ########################################
-
-# Define model formula (with Duration offset)
-my_formula <- as.formula(
-  paste("Aggregate_Claim ~",
-        paste(c(
-          "Insured.age", "Insured.sex", "Car.age", "Marital",
-          "Car.use", "Credit.score", "Region", "Annual.miles.drive",
-          "Years.noclaims", "Territory", "Annualized.pct.time.road",
-          "Total.miles.driven", "Avg.pct.drive.week", "Avg.pct.drive.4hrs",
-          "Avg.pct.drive.wkday", "Avg.pct.drive.rush", "Mean.days.used.week",
-          "Avg.sudden.accel.per.1000mi", "Avg.sudden.brakes.per.1000mi",
-          "Avg.turns.per.1000mi.int.8.12", "offset(log(Duration))"
-        ), collapse = " + "))
+predictors <- c(
+  "Insured.age", "Insured.sex", "Car.age", "Marital", "Car.use", "Credit.score",
+  "Region", "Annual.miles.drive", "Total.miles.driven", "Annual.pct.driven",
+  "Years.noclaims", "Night.drive", "Rush.hour.drive",
+  "Agg.behavior", "Turning.intensity"
+)
+formula_tweedie <- as.formula(
+  paste(" AMT_Claim ~", paste(predictors, collapse = " + "))
 )
 
 ########################################
-# 5. Estimate Tweedie Power Parameter (p)
+# 🧠 Step 6: Estimate Power Index Parameter (p)
 ########################################
-
-withCallingHandlers({
-  suppressWarnings({
-    p_est <- tweedie.profile(
-      formula = my_formula,
-      data = data_train,
-      p.vec = seq(1.1, 1.7, length = 13),
-      do.plot = TRUE,
-      do.smooth = TRUE,
-      do.ci = TRUE,
-      method = "series"
-    )
-  })
-}, warning = function(w) {
-  if (any(grepl("glm.fit: algorithm did not converge|step size truncated|non-list contrasts", w$message))) {
-    invokeRestart("muffleWarning")
-  }
-})
-
-best_p <- p_est$p.max
-cat("Estimated Tweedie power parameter (p):", round(best_p, 4), "\n")
+tweedie_power <- tweedie.profile(
+  formula    = formula_tweedie,
+  data       = train,
+  p.vec      = seq(1.1, 1.9, length = 15),
+  offset     = log(train$Duration),
+  do.plot    = TRUE,          # This will generate the plot
+  do.smooth  = TRUE,
+  do.ci      = TRUE,
+  method     = "interpolation",
+  verbose    = FALSE
+)
 
 ########################################
-# 6. Fit Final Tweedie GLM
+# Extract the estimated p
+p_hat <- tweedie_power$p.max
+# ✅ Add vertical line at the estimated p
+abline(v = p_hat, col = "red", lty = 2, lwd = 2)
+cat("Estimated Tweedie power parameter (p̂):", round(p_hat, 3), "\n")
+
+
+
+########################################
+# 📘 Fit Tweedie GLM with estimated p
 ########################################
 
-final_model <- cpglm(
-  formula = my_formula,
-  data = data_train,
+# Reuse p_hat from tweedie.profile
+p_hat <- tweedie_power$p.max
+cat("Using estimated power index p =", p_hat, "\n")
+
+# Define Tweedie GLM formula with offset for exposure
+formula_tweedie_glm <- as.formula(
+  paste("AMT_Claim ~", paste(predictors, collapse = " + "), " + offset(log(Duration))")
+)
+
+# Fit Tweedie GLM (compound Poisson–Gamma)
+tweedie_glm <- cpglm(
+  formula = formula_tweedie_glm,
+  data = train,
   link = "log",
-  p = best_p
+  p = p_hat
+)
+# View summary of the fitted model
+summary(tweedie_glm)
+
+
+
+# Extract summary table
+smry <- summary(tweedie_glm)
+
+
+# Build coefficient table
+coef_table <- as.data.frame(smry$coefficients)
+# Print with xtable
+xtable(coef_table, 
+       digits = c(0, 4, 4, 3, 4),  # specify decimals for each column
+       caption = "Parameter Estimation of Tweedie Compound Poisson Gamma Distribution",
+       label = "tab:cpgamma")
+
+#########################
+#Significant Parameters
+#########################
+# ✅ Filter significant parameters (p < 0.05)
+sig_table <- coef_table %>%
+  filter(`Pr(>|t|)` < 0.05)
+
+# ✅ Print LaTeX table of significant parameters
+print(
+  xtable(sig_table,
+         digits = c(0, 4, 4, 3, 4),   # same formatting as your full table
+         caption = "Significant Parameters of Tweedie Compound Poisson Gamma Distribution (5% Level)",
+         label = "tab:sig_cpgamma"),
+  include.rownames = TRUE,
+  caption.placement = "top",
+  comment = FALSE
 )
 
-summary(final_model)
+#####
+#reduce
+#-----------------------------------------------#
+# Reduced Compound Poisson Gamma (Tweedie) Model
+#-----------------------------------------------#
 
-########################################
-# Distribution of Claim Frequency (NB_Claim)
-########################################
 
-# (a) Including zeros — overall frequency
-p_freq_all <- ggplot(data, aes(x = NB_Claim)) +
-  geom_histogram(binwidth = 1, fill = "skyblue", color = "black") +
-  labs(
-    title = "Distribution of Claim Frequency (Including Zeros)",
-    x = "Number of Claims per Policy",
-    y = "Count"
-  ) +
-  theme_minimal()
+reduced_predictors <- c(
+  "Car.age", "Car.use", "Credit.score", 
+  "Annual.miles.drive", "Annual.pct.driven",
+  "Years.noclaims", "Rush.hour.drive",
+  "Agg.behavior"
+)
 
-# (b) Excluding zeros — conditional on having a claim
-p_freq_pos <- ggplot(data %>% filter(NB_Claim > 0), aes(x = NB_Claim)) +
-  geom_histogram(binwidth = 1, fill = "tomato", color = "black") +
-  labs(
-    title = "Distribution of Claim Frequency (Nonzero Only)",
-    x = "Number of Claims (for Claiming Policies)",
-    y = "Count"
-  ) +
-  theme_minimal()
+reduced_formula_tweedie <- as.formula(
+  paste("AMT_Claim ~", paste(reduced_predictors, collapse = " + "), "+ offset(log(Duration))")
+)
 
-grid.arrange(p_freq_all, p_freq_pos, ncol = 2)
+reduced_tweedie_glm <- cpglm(
+  formula = reduced_formula_tweedie,
+  data = train,
+  link = "log",
+  p = p_hat
+)
+
+summary(reduced_tweedie_glm)
+
+
+###
+# STEP: MODEL ADEQUACY ASSESSMENT
+# --- Deviance Statistic Test for Model Adequacy ---
+
+# Null model (intercept-only)
+formula_null <- AMT_Claim ~ 1 + offset(log(Duration))
+tweedie_null <- glm(
+  formula = formula_null,
+  family = tweedie(var.power = p_hat, link.power = 0),
+  data = train
+)
+
+# Fitted Tweedie GLM model
+tweedie_glm <- glm(
+  formula = reduced_formula_tweedie,
+  family = tweedie(var.power = p_hat, link.power = 0),
+  data = train
+)
+
+# Extract deviances
+null_deviance      <- tweedie_null$deviance
+residual_deviance  <- tweedie_glm$deviance
+df_diff            <- tweedie_null$df.residual - tweedie_glm$df.residual
+
+# Deviance statistic (goodness of fit test)
+deviance_stat <- null_deviance - residual_deviance
+p_value <- pchisq(deviance_stat, df = df_diff, lower.tail = FALSE)
+
+
+# Display results
+cat("=== Deviance Goodness-of-Fit Test ===\n")
+cat("Null Deviance:      ", round(null_deviance, 3), "\n")
+cat("Residual Deviance:  ", round(residual_deviance, 3), "\n")
+cat("Deviance Statistic: ", round(deviance_stat, 3), "\n")
+cat("Degrees of Freedom: ", df_diff, "\n")
+cat("p-value:            ", format.pval(p_value, digits = 4), "\n")
+
+####
+#Wald Test
+####
+
+# Extract coefficient table
+coefs <- summary(tweedie_glm)$coefficients
+
+# Compute Wald statistics (z^2)
+wald_stat <- coefs[, "Estimate"]^2 / coefs[, "Std. Error"]^2
+
+# p-values from chi-squared distribution
+p_wald <- pchisq(wald_stat, df = 1, lower.tail = FALSE)
+
+# Combine into a results table
+wald_table <- data.frame(
+  Estimate = coefs[, "Estimate"],
+  Std_Error = coefs[, "Std. Error"],
+  z_value = coefs[, "t value"],  # 't value' in glm output is actually z for large n
+  Wald_Statistic = wald_stat,
+  df = 1,
+  p_value = p_wald,
+  stringsAsFactors = FALSE
+)
+
+# Round for presentation
+wald_table <- round(wald_table, 5)
+
+# Print
+print(wald_table)
+
+
+####
+#Prediction
+
+
+
+
 
 

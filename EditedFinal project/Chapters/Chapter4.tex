@@ -6,45 +6,44 @@
 \section{Introduction}
 This chapter presents the empirical results from the analysis and interprets the findings of the fitted statistical models. Section 4.2 describes the dataset and provides summary statistics for key variables. Section 4.3 evaluates alternative members of the Tweedie GLM family and justifies the selection of the Compound Poisson–Gamma model based on information criteria. Section 4.4 presents the estimated model parameters and interprets the significant predictors in terms of their practical impact on aggregate claims. Section 4.5 assesses model adequacy using deviance and Wald tests. Section 4.6 outlines the prediction procedure for aggregate claim amounts, compares the predicted and observed distributions, and discusses patterns revealed by the model. Finally, Section 4.7 evaluates prediction accuracy using appropriate error and deviance metrics, summarising the model’s reliability for actuarial applications.
 \section{Data Description}
-The dataset used in this study was obtained from \url{https://www2.math.uconn.edu/~valdez/data.html}. It consists of 100,000 auto insurance policies and includes detailed information on driver demographics, claims history, and telematics-based behavioral data. The dataset contains 22 explanatory variables in addition to the response and offset variables. A description of these variables is provided in Table~\ref{tab:insurance_vars}.
+The dataset used in this study was obtained from \url{https://www2.math.uconn.edu/~valdez/data.html}. It consists of 100,000 auto insurance policies and includes detailed information on driver demographics, claims history, and telematics-based behavioral data. The dataset contains a total of 20 variables, including two claim-related components: the number of claims and the aggregated amount of claims. The aggregate claim variable was derived by combining these two components and was used as the response variable in this study. The number of claims records the frequency of claims per policy, ranging from 0 to 3, with 95.7\% recording no claims, 4.06\% reporting one claim, 0.20\% reporting two claims, and 0.011\% reporting three claims. The claim amount represents the total monetary value of all claims made within a policy period, ranging from \$0 to \$104,074.90, with a mean value of \$137.60. A description of these variables is provided in Table~\ref{tab:insurance_vars}.
 
-Before proceeding to model fitting, several data cleaning and preparation steps were undertaken. The dataset was checked for missing values, and observations with implausible or erroneous entries, such as negative vehicle ages, were removed. Categorical variables such as sex, marital status, car usage, region, and territory were converted into factor variables to ensure that the generalized linear modeling framework correctly treated them as categorical predictors. Continuous predictors such as driver age, vehicle age, credit score, annual miles driven, and telematics-based measures were retained on their original scales. This decision was made to preserve interpretability of estimated model coefficients, where a one-unit change in the predictor has a direct and meaningful interpretation. No standardization or transformation of predictors was applied at this stage.
+The dataset was examined for missing values, and none were found. Negative vehicle ages were corrected to zero, and policy durations less than one day were adjusted to one. Categorical variables such as gender, marital status, car use, and region were converted into factors to ensure proper handling in the modeling framework. Continuous predictors including driver age, vehicle age, credit score, annual miles driven, and telematics-based metrics such as driving intensity, night driving ratio, and aggressiveness index were retained on their natural scales for interpretability. No standardization or transformation of predictors was applied at this stage.
 
 \begin{table}[hptb]
 	\centering
 	\caption{Description of aggregated insurance dataset variables}
 	\label{tab:insurance_vars}
-	\begin{tabular}{lp{10cm}}
+	\begin{tabular}{lp{12cm}}
 		\hline
 		\textbf{Variable} & \textbf{Description} \\
 		\hline
-		Insured.age & Age of insured driver, in years. \\
-		Insured.gender & Gender of insured driver (Male/Female). \\
-		Car.age & Age of vehicle, in years. \\
-		Marital.status & Single/Married. \\
-		Car.use & Use of vehicle: Private, Commute, Farmer, Commercial. \\
-		Credit.score & Credit score of insured driver. \\
-		Region & Type of region where driver lives: rural, urban. \\
-		Annual.miles.drive & Annual miles expected to be driven (declared or calculated). \\
-		Years.noclaims & Number of years without any claims. \\
-		Territory & Territorial location of vehicle. \\
-		Annualized.pct.time.road & Annualized percentage of time spent on the road. \\
-		Total.miles.driven & Total distance driven in miles. \\
-		Avg.pct.drive.week & Average percent of driving per week. \\
-		Avg.pct.drive.4hrs & Average percent of driving within a 4-hour window. \\
-		Avg.pct.drive.wkday & Average percent of driving during weekdays. \\
-		Avg.pct.drive.wkend & Average percent of driving during weekends. \\
-		Avg.pct.drive.rush & Average percent of driving during rush hours. \\
-		Mean.days.used.week & Mean number of days the vehicle is used per week. \\
-		Avg.sudden.accel.per.1000mi & Average number of sudden accelerations per 1000 miles. \\
-		Avg.sudden.brakes.per.1000mi & Average number of sudden brakes per 1000 miles. \\
-		Avg.turns.per.1000mi.int.8-12 & Average number of turns per 1000 miles with intensity 08/09/10/11/12. \\
-		Duration & Policy duration (used as offset in models). \\
-		Aggregate.claim & Aggregate claim amount during observation. \\
+		Duration & Policy coverage period in days. \\
+		Insured age & Age of the insured driver (years). \\
+		Insured sex & Gender of the insured driver (Male/Female). \\
+		Car age & Age of the vehicle (years). \\
+		Marital & Marital status of the insured (Single/Married). \\
+		Car use & Use of the vehicle (Private, Commute, Farmer, Commercial). \\
+		Credit score & Creditworthiness score of the insured. \\
+		Region & Type of residential area (Urban/Rural). \\
+		Annual miles driven & Total annual distance driven (miles). \\
+		Total miles driven & Cumulative mileage driven. \\
+		Annual percent driven & Annualized percentage of time spent on the road.\\
+		Years no claims & Consecutive years without a claim. \\
+		Territory & Geographic underwriting code of the vehicle location. \\
+		Weekly driving intensity & Mean percentage of weekly driving intensity. \\
+		Night drive & Mean percentage of driving during night hours. \\
+		Rush hour drive & Mean percentage of driving during rush hours. \\
+		Aggressiveness index & Composite index of acceleration and braking intensity(per 1000 miles). \\
+		Turning intensity & Mean level of left and right turn intensity. \\
+		Number of claims & Number of claims during the policy period. \\
+		Claim amount & Aggregate claim amount during the policy period.(USD) \\
 		\hline
 	\end{tabular}
 \end{table}
+The policy coverage period (Duration) ranges from 22 to 366 days, representing both short-term and full-year insurance policies. The age of insured drivers varies between 16 and 103 years, indicating a diverse portfolio covering both young and elderly drivers. Vehicle age (Car age) ranges from 0 to 20 years, with a small proportion of negative values originally present due to future model registrations, which were corrected during preprocessing. The variable (Years no claims) records the consecutive claim-free years for each driver, with values ranging from 0 to 79, and is always less than the insured’s age. The (Territory) variable represents a geographic underwriting code with 55 unique labels corresponding to regional market segments used by the insurer. The \textit{Region} variable provides a broader classification, distinguishing between rural and urban residential areas, which may reflect differences in driving exposure and claim risk. The (Annual miles drive) variable represents the annual distance covered by each insured vehicle, expressed as the proportion of days driven within a year. Weekly driving intensity represents the mean percentage of weekly vehicle usage, while (Night drive) and (Rush hour drive) measure the proportion of driving occurring during night hours and peak traffic periods, respectively. The (Aggressiveness index) is a composite metric derived from acceleration and braking patterns per 1000 miles, and (Turning intensity) quantifies the average frequency and sharpness of turns.
 
+The visualization presented in Figure~\ref{fig:claims_histograms} provides a detailed examination of the distributional patterns of claim-related variables, namely the number of claims, the claim amount, and the aggregate claim amount.
 
 \begin{figure}[hptb]
 	\centering
@@ -53,77 +52,54 @@ Before proceeding to model fitting, several data cleaning and preparation steps 
 	\label{fig:claims_histograms}
 \end{figure}
 
-In addition, a derived variable, Aggregate Claim, was created as the product of claim frequency and claim severity, and policy duration was included as an offset in the modeling process to account for exposure. For the purposes of exploratory data visualization and diagnostics, claim amounts were trimmed at the 99th percentile to improve the clarity of plots. However, all statistical modeling was carried out using the original, untrimmed data, except in cases where models required strictly positive values, in which case only non-zero subsets were considered. 
+Each histogram was plotted after filtering out zero-claim observations to focus specifically on the behavior of policies that recorded at least one claim. Additionally, the claim amount and aggregate claim variables were plotted on a logarithmic scale to account for their strong right-skewness and to enhance interpretability. This approach allows clearer insights into the characteristics of positive claims while acknowledging that zero-claim observations represent a distinct structural component in the data.
+ 
+ The first histogram illustrates the distribution of the number of claims among policyholders who reported at least one claim. The plot reveals that the majority of claim-active policies registered only a single claim, with very few instances of multiple claims. By excluding zero claims, the distribution shifts its focus from overall claim incidence to the behavior of positive claim frequencies, effectively highlighting the rare occurrence of repeat claims. However, this exclusion does not imply that zero-claim records are irrelevant; rather, they form a critical part of the dataset and correspond to the point mass at zero in the Tweedie compound distribution. These zero outcomes capture the no-loss exposure characteristic common in auto insurance portfolios, where most policyholders do not file any claims during the policy period.
+ 
+ The second histogram presents the distribution of individual claim amounts among policies with at least one claim. The use of a logarithmic scale reveals a more symmetric shape, indicating that after transformation, the claim amounts approximate a log-normal distribution. This adjustment effectively reduces the influence of extreme high-value claims, allowing better visualization of the central tendency within the majority of claim amounts. The result suggests that claim severity varies widely but tends to cluster around moderate values, a common feature in insurance loss data.
+ 
+ The third histogram displays the distribution of aggregate claim amounts, which represent the total losses per policy and combine both frequency and severity components. When plotted on a logarithmic scale, the distribution appears smoother and less skewed, showing a concentration of observations within a moderate range of aggregate losses. This pattern supports the assumption that aggregate claims follow a semi-continuous distribution, characterized by a mass of zeros and a continuous positive tail.
 
 
-Visual exploration of the dataset was carried out to examine the empirical distribution of the response variables. Histograms were generated for claim frequency, claim severity, and total claim amounts. The distribution of claim frequency revealed that most policies recorded no claims and that, among those with positive claims, the majority had only one claim. The number of policies with multiple claims decreased rapidly, indicating that repeat claims within the same policy year were relatively uncommon. To properly represent this discrete count distribution, the final histogram was plotted on the raw scale with a binwidth of one, avoiding the artificial bar around zero that was present in earlier log-transformed plots. The distribution of claim amounts, on the other hand, exhibited significant right skewness, with most claims being relatively small but a few extremely large values creating a heavy tail. To enhance interpretability, the histogram was presented with a logarithmic scale on the x-axis, which compresses the extreme values while still illustrating the underlying skewed structure. The same pattern was observed in the total claim amounts, where the majority of policies accumulated very low aggregate claims while a small fraction of policies contributed disproportionately large totals. Again, a logarithmic scale was used in the visualization to reveal the underlying distributional structure. These visualizations are presented in Figure~\ref{fig:claims_histograms}.
-
-
-
-\section{The Fitted Generalized Linear Models}
+\section{Parameter estimates of the fitted model}
 A set of compound generalized linear models were fitted to the aggregate auto insurance claims data in order to identify the most appropriate distributional assumption. These models combine a Poisson distribution for the number of claims with alternative specifications for claim severity, enabling the joint modeling of frequency and severity. The candidate models considered in this study were the Compound Poisson–Gamma, Compound Poisson–Lognormal, Compound Poisson–Inverse Gaussian, and Compound Poisson–Exponential. Each model was fitted using a log link function.
 
-\subsection{The Selected Model.}
-Among the candidate compound generalized linear models fitted to the data, the most appropriate model was identified based on model selection criteria. Specifically, the Akaike Information Criterion and the Bayesian Information Criterion were employed to evaluate relative model performance. The model with the lowest AIC and BIC values was considered to provide the best fit, as it achieves an optimal balance between goodness-of-fit and model complexity. 
-% latex table generated in R 4.5.1 by xtable 1.8-4 package
-% Sun Sep 14 16:05:40 2025
-\begin{table}[ht]
-	\centering
-	\caption{AIC and BIC values for compound distribution candidates} 
-	\label{tab:model_selection2}
-	\begin{tabular}{lrr}
-		\hline
-		Model & AIC & BIC \\ 
-		\hline
-		Compound Poisson Gamma & 55297.11 & 55605.48 \\ 
-		Compound Poisson Lognormal & 61295.81 & 61578.48 \\ 
-		Compound Poisson IG & 64529.21 & 64715.66 \\ 
-		Compound Poisson Exponential & 61481.60 & 61668.05 \\ 
-		\hline
-	\end{tabular}
-\end{table}
 
-
-Table~\ref{tab:model_selection2} presents the AIC and BIC values for the four models. The Compound Poisson–Gamma model achieved the lowest values for both criteria, indicating the best overall fit among the candidates. This model is therefore used as the distributional assumption for subsequent parameter estimation and inference. While other compound distributions, such as Poisson–Lognormal or Poisson–Inverse Gaussian, can also model zero-inflated continuous outcomes, they are outside the Tweedie family and require different estimation approaches, and were not considered within the scope of this study.
 
 \subsection{Parameter estimates of the Fitted Compound Poisson–Gamma Model}
 The Compound Poisson Gamma model was first fitted to the aggregate claims data including all available covariates. Table~\ref{tab:cpg_full_params} presents the parameter estimates, standard errors, test statistics, and corresponding p-values from the full model.
 % latex table generated in R 4.5.1 by xtable 1.8-4 package
-% Sun Sep 14 16:10:10 2025
+% Sun Oct 12 15:35:55 2025
 \begin{table}[ht]
 	\centering
-	\caption{Parameter Estimation of Compound Poisson Gamma Distribution} 
-	\label{tab:cpg_full_params}
 	\begin{tabular}{lrrrr}
 		\hline
 		& Estimate & Std. Error & t value & Pr($>$$|$t$|$) \\ 
 		\hline
-		(Intercept) & 5.4900 & 0.5172 & 10.614 & 0.0000 \\ 
-		Insured.age & -0.0004 & 0.0029 & -0.138 & 0.8906 \\ 
-		Insured.sexMale & 0.0122 & 0.0508 & 0.240 & 0.8104 \\ 
-		Car.age & -0.0370 & 0.0073 & -5.072 & 0.0000 \\ 
-		MaritalSingle & -0.0130 & 0.0563 & -0.231 & 0.8173 \\ 
-		Car.useCommute & 0.0873 & 0.1338 & 0.653 & 0.5139 \\ 
-		Car.useFarmer & -0.8285 & 0.3712 & -2.232 & 0.0257 \\ 
-		Car.usePrivate & 0.0691 & 0.1407 & 0.491 & 0.6233 \\ 
-		Credit.score & -0.0028 & 0.0003 & -9.203 & 0.0000 \\ 
-		RegionUrban & -0.1199 & 0.0702 & -1.709 & 0.0875 \\ 
-		Annual.miles.drive & 0.0000 & 0.0000 & 0.857 & 0.3915 \\ 
-		Years.noclaims & -0.0081 & 0.0027 & -2.976 & 0.0029 \\ 
-		Territory & -0.0004 & 0.0011 & -0.371 & 0.7109 \\ 
-		Annualized.pct.time.road & -0.5000 & 0.1277 & -3.917 & 0.0001 \\ 
-		Total.miles.driven & -0.0000 & 0.0000 & -2.784 & 0.0054 \\ 
-		Avg.pct.drive.week & -29.1065 & 47.1503 & -0.617 & 0.5371 \\ 
-		Avg.pct.drive.4hrs & -37.7581 & 24.9433 & -1.514 & 0.1302 \\ 
-		Avg.pct.drive.wkday & 5.6524 & 9.4074 & 0.601 & 0.5480 \\ 
-		Avg.pct.drive.rush & 0.3817 & 0.4867 & 0.784 & 0.4330 \\ 
-		Mean.days.used.week & -0.0508 & 0.0323 & -1.571 & 0.1164 \\ 
-		Avg.sudden.accel.per.1000mi & 0.0068 & 0.0024 & 2.770 & 0.0056 \\ 
-		Avg.sudden.brakes.per.1000mi & 0.0075 & 0.0019 & 3.903 & 0.0001 \\ 
-		Avg.turns.per.1000mi.int.8.12 & -0.0000 & 0.0000 & -0.769 & 0.4417 \\ 
+		(Intercept) & 2.7697 & 0.4087 & 6.776 & 0.0000 \\ 
+		Insured.age & 0.0063 & 0.0041 & 1.533 & 0.1252 \\ 
+		Insured.sexMale & 0.0642 & 0.0695 & 0.924 & 0.3553 \\ 
+		Car.age & -0.0904 & 0.0092 & -9.808 & 0.0000 \\ 
+		MaritalSingle & 0.0431 & 0.0759 & 0.567 & 0.5704 \\ 
+		Car.useCommute & -0.0287 & 0.1881 & -0.153 & 0.8787 \\ 
+		Car.useFarmer & -1.5177 & 0.5525 & -2.747 & 0.0060 \\ 
+		Car.usePrivate & -0.1703 & 0.2001 & -0.851 & 0.3946 \\ 
+		Credit.score & -0.0062 & 0.0004 & -16.341 & 0.0000 \\ 
+		RegionUrban & 0.0038 & 0.0893 & 0.043 & 0.9658 \\ 
+		Annual.miles.drive & 0.0000 & 0.0000 & 4.912 & 0.0000 \\ 
+		Total.miles.driven & 0.0000 & 0.0000 & 1.085 & 0.2778 \\ 
+		Annual.pct.driven & 2.0352 & 0.1555 & 13.088 & 0.0000 \\ 
+		Years.noclaims & -0.0182 & 0.0038 & -4.845 & 0.0000 \\ 
+		Night.drive & 3.2658 & 5.3868 & 0.606 & 0.5443 \\ 
+		Rush.hour.drive & -1.9843 & 0.6434 & -3.084 & 0.0020 \\ 
+		Agg.behavior & 0.0057 & 0.0004 & 13.641 & 0.0000 \\ 
+		Turning.intensity & 0.0000 & 0.0000 & 1.693 & 0.0904 \\ 
 		\hline
 	\end{tabular}
+	\caption{Parameter Estimation of Tweedie Compound Poisson Gamma Distribution} 
+	\label{tab:cpgamma}
 \end{table}
+
 
 The full model results indicate that not all covariates make a statistically significant contribution to explaining variation in aggregate claim amounts. Among the demographic variables, insured age, sex, marital status, and territory show no meaningful association with claims, as reflected by their large p-values. By contrast, car age exhibits a negative and highly significant effect, suggesting that older vehicles are associated with lower expected claim costs, possibly due to reduced market value or less intensive use.
 
@@ -133,30 +109,26 @@ Similarly, the coefficient for credit score is negative and strongly significant
 Table~\ref{tab:cpg_significant_params} presents the estimated coefficients, standard errors, $t$-values, and $p$-values for the reduced Compound Poisson–Gamma model fitted to the aggregate claim amounts. The reduced model was obtained by retaining only those predictors that were statistically significant at the 5\% level in the full model.
 
 % latex table generated in R 4.5.1 by xtable 1.8-4 package
-% Sun Sep 14 16:21:48 2025
+% Sun Oct 12 15:43:12 2025
 \begin{table}[ht]
 	\centering
-	\caption{Parameter Estimation of Reduced Compound Poisson Gamma Distribution} 
-	\label{tab:cpg_significant_params}
 	\begin{tabular}{lrrrr}
-		\hline
-		& Estimate & Std. Error & t value & Pr($>$$|$t$|$) \\ 
-		\hline
-		(Intercept) & 5.0214 & 0.2790 & 17.998 & 0.0000 \\ 
-		Car.age & -0.0368 & 0.0073 & -5.005 & 0.0000 \\ 
-		Car.useCommute & 0.0954 & 0.1311 & 0.728 & 0.4668 \\ 
-		Car.useFarmer & -0.8254 & 0.3711 & -2.224 & 0.0262 \\ 
-		Car.usePrivate & 0.0660 & 0.1343 & 0.491 & 0.6233 \\ 
-		Credit.score & -0.0027 & 0.0003 & -9.008 & 0.0000 \\ 
-		Years.noclaims & -0.0080 & 0.0019 & -4.109 & 0.0000 \\ 
-		Annualized.pct.time.road & -0.5559 & 0.1231 & -4.515 & 0.0000 \\ 
-		Total.miles.driven & -0.0000 & 0.0000 & -2.962 & 0.0031 \\ 
-		Avg.pct.drive.4hrs & -34.7978 & 25.0600 & -1.389 & 0.1651 \\ 
-		Avg.sudden.accel.per.1000mi & 0.0065 & 0.0025 & 2.626 & 0.0087 \\ 
-		Avg.sudden.brakes.per.1000mi & 0.0068 & 0.0019 & 3.580 & 0.0003 \\ 
-		\hline
+		\toprule
+		Term & Estimate & Std. Error & t value & Pr($>$$|$t$|$) \\ 
+		\midrule
+		(Intercept) & 2.7697 & 0.4087 & 6.7763 & 0.0000 \\ 
+		Car.age & -0.0904 & 0.0092 & -9.8082 & 0.0000 \\ 
+		Car.useFarmer & -1.5177 & 0.5525 & -2.7468 & 0.0060 \\ 
+		Credit.score & -0.0062 & 0.0004 & -16.3411 & 0.0000 \\ 
+		Annual.miles.drive & 0.0000 & 0.0000 & 4.9123 & 0.0000 \\ 
+		Annual.pct.driven & 2.0352 & 0.1555 & 13.0882 & 0.0000 \\ 
+		Years.noclaims & -0.0182 & 0.0038 & -4.8449 & 0.0000 \\ 
+		Rush.hour.drive & -1.9843 & 0.6434 & -3.0842 & 0.0020 \\ 
+		Agg.behavior & 0.0057 & 0.0004 & 13.6409 & 0.0000 \\ 
+		\bottomrule
 	\end{tabular}
-	
+	\caption{Significant Parameters of Tweedie Compound Poison Gamma Model ($\alpha$ = 0.05)} 
+	\label{tab:sig_cpgamma}
 \end{table}
 
 
