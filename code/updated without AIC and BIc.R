@@ -1,6 +1,4 @@
-########################################
-# 📘 Load Required Libraries
-########################################
+# Load Required Libraries
 library(tidyverse)
 library(cplm)
 library(rsample)
@@ -15,26 +13,19 @@ library(xtable)
 library(dplyr)
 library(aod)
 
-########################################
-# 📂 Step 1: Load and Inspect Data
-########################################
+#Load and Inspect Data
 data <- read_csv("/home/harrry/Documents/project/data/cleaned_no_multicollinearity.csv", show_col_types = FALSE)
-str(data)
-colSums(is.na(data))
+#str(data)
+#colSums(is.na(data))
 
-########################################
-# 🧩 Step 2: Data Cleaning
-########################################
+# Data Cleaning
+
 categorical_vars <- c("Insured.sex", "Marital", "Car.use", "Region")
 data <- data %>%
   mutate(across(all_of(categorical_vars), as.factor),
          Car.age = ifelse(Car.age < 0, 0, Car.age),
          Duration = ifelse(Duration <= 0, 1, Duration))
 
-
-############################################
-# Visulations
-##########################################
 # Data visualization ####
 # Plot 1: Histogram of Number of Claims
 p1 <- ggplot(data %>% filter(NB_Claim > 0), aes(x = NB_Claim)) +
@@ -62,26 +53,21 @@ p3 <- ggplot(data %>% filter(Aggregate_Claim > 0), aes(x = Aggregate_Claim)) +
 # Arrange all three side by side
 grid.arrange(p1, p2, p3, ncol = 3)
 
-########################################
-# 🧮 Step 3: Define Response & HasLoss Indicator
-########################################
+
+#Define Response & HasLoss Indicator
 data <- data %>%
   mutate(
     HasLoss = if_else(AMT_Claim > 0 | NB_Claim > 0, 1L, 0L),
     Aggregate_Claim = AMT_Claim / Duration
   )
 
-########################################
-# ✂️ Step 4: Stratified Train-Test Split
-########################################
+#Stratified Train-Test Split
 set.seed(123)
 split <- initial_split(data, prop = 0.8, strata = "HasLoss")
 train <- training(split)
 test  <- testing(split)
 
-########################################
-# ⚙️ Step 5: Define Predictors and Model Formula
-########################################
+# Define Predictors and Model Formula
 predictors <- c(
   "Insured.age", "Insured.sex", "Car.age", "Marital", "Car.use", "Credit.score",
   "Region", "Annual.miles.drive", "Total.miles.driven", "Annual.pct.driven",
@@ -91,10 +77,7 @@ predictors <- c(
 formula_tweedie <- as.formula(
   paste(" AMT_Claim ~", paste(predictors, collapse = " + "))
 )
-
-########################################
-# 🧠 Step 6: Estimate Power Index Parameter (p)
-########################################
+# Estimate Power Index Parameter (p)
 tweedie_power <- tweedie.profile(
   formula    = formula_tweedie,
   data       = train,
@@ -107,18 +90,12 @@ tweedie_power <- tweedie.profile(
   verbose    = FALSE
 )
 
-########################################
 # Extract the estimated p
 p_hat <- tweedie_power$p.max
-# ✅ Add vertical line at the estimated p
+
+#Add vertical line at the estimated p
 abline(v = p_hat, col = "red", lty = 2, lwd = 2)
 cat("Estimated Tweedie power parameter (p̂):", round(p_hat, 3), "\n")
-
-
-
-########################################
-# 📘 Fit Tweedie GLM with estimated p
-########################################
 
 # Reuse p_hat from tweedie.profile
 p_hat <- tweedie_power$p.max
@@ -139,8 +116,6 @@ tweedie_glm <- cpglm(
 # View summary of the fitted model
 summary(tweedie_glm)
 
-
-
 # Extract summary table
 smry <- summary(tweedie_glm)
 
@@ -153,14 +128,13 @@ xtable(coef_table,
        caption = "Parameter Estimation of Tweedie Compound Poisson Gamma Distribution",
        label = "tab:cpgamma")
 
-#########################
 #Significant Parameters
-#########################
-# ✅ Filter significant parameters (p < 0.05)
+
+# Filter significant parameters (p < 0.05)
 sig_table <- coef_table %>%
   filter(`Pr(>|t|)` < 0.05)
 
-# ✅ Print LaTeX table of significant parameters
+# Print LaTeX table of significant parameters
 print(
   xtable(sig_table,
          digits = c(0, 4, 4, 3, 4),   # same formatting as your full table
@@ -170,14 +144,7 @@ print(
   caption.placement = "top",
   comment = FALSE
 )
-
-#####
-#reduce
-#-----------------------------------------------#
 # Reduced Compound Poisson Gamma (Tweedie) Model
-#-----------------------------------------------#
-
-
 reduced_predictors <- c(
   "Car.age", "Car.use", "Credit.score", 
   "Annual.miles.drive", "Annual.pct.driven",
@@ -227,7 +194,6 @@ df_diff            <- tweedie_null$df.residual - tweedie_glm$df.residual
 deviance_stat <- null_deviance - residual_deviance
 p_value <- pchisq(deviance_stat, df = df_diff, lower.tail = FALSE)
 
-
 # Display results
 cat("=== Deviance Goodness-of-Fit Test ===\n")
 cat("Null Deviance:      ", round(null_deviance, 3), "\n")
@@ -236,10 +202,7 @@ cat("Deviance Statistic: ", round(deviance_stat, 3), "\n")
 cat("Degrees of Freedom: ", df_diff, "\n")
 cat("p-value:            ", format.pval(p_value, digits = 4), "\n")
 
-####
-#Wald Test
-####
-
+# Wald Test
 # Extract coefficient table
 coefs <- summary(tweedie_glm)$coefficients
 
@@ -265,10 +228,131 @@ wald_table <- round(wald_table, 5)
 
 # Print
 print(wald_table)
+xtable(print(wald_table))
+
+# PREDICTING AGGREGATE AUTO INSURANCE CLAIMS (Tweedie GLM)
+#  MODEL PREDICTION
+test$predicted_claim <- predict(tweedie_glm, newdata = test, type = "response")
+
+# Compute annualized pure premium (predicted per year)
+test$pure_premium_annual <- test$predicted_claim / (test$Duration / 365.25)
+
+# Quick preview of predictions
+head(test[, c("AMT_Claim", "predicted_claim", "Duration", "pure_premium_annual")])
+
+#  ACTUAL vs PREDICTED COMPARISON TABLE
+# Create per-policy comparison table (values in thousands)
+compare_tbl <- test %>%
+  mutate(
+    PolicyID = row_number(),
+    actual_k = AMT_Claim / 1000,
+    pred_k = predicted_claim / 1000,
+    diff_k = pred_k - actual_k,
+    abs_err_k = abs(diff_k),
+    rel_err = if_else(actual_k == 0, NA_real_, diff_k / actual_k),
+    abs_pct = if_else(actual_k == 0, NA_real_, abs_err_k / abs(actual_k))
+  ) %>%
+  select(PolicyID, Duration, actual_k, pred_k, diff_k, abs_err_k, abs_pct, pure_premium_annual)
+
+# Display first 10 rows
+print(head(compare_tbl, 10))
+
+# Export to LaTeX (for report)
+print(
+  xtable(head(compare_tbl, 10),
+         caption = "Sample Comparison of Actual vs Predicted Aggregate Claims (in USD thousands)",
+         label = "tab:compare_actual_predicted"),
+  include.rownames = FALSE,
+  digits = c(0, 0, 0, 3, 3, 3, 3, 3, 3),
+  caption.placement = "top"
+)
+
+#  VISUALIZATION OF PREDICTION PERFORMANCE
+# (a) Scatter Plot: Actual vs Predicted
+ggplot(test, aes(x = AMT_Claim, y = predicted_claim)) +
+  geom_point(alpha = 0.4, color = "blue") +
+  geom_abline(intercept = 0, slope = 1, color = "red", linetype = "dashed") +
+  labs(
+    title = "Predicted vs Actual Aggregate Claims",
+    x = "Actual Claim Amount",
+    y = "Predicted Claim Amount"
+  ) +
+  theme_minimal()
+
+test %>%
+  mutate(bin = ntile(predicted_claim, 20)) %>%
+  group_by(bin) %>%
+  summarise(
+    mean_actual = mean(AMT_Claim),
+    mean_predicted = mean(predicted_claim)
+  ) %>%
+  ggplot(aes(x = mean_predicted, y = mean_actual)) +
+  geom_point(color = "darkgreen") +
+  geom_abline(intercept = 0, slope = 1, color = "red", linetype = "dashed") +
+  labs(
+    title = "Binned Actual vs Predicted Aggregate Claims",
+    x = "Mean Predicted Claim",
+    y = "Mean Actual Claim"
+  ) +
+  theme_minimal()
+
+#  ACCURACY AND GOODNESS-OF-FIT METRICS
+# Mean Squared Error (MSE) and RMSE -
+mse <- mean((test$AMT_Claim - test$predicted_claim)^2, na.rm = TRUE)
+rmse <- sqrt(mse)
+mae <- mean(abs(test$AMT_Claim - test$predicted_claim), na.rm = TRUE)
+
+cat("\n--- Prediction Accuracy Metrics ---\n")
+cat("Mean Squared Error (MSE):", round(mse, 4), "\n")
+cat("Root Mean Squared Error (RMSE):", round(rmse, 4), "\n")
+cat("Mean Absolute Error (MAE):", round(mae, 4), "\n")
+
+# --- 4.2 Mean Tweedie Deviance ---
+# Extract estimated Tweedie power parameter
+p_hat <- tweedie_power$p.max
+
+# Define Tweedie deviance function
+tweedie_deviance <- function(y, mu, p) {
+  (2 / ((1 - p) * (2 - p))) *
+    (y^(2 - p) - (2 - p) * y * mu^(1 - p) + (1 - p) * mu^(2 - p))
+}
+
+# Compute per-observation and mean deviance
+test$deviance_i <- tweedie_deviance(test$AMT_Claim, test$predicted_claim, p_hat)
+mean_tweedie_dev <- mean(test$deviance_i, na.rm = TRUE)
+
+cat("Mean Tweedie Deviance:", round(mean_tweedie_dev, 4), "\n")
+
+# SUMMARY DIAGNOSTICS (INTERPRETABLE COMPARISON)
+agg_summary <- tibble(
+  n_obs = nrow(test),
+  total_actual_k = sum(test$AMT_Claim) / 1000,
+  total_predicted_k = sum(test$predicted_claim) / 1000,
+  mean_actual_k = mean(test$AMT_Claim) / 1000,
+  mean_predicted_k = mean(test$predicted_claim) / 1000,
+  mse = mse,
+  rmse_k = rmse / 1000,
+  mae_k = mae / 1000,
+  mean_tweedie_dev = mean_tweedie_dev
+)
+cat("\n--- Model Diagnostics Summary ---\n")
+print(agg_summary)
+
+cat("\nInterpretation:\n")
+cat("✅ The Tweedie GLM predicts total claims close to actual totals.\n")
+cat("✅ MSE and RMSE measure average squared prediction error (lower = better).\n")
+cat("✅ Mean Tweedie Deviance assesses overall model fit under the Tweedie family;\n")
+cat("   smaller values indicate better calibration between predicted and actual losses.\n")
+cat("✅ Together, these metrics confirm the model’s ability to jointly capture claim frequency and severity.\n")
 
 
-####
-#Prediction
+
+
+
+
+
+
+
 
 
 

@@ -1,0 +1,1125 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Untitled},
+  pdfauthor={Harry},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Untitled}
+\author{Harry}
+\date{2025-10-13}
+
+\begin{document}
+\maketitle
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Load Required Libraries}
+\FunctionTok{library}\NormalTok{(tidyverse)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## -- Attaching core tidyverse packages ------------------------ tidyverse 2.0.0 --
+## v dplyr     1.1.4     v readr     2.1.5
+## v forcats   1.0.0     v stringr   1.5.1
+## v ggplot2   3.5.2     v tibble    3.3.0
+## v lubridate 1.9.4     v tidyr     1.3.1
+## v purrr     1.0.4     
+## -- Conflicts ------------------------------------------ tidyverse_conflicts() --
+## x dplyr::filter() masks stats::filter()
+## x dplyr::lag()    masks stats::lag()
+## i Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(cplm)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Loading required package: coda
+## Loading required package: Matrix
+## 
+## Attaching package: 'Matrix'
+## 
+## The following objects are masked from 'package:tidyr':
+## 
+##     expand, pack, unpack
+## 
+## Loading required package: splines
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(rsample)}
+\FunctionTok{library}\NormalTok{(statmod)}
+\FunctionTok{library}\NormalTok{(gridExtra)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Attaching package: 'gridExtra'
+## 
+## The following object is masked from 'package:dplyr':
+## 
+##     combine
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(scales)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Attaching package: 'scales'
+## 
+## The following object is masked from 'package:purrr':
+## 
+##     discard
+## 
+## The following object is masked from 'package:readr':
+## 
+##     col_factor
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(janitor)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Attaching package: 'janitor'
+## 
+## The following objects are masked from 'package:stats':
+## 
+##     chisq.test, fisher.test
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(skimr)}
+\FunctionTok{library}\NormalTok{(tweedie)}
+\FunctionTok{library}\NormalTok{(broom)}
+\FunctionTok{library}\NormalTok{(xtable)}
+\FunctionTok{library}\NormalTok{(dplyr)}
+\FunctionTok{library}\NormalTok{(aod)}
+
+\CommentTok{\#Load and Inspect Data}
+\NormalTok{data }\OtherTok{\textless{}{-}} \FunctionTok{read\_csv}\NormalTok{(}\StringTok{"/home/harrry/Documents/project/data/cleaned\_no\_multicollinearity.csv"}\NormalTok{, }\AttributeTok{show\_col\_types =} \ConstantTok{FALSE}\NormalTok{)}
+\CommentTok{\#str(data)}
+\CommentTok{\#colSums(is.na(data))}
+
+\CommentTok{\# Data Cleaning}
+
+\NormalTok{categorical\_vars }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"Insured.sex"}\NormalTok{, }\StringTok{"Marital"}\NormalTok{, }\StringTok{"Car.use"}\NormalTok{, }\StringTok{"Region"}\NormalTok{)}
+\NormalTok{data }\OtherTok{\textless{}{-}}\NormalTok{ data }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\FunctionTok{across}\NormalTok{(}\FunctionTok{all\_of}\NormalTok{(categorical\_vars), as.factor),}
+         \AttributeTok{Car.age =} \FunctionTok{ifelse}\NormalTok{(Car.age }\SpecialCharTok{\textless{}} \DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, Car.age),}
+         \AttributeTok{Duration =} \FunctionTok{ifelse}\NormalTok{(Duration }\SpecialCharTok{\textless{}=} \DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, Duration))}
+
+\CommentTok{\# Data visualization \#\#\#\#}
+\CommentTok{\# Plot 1: Histogram of Number of Claims}
+\NormalTok{p1 }\OtherTok{\textless{}{-}} \FunctionTok{ggplot}\NormalTok{(data }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{filter}\NormalTok{(NB\_Claim }\SpecialCharTok{\textgreater{}} \DecValTok{0}\NormalTok{), }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ NB\_Claim)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_histogram}\NormalTok{(}\AttributeTok{binwidth =} \DecValTok{1}\NormalTok{, }\AttributeTok{fill =} \StringTok{"skyblue"}\NormalTok{, }\AttributeTok{color =} \StringTok{"black"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Histogram of Number of Claims"}\NormalTok{, }
+       \AttributeTok{x =} \StringTok{"Number of Claims"}\NormalTok{, }\AttributeTok{y =} \StringTok{"Count"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+
+\CommentTok{\# Plot 2: Histogram of Non{-}Zero Claim Amounts}
+\NormalTok{p2 }\OtherTok{\textless{}{-}} \FunctionTok{ggplot}\NormalTok{(data }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{filter}\NormalTok{(AMT\_Claim }\SpecialCharTok{\textgreater{}} \DecValTok{0}\NormalTok{), }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ AMT\_Claim)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_histogram}\NormalTok{(}\AttributeTok{bins =} \DecValTok{20}\NormalTok{, }\AttributeTok{fill =} \StringTok{"tomato"}\NormalTok{, }\AttributeTok{color =} \StringTok{"black"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_x\_log10}\NormalTok{(}\AttributeTok{labels =}\NormalTok{ scales}\SpecialCharTok{::}\NormalTok{comma) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Histogram of Claim Amounts"}\NormalTok{, }
+       \AttributeTok{x =} \StringTok{"Claim Amount (USD)"}\NormalTok{, }\AttributeTok{y =} \StringTok{"Count"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+
+\CommentTok{\# Plot 3: Histogram of Aggregate Claims (log scale)}
+\NormalTok{p3 }\OtherTok{\textless{}{-}} \FunctionTok{ggplot}\NormalTok{(data }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{filter}\NormalTok{(Aggregate\_Claim }\SpecialCharTok{\textgreater{}} \DecValTok{0}\NormalTok{), }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ Aggregate\_Claim)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_histogram}\NormalTok{(}\AttributeTok{bins =} \DecValTok{30}\NormalTok{, }\AttributeTok{fill =} \StringTok{"purple"}\NormalTok{, }\AttributeTok{color =} \StringTok{"black"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_x\_log10}\NormalTok{(}\AttributeTok{labels =}\NormalTok{ scales}\SpecialCharTok{::}\NormalTok{comma) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Histogram of Aggregate Claims"}\NormalTok{, }
+       \AttributeTok{x =} \StringTok{"Aggregate Claim (USD)"}\NormalTok{, }\AttributeTok{y =} \StringTok{"Count"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+
+\CommentTok{\# Arrange all three side by side}
+\FunctionTok{grid.arrange}\NormalTok{(p1, p2, p3, }\AttributeTok{ncol =} \DecValTok{3}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{Mycode_files/figure-latex/unnamed-chunk-1-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Define Response \& HasLoss Indicator}
+\NormalTok{data }\OtherTok{\textless{}{-}}\NormalTok{ data }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{HasLoss =} \FunctionTok{if\_else}\NormalTok{(AMT\_Claim }\SpecialCharTok{\textgreater{}} \DecValTok{0} \SpecialCharTok{|}\NormalTok{ NB\_Claim }\SpecialCharTok{\textgreater{}} \DecValTok{0}\NormalTok{, }\DecValTok{1}\DataTypeTok{L}\NormalTok{, }\DecValTok{0}\DataTypeTok{L}\NormalTok{),}
+    \AttributeTok{Aggregate\_Claim =}\NormalTok{ AMT\_Claim }\SpecialCharTok{/}\NormalTok{ Duration}
+\NormalTok{  )}
+
+\CommentTok{\#Stratified Train{-}Test Split}
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{123}\NormalTok{)}
+\NormalTok{split }\OtherTok{\textless{}{-}} \FunctionTok{initial\_split}\NormalTok{(data, }\AttributeTok{prop =} \FloatTok{0.8}\NormalTok{, }\AttributeTok{strata =} \StringTok{"HasLoss"}\NormalTok{)}
+\NormalTok{train }\OtherTok{\textless{}{-}} \FunctionTok{training}\NormalTok{(split)}
+\NormalTok{test  }\OtherTok{\textless{}{-}} \FunctionTok{testing}\NormalTok{(split)}
+
+\CommentTok{\# Define Predictors and Model Formula}
+\NormalTok{predictors }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}
+  \StringTok{"Insured.age"}\NormalTok{, }\StringTok{"Insured.sex"}\NormalTok{, }\StringTok{"Car.age"}\NormalTok{, }\StringTok{"Marital"}\NormalTok{, }\StringTok{"Car.use"}\NormalTok{, }\StringTok{"Credit.score"}\NormalTok{,}
+  \StringTok{"Region"}\NormalTok{, }\StringTok{"Annual.miles.drive"}\NormalTok{, }\StringTok{"Total.miles.driven"}\NormalTok{, }\StringTok{"Annual.pct.driven"}\NormalTok{,}
+  \StringTok{"Years.noclaims"}\NormalTok{, }\StringTok{"Night.drive"}\NormalTok{, }\StringTok{"Rush.hour.drive"}\NormalTok{,}
+  \StringTok{"Agg.behavior"}\NormalTok{, }\StringTok{"Turning.intensity"}
+\NormalTok{)}
+\NormalTok{formula\_tweedie }\OtherTok{\textless{}{-}} \FunctionTok{as.formula}\NormalTok{(}
+  \FunctionTok{paste}\NormalTok{(}\StringTok{" AMT\_Claim \textasciitilde{}"}\NormalTok{, }\FunctionTok{paste}\NormalTok{(predictors, }\AttributeTok{collapse =} \StringTok{" + "}\NormalTok{))}
+\NormalTok{)}
+\CommentTok{\# Estimate Power Index Parameter (p)}
+\NormalTok{tweedie\_power }\OtherTok{\textless{}{-}} \FunctionTok{tweedie.profile}\NormalTok{(}
+  \AttributeTok{formula    =}\NormalTok{ formula\_tweedie,}
+  \AttributeTok{data       =}\NormalTok{ train,}
+  \AttributeTok{p.vec      =} \FunctionTok{seq}\NormalTok{(}\FloatTok{1.1}\NormalTok{, }\FloatTok{1.9}\NormalTok{, }\AttributeTok{length =} \DecValTok{15}\NormalTok{),}
+  \AttributeTok{offset     =} \FunctionTok{log}\NormalTok{(train}\SpecialCharTok{$}\NormalTok{Duration),}
+  \AttributeTok{do.plot    =} \ConstantTok{TRUE}\NormalTok{,          }\CommentTok{\# This will generate the plot}
+  \AttributeTok{do.smooth  =} \ConstantTok{TRUE}\NormalTok{,}
+  \AttributeTok{do.ci      =} \ConstantTok{TRUE}\NormalTok{,}
+  \AttributeTok{method     =} \StringTok{"interpolation"}\NormalTok{,}
+  \AttributeTok{verbose    =} \ConstantTok{FALSE}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning in model.matrix.default(mt, mf, contrasts): non-list contrasts argument
+## ignored
+\end{verbatim}
+
+\begin{verbatim}
+## 1.1 1.157143 1.214286 1.271429 1.328571 1.385714 1.442857 1.5 1.557143 1.614286 1.671429 1.728571 1.785714 1.842857 1.9 
+## .........
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: glm.fit: algorithm did not converge
+\end{verbatim}
+
+\begin{verbatim}
+## .
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: glm.fit: algorithm did not converge
+\end{verbatim}
+
+\begin{verbatim}
+## .
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: glm.fit: algorithm did not converge
+\end{verbatim}
+
+\begin{verbatim}
+## .
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: glm.fit: algorithm did not converge
+\end{verbatim}
+
+\begin{verbatim}
+## .
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: step size truncated due to divergence
+\end{verbatim}
+
+\begin{verbatim}
+## Warning in tweedie.profile(formula = formula_tweedie, data = train, p.vec = seq(1.1, :   Problem near  p  =  1.78571428571429 ; this error reported:
+##       Error in glm.fit(x = model.x, y = ydata, weights = weights, offset = offset,  : 
+##   NA/NaN/Inf in 'x'
+##   Examine the data and function inputs carefully.
+\end{verbatim}
+
+\begin{verbatim}
+## .
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: step size truncated due to divergence
+\end{verbatim}
+
+\begin{verbatim}
+## Warning in tweedie.profile(formula = formula_tweedie, data = train, p.vec = seq(1.1, :   Problem near  p  =  1.84285714285714 ; this error reported:
+##       Error in glm.fit(x = model.x, y = ydata, weights = weights, offset = offset,  : 
+##   NA/NaN/Inf in 'x'
+##   Examine the data and function inputs carefully.
+\end{verbatim}
+
+\begin{verbatim}
+## .
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: step size truncated due to divergence
+\end{verbatim}
+
+\begin{verbatim}
+## Warning in tweedie.profile(formula = formula_tweedie, data = train, p.vec = seq(1.1, :   Problem near  p  =  1.9 ; this error reported:
+##       Error in glm.fit(x = model.x, y = ydata, weights = weights, offset = offset,  : 
+##   NA/NaN/Inf in 'x'
+##   Examine the data and function inputs carefully.
+\end{verbatim}
+
+\begin{verbatim}
+## Done.
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Extract the estimated p}
+\NormalTok{p\_hat }\OtherTok{\textless{}{-}}\NormalTok{ tweedie\_power}\SpecialCharTok{$}\NormalTok{p.max}
+
+\CommentTok{\#Add vertical line at the estimated p}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{v =}\NormalTok{ p\_hat, }\AttributeTok{col =} \StringTok{"red"}\NormalTok{, }\AttributeTok{lty =} \DecValTok{2}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{Mycode_files/figure-latex/unnamed-chunk-1-2.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Estimated Tweedie power parameter (p̂):"}\NormalTok{, }\FunctionTok{round}\NormalTok{(p\_hat, }\DecValTok{3}\NormalTok{), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Estimated Tweedie power parameter (p̂): 1.499
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Reuse p\_hat from tweedie.profile}
+\NormalTok{p\_hat }\OtherTok{\textless{}{-}}\NormalTok{ tweedie\_power}\SpecialCharTok{$}\NormalTok{p.max}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Using estimated power index p ="}\NormalTok{, p\_hat, }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Using estimated power index p = 1.498834
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Define Tweedie GLM formula with offset for exposure}
+\NormalTok{formula\_tweedie\_glm }\OtherTok{\textless{}{-}} \FunctionTok{as.formula}\NormalTok{(}
+  \FunctionTok{paste}\NormalTok{(}\StringTok{"AMT\_Claim \textasciitilde{}"}\NormalTok{, }\FunctionTok{paste}\NormalTok{(predictors, }\AttributeTok{collapse =} \StringTok{" + "}\NormalTok{), }\StringTok{" + offset(log(Duration))"}\NormalTok{)}
+\NormalTok{)}
+
+\CommentTok{\# Fit Tweedie GLM (compound Poisson–Gamma)}
+\NormalTok{tweedie\_glm }\OtherTok{\textless{}{-}} \FunctionTok{cpglm}\NormalTok{(}
+  \AttributeTok{formula =}\NormalTok{ formula\_tweedie\_glm,}
+  \AttributeTok{data =}\NormalTok{ train,}
+  \AttributeTok{link =} \StringTok{"log"}\NormalTok{,}
+  \AttributeTok{p =}\NormalTok{ p\_hat}
+\NormalTok{)}
+\CommentTok{\# View summary of the fitted model}
+\FunctionTok{summary}\NormalTok{(tweedie\_glm)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## cpglm(formula = formula_tweedie_glm, link = "log", data = train, 
+##     p = p_hat)
+## 
+## Deviance Residuals: 
+##     Min       1Q   Median       3Q      Max  
+## -63.030   -6.961   -5.538   -4.414  134.321  
+##                      Estimate Std. Error t value Pr(>|t|)    
+## (Intercept)         2.770e+00  4.087e-01   6.776 1.24e-11 ***
+## Insured.age         6.311e-03  4.117e-03   1.533  0.12525    
+## Insured.sexMale     6.421e-02  6.946e-02   0.924  0.35529    
+## Car.age            -9.036e-02  9.212e-03  -9.808  < 2e-16 ***
+## MaritalSingle       4.307e-02  7.590e-02   0.567  0.57040    
+## Car.useCommute     -2.871e-02  1.881e-01  -0.153  0.87868    
+## Car.useFarmer      -1.518e+00  5.525e-01  -2.747  0.00602 ** 
+## Car.usePrivate     -1.703e-01  2.001e-01  -0.851  0.39461    
+## Credit.score       -6.162e-03  3.771e-04 -16.341  < 2e-16 ***
+## RegionUrban         3.831e-03  8.931e-02   0.043  0.96579    
+## Annual.miles.drive  4.765e-05  9.699e-06   4.912 9.02e-07 ***
+## Total.miles.driven  1.036e-05  9.543e-06   1.085  0.27784    
+## Annual.pct.driven   2.035e+00  1.555e-01  13.088  < 2e-16 ***
+## Years.noclaims     -1.822e-02  3.760e-03  -4.845 1.27e-06 ***
+## Night.drive         3.266e+00  5.387e+00   0.606  0.54435    
+## Rush.hour.drive    -1.984e+00  6.434e-01  -3.084  0.00204 ** 
+## Agg.behavior        5.742e-03  4.209e-04  13.641  < 2e-16 ***
+## Turning.intensity   5.015e-06  2.962e-06   1.693  0.09040 .  
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Estimated dispersion parameter: 502.1
+## Estimated index parameter: 1.4963 
+## 
+## Residual deviance: 5131829  on 79982  degrees of freedom
+## AIC:  80598 
+## 
+## Number of Fisher Scoring iterations:  21
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Extract summary table}
+\NormalTok{smry }\OtherTok{\textless{}{-}} \FunctionTok{summary}\NormalTok{(tweedie\_glm)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## cpglm(formula = formula_tweedie_glm, link = "log", data = train, 
+##     p = p_hat)
+## 
+## Deviance Residuals: 
+##     Min       1Q   Median       3Q      Max  
+## -63.030   -6.961   -5.538   -4.414  134.321  
+##                      Estimate Std. Error t value Pr(>|t|)    
+## (Intercept)         2.770e+00  4.087e-01   6.776 1.24e-11 ***
+## Insured.age         6.311e-03  4.117e-03   1.533  0.12525    
+## Insured.sexMale     6.421e-02  6.946e-02   0.924  0.35529    
+## Car.age            -9.036e-02  9.212e-03  -9.808  < 2e-16 ***
+## MaritalSingle       4.307e-02  7.590e-02   0.567  0.57040    
+## Car.useCommute     -2.871e-02  1.881e-01  -0.153  0.87868    
+## Car.useFarmer      -1.518e+00  5.525e-01  -2.747  0.00602 ** 
+## Car.usePrivate     -1.703e-01  2.001e-01  -0.851  0.39461    
+## Credit.score       -6.162e-03  3.771e-04 -16.341  < 2e-16 ***
+## RegionUrban         3.831e-03  8.931e-02   0.043  0.96579    
+## Annual.miles.drive  4.765e-05  9.699e-06   4.912 9.02e-07 ***
+## Total.miles.driven  1.036e-05  9.543e-06   1.085  0.27784    
+## Annual.pct.driven   2.035e+00  1.555e-01  13.088  < 2e-16 ***
+## Years.noclaims     -1.822e-02  3.760e-03  -4.845 1.27e-06 ***
+## Night.drive         3.266e+00  5.387e+00   0.606  0.54435    
+## Rush.hour.drive    -1.984e+00  6.434e-01  -3.084  0.00204 ** 
+## Agg.behavior        5.742e-03  4.209e-04  13.641  < 2e-16 ***
+## Turning.intensity   5.015e-06  2.962e-06   1.693  0.09040 .  
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Estimated dispersion parameter: 502.1
+## Estimated index parameter: 1.4963 
+## 
+## Residual deviance: 5131829  on 79982  degrees of freedom
+## AIC:  80598 
+## 
+## Number of Fisher Scoring iterations:  21
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Build coefficient table}
+\NormalTok{coef\_table }\OtherTok{\textless{}{-}} \FunctionTok{as.data.frame}\NormalTok{(smry}\SpecialCharTok{$}\NormalTok{coefficients)}
+\CommentTok{\# Print with xtable}
+\FunctionTok{xtable}\NormalTok{(coef\_table, }
+       \AttributeTok{digits =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{4}\NormalTok{, }\DecValTok{4}\NormalTok{, }\DecValTok{3}\NormalTok{, }\DecValTok{4}\NormalTok{),  }\CommentTok{\# specify decimals for each column}
+       \AttributeTok{caption =} \StringTok{"Parameter Estimation of Tweedie Compound Poisson Gamma Distribution"}\NormalTok{,}
+       \AttributeTok{label =} \StringTok{"tab:cpgamma"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## % latex table generated in R 4.5.1 by xtable 1.8-4 package
+## % Mon Oct 13 23:10:26 2025
+## \begin{table}[ht]
+## \centering
+## \begin{tabular}{rrrrr}
+##   \hline
+##  & Estimate & Std. Error & t value & Pr($>$$|$t$|$) \\ 
+##   \hline
+## (Intercept) & 2.7697 & 0.4087 & 6.776 & 0.0000 \\ 
+##   Insured.age & 0.0063 & 0.0041 & 1.533 & 0.1252 \\ 
+##   Insured.sexMale & 0.0642 & 0.0695 & 0.924 & 0.3553 \\ 
+##   Car.age & -0.0904 & 0.0092 & -9.808 & 0.0000 \\ 
+##   MaritalSingle & 0.0431 & 0.0759 & 0.567 & 0.5704 \\ 
+##   Car.useCommute & -0.0287 & 0.1881 & -0.153 & 0.8787 \\ 
+##   Car.useFarmer & -1.5177 & 0.5525 & -2.747 & 0.0060 \\ 
+##   Car.usePrivate & -0.1703 & 0.2001 & -0.851 & 0.3946 \\ 
+##   Credit.score & -0.0062 & 0.0004 & -16.341 & 0.0000 \\ 
+##   RegionUrban & 0.0038 & 0.0893 & 0.043 & 0.9658 \\ 
+##   Annual.miles.drive & 0.0000 & 0.0000 & 4.912 & 0.0000 \\ 
+##   Total.miles.driven & 0.0000 & 0.0000 & 1.085 & 0.2778 \\ 
+##   Annual.pct.driven & 2.0352 & 0.1555 & 13.088 & 0.0000 \\ 
+##   Years.noclaims & -0.0182 & 0.0038 & -4.845 & 0.0000 \\ 
+##   Night.drive & 3.2658 & 5.3868 & 0.606 & 0.5443 \\ 
+##   Rush.hour.drive & -1.9843 & 0.6434 & -3.084 & 0.0020 \\ 
+##   Agg.behavior & 0.0057 & 0.0004 & 13.641 & 0.0000 \\ 
+##   Turning.intensity & 0.0000 & 0.0000 & 1.693 & 0.0904 \\ 
+##    \hline
+## \end{tabular}
+## \caption{Parameter Estimation of Tweedie Compound Poisson Gamma Distribution} 
+## \label{tab:cpgamma}
+## \end{table}
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Significant Parameters}
+
+\CommentTok{\# Filter significant parameters (p \textless{} 0.05)}
+\NormalTok{sig\_table }\OtherTok{\textless{}{-}}\NormalTok{ coef\_table }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{filter}\NormalTok{(}\StringTok{\textasciigrave{}}\AttributeTok{Pr(\textgreater{}|t|)}\StringTok{\textasciigrave{}} \SpecialCharTok{\textless{}} \FloatTok{0.05}\NormalTok{)}
+
+\CommentTok{\# Print LaTeX table of significant parameters}
+\FunctionTok{print}\NormalTok{(}
+  \FunctionTok{xtable}\NormalTok{(sig\_table,}
+         \AttributeTok{digits =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{4}\NormalTok{, }\DecValTok{4}\NormalTok{, }\DecValTok{3}\NormalTok{, }\DecValTok{4}\NormalTok{),   }\CommentTok{\# same formatting as your full table}
+         \AttributeTok{caption =} \StringTok{"Significant Parameters of Tweedie Compound Poisson Gamma Distribution (5\% Level)"}\NormalTok{,}
+         \AttributeTok{label =} \StringTok{"tab:sig\_cpgamma"}\NormalTok{),}
+  \AttributeTok{include.rownames =} \ConstantTok{TRUE}\NormalTok{,}
+  \AttributeTok{caption.placement =} \StringTok{"top"}\NormalTok{,}
+  \AttributeTok{comment =} \ConstantTok{FALSE}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## \begin{table}[ht]
+## \centering
+## \caption{Significant Parameters of Tweedie Compound Poisson Gamma Distribution (5% Level)} 
+## \label{tab:sig_cpgamma}
+## \begin{tabular}{rrrrr}
+##   \hline
+##  & Estimate & Std. Error & t value & Pr($>$$|$t$|$) \\ 
+##   \hline
+## (Intercept) & 2.7697 & 0.4087 & 6.776 & 0.0000 \\ 
+##   Car.age & -0.0904 & 0.0092 & -9.808 & 0.0000 \\ 
+##   Car.useFarmer & -1.5177 & 0.5525 & -2.747 & 0.0060 \\ 
+##   Credit.score & -0.0062 & 0.0004 & -16.341 & 0.0000 \\ 
+##   Annual.miles.drive & 0.0000 & 0.0000 & 4.912 & 0.0000 \\ 
+##   Annual.pct.driven & 2.0352 & 0.1555 & 13.088 & 0.0000 \\ 
+##   Years.noclaims & -0.0182 & 0.0038 & -4.845 & 0.0000 \\ 
+##   Rush.hour.drive & -1.9843 & 0.6434 & -3.084 & 0.0020 \\ 
+##   Agg.behavior & 0.0057 & 0.0004 & 13.641 & 0.0000 \\ 
+##    \hline
+## \end{tabular}
+## \end{table}
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Reduced Compound Poisson Gamma (Tweedie) Model}
+\NormalTok{reduced\_predictors }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}
+  \StringTok{"Car.age"}\NormalTok{, }\StringTok{"Car.use"}\NormalTok{, }\StringTok{"Credit.score"}\NormalTok{, }
+  \StringTok{"Annual.miles.drive"}\NormalTok{, }\StringTok{"Annual.pct.driven"}\NormalTok{,}
+  \StringTok{"Years.noclaims"}\NormalTok{, }\StringTok{"Rush.hour.drive"}\NormalTok{,}
+  \StringTok{"Agg.behavior"}
+\NormalTok{)}
+
+\NormalTok{reduced\_formula\_tweedie }\OtherTok{\textless{}{-}} \FunctionTok{as.formula}\NormalTok{(}
+  \FunctionTok{paste}\NormalTok{(}\StringTok{"AMT\_Claim \textasciitilde{}"}\NormalTok{, }\FunctionTok{paste}\NormalTok{(reduced\_predictors, }\AttributeTok{collapse =} \StringTok{" + "}\NormalTok{), }\StringTok{"+ offset(log(Duration))"}\NormalTok{)}
+\NormalTok{)}
+
+\NormalTok{reduced\_tweedie\_glm }\OtherTok{\textless{}{-}} \FunctionTok{cpglm}\NormalTok{(}
+  \AttributeTok{formula =}\NormalTok{ reduced\_formula\_tweedie,}
+  \AttributeTok{data =}\NormalTok{ train,}
+  \AttributeTok{link =} \StringTok{"log"}\NormalTok{,}
+  \AttributeTok{p =}\NormalTok{ p\_hat}
+\NormalTok{)}
+
+\FunctionTok{summary}\NormalTok{(reduced\_tweedie\_glm)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## cpglm(formula = reduced_formula_tweedie, link = "log", data = train, 
+##     p = p_hat)
+## 
+## Deviance Residuals: 
+##     Min       1Q   Median       3Q      Max  
+## -63.362   -6.976   -5.540   -4.411  133.381  
+##                      Estimate Std. Error t value Pr(>|t|)    
+## (Intercept)         3.055e+00  3.725e-01   8.202 2.39e-16 ***
+## Car.age            -9.073e-02  9.125e-03  -9.943  < 2e-16 ***
+## Car.useCommute     -2.440e-02  1.886e-01  -0.129  0.89708    
+## Car.useFarmer      -1.467e+00  5.485e-01  -2.674  0.00751 ** 
+## Car.usePrivate     -1.403e-01  2.001e-01  -0.701  0.48328    
+## Credit.score       -6.226e-03  3.687e-04 -16.886  < 2e-16 ***
+## Annual.miles.drive  5.070e-05  9.127e-06   5.555 2.79e-08 ***
+## Annual.pct.driven   2.138e+00  1.105e-01  19.346  < 2e-16 ***
+## Years.noclaims     -1.418e-02  2.566e-03  -5.528 3.25e-08 ***
+## Rush.hour.drive    -2.051e+00  6.354e-01  -3.228  0.00125 ** 
+## Agg.behavior        5.708e-03  4.177e-04  13.666  < 2e-16 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Estimated dispersion parameter: 502.43
+## Estimated index parameter: 1.4964 
+## 
+## Residual deviance: 5135442  on 79989  degrees of freedom
+## AIC:  80596 
+## 
+## Number of Fisher Scoring iterations:  20
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DocumentationTok{\#\#\#}
+\CommentTok{\# STEP: MODEL ADEQUACY ASSESSMENT}
+\CommentTok{\# {-}{-}{-} Deviance Statistic Test for Model Adequacy {-}{-}{-}}
+
+\CommentTok{\# Null model (intercept{-}only)}
+\NormalTok{formula\_null }\OtherTok{\textless{}{-}}\NormalTok{ AMT\_Claim }\SpecialCharTok{\textasciitilde{}} \DecValTok{1} \SpecialCharTok{+} \FunctionTok{offset}\NormalTok{(}\FunctionTok{log}\NormalTok{(Duration))}
+\NormalTok{tweedie\_null }\OtherTok{\textless{}{-}} \FunctionTok{glm}\NormalTok{(}
+  \AttributeTok{formula =}\NormalTok{ formula\_null,}
+  \AttributeTok{family =} \FunctionTok{tweedie}\NormalTok{(}\AttributeTok{var.power =}\NormalTok{ p\_hat, }\AttributeTok{link.power =} \DecValTok{0}\NormalTok{),}
+  \AttributeTok{data =}\NormalTok{ train}
+\NormalTok{)}
+
+\CommentTok{\# Fitted Tweedie GLM model}
+\NormalTok{tweedie\_glm }\OtherTok{\textless{}{-}} \FunctionTok{glm}\NormalTok{(}
+  \AttributeTok{formula =}\NormalTok{ reduced\_formula\_tweedie,}
+  \AttributeTok{family =} \FunctionTok{tweedie}\NormalTok{(}\AttributeTok{var.power =}\NormalTok{ p\_hat, }\AttributeTok{link.power =} \DecValTok{0}\NormalTok{),}
+  \AttributeTok{data =}\NormalTok{ train}
+\NormalTok{)}
+
+\CommentTok{\# Extract deviances}
+\NormalTok{null\_deviance      }\OtherTok{\textless{}{-}}\NormalTok{ tweedie\_null}\SpecialCharTok{$}\NormalTok{deviance}
+\NormalTok{residual\_deviance  }\OtherTok{\textless{}{-}}\NormalTok{ tweedie\_glm}\SpecialCharTok{$}\NormalTok{deviance}
+\NormalTok{df\_diff            }\OtherTok{\textless{}{-}}\NormalTok{ tweedie\_null}\SpecialCharTok{$}\NormalTok{df.residual }\SpecialCharTok{{-}}\NormalTok{ tweedie\_glm}\SpecialCharTok{$}\NormalTok{df.residual}
+
+\CommentTok{\# Deviance statistic (goodness of fit test)}
+\NormalTok{deviance\_stat }\OtherTok{\textless{}{-}}\NormalTok{ null\_deviance }\SpecialCharTok{{-}}\NormalTok{ residual\_deviance}
+\NormalTok{p\_value }\OtherTok{\textless{}{-}} \FunctionTok{pchisq}\NormalTok{(deviance\_stat, }\AttributeTok{df =}\NormalTok{ df\_diff, }\AttributeTok{lower.tail =} \ConstantTok{FALSE}\NormalTok{)}
+
+\CommentTok{\# Display results}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"=== Deviance Goodness{-}of{-}Fit Test ===}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## === Deviance Goodness-of-Fit Test ===
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Null Deviance:      "}\NormalTok{, }\FunctionTok{round}\NormalTok{(null\_deviance, }\DecValTok{3}\NormalTok{), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Null Deviance:       6056529
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Residual Deviance:  "}\NormalTok{, }\FunctionTok{round}\NormalTok{(residual\_deviance, }\DecValTok{3}\NormalTok{), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Residual Deviance:   5083453
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Deviance Statistic: "}\NormalTok{, }\FunctionTok{round}\NormalTok{(deviance\_stat, }\DecValTok{3}\NormalTok{), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Deviance Statistic:  973075.7
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Degrees of Freedom: "}\NormalTok{, df\_diff, }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Degrees of Freedom:  10
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"p{-}value:            "}\NormalTok{, }\FunctionTok{format.pval}\NormalTok{(p\_value, }\AttributeTok{digits =} \DecValTok{4}\NormalTok{), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## p-value:             < 2.2e-16
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Wald Test}
+
+
+\CommentTok{\# Extract coefficient table}
+\NormalTok{coefs }\OtherTok{\textless{}{-}} \FunctionTok{summary}\NormalTok{(tweedie\_glm)}\SpecialCharTok{$}\NormalTok{coefficients}
+
+\CommentTok{\# Compute Wald statistics (z\^{}2)}
+\NormalTok{wald\_stat }\OtherTok{\textless{}{-}}\NormalTok{ coefs[, }\StringTok{"Estimate"}\NormalTok{]}\SpecialCharTok{\^{}}\DecValTok{2} \SpecialCharTok{/}\NormalTok{ coefs[, }\StringTok{"Std. Error"}\NormalTok{]}\SpecialCharTok{\^{}}\DecValTok{2}
+
+\CommentTok{\# p{-}values from chi{-}squared distribution}
+\NormalTok{p\_wald }\OtherTok{\textless{}{-}} \FunctionTok{pchisq}\NormalTok{(wald\_stat, }\AttributeTok{df =} \DecValTok{1}\NormalTok{, }\AttributeTok{lower.tail =} \ConstantTok{FALSE}\NormalTok{)}
+
+\CommentTok{\# Combine into a results table}
+\NormalTok{wald\_table }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(}
+  \AttributeTok{Estimate =}\NormalTok{ coefs[, }\StringTok{"Estimate"}\NormalTok{],}
+  \AttributeTok{Std\_Error =}\NormalTok{ coefs[, }\StringTok{"Std. Error"}\NormalTok{],}
+  \AttributeTok{z\_value =}\NormalTok{ coefs[, }\StringTok{"t value"}\NormalTok{],  }\CommentTok{\# \textquotesingle{}t value\textquotesingle{} in glm output is actually z for large n}
+  \AttributeTok{Wald\_Statistic =}\NormalTok{ wald\_stat,}
+  \AttributeTok{df =} \DecValTok{1}\NormalTok{,}
+  \AttributeTok{p\_value =}\NormalTok{ p\_wald,}
+  \AttributeTok{stringsAsFactors =} \ConstantTok{FALSE}
+\NormalTok{)}
+
+\CommentTok{\# Round for presentation}
+\NormalTok{wald\_table }\OtherTok{\textless{}{-}} \FunctionTok{round}\NormalTok{(wald\_table, }\DecValTok{5}\NormalTok{)}
+
+\CommentTok{\# Print}
+\FunctionTok{print}\NormalTok{(wald\_table)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##                    Estimate Std_Error   z_value Wald_Statistic df p_value
+## (Intercept)         3.05651   0.37311   8.19192       67.10755  1 0.00000
+## Car.age            -0.09065   0.00913  -9.92534       98.51246  1 0.00000
+## Car.useCommute     -0.02585   0.18886  -0.13687        0.01873  1 0.89114
+## Car.useFarmer      -1.46751   0.54782  -2.67882        7.17607  1 0.00739
+## Car.usePrivate     -0.14142   0.20041  -0.70565        0.49794  1 0.48041
+## Credit.score       -0.00623   0.00037 -16.87167      284.65329  1 0.00000
+## Annual.miles.drive  0.00005   0.00001   5.56738       30.99571  1 0.00000
+## Annual.pct.driven   2.13987   0.11065  19.33926      374.00694  1 0.00000
+## Years.noclaims     -0.01416   0.00257  -5.51355       30.39928  1 0.00000
+## Rush.hour.drive    -2.04899   0.63613  -3.22104       10.37513  1 0.00128
+## Agg.behavior        0.00573   0.00042  13.66608      186.76172  1 0.00000
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# PREDICTING AGGREGATE AUTO INSURANCE CLAIMS (Tweedie GLM)}
+\CommentTok{\#  MODEL PREDICTION}
+\NormalTok{test}\SpecialCharTok{$}\NormalTok{predicted\_claim }\OtherTok{\textless{}{-}} \FunctionTok{predict}\NormalTok{(tweedie\_glm, }\AttributeTok{newdata =}\NormalTok{ test, }\AttributeTok{type =} \StringTok{"response"}\NormalTok{)}
+
+\CommentTok{\# Compute annualized pure premium (predicted per year)}
+\NormalTok{test}\SpecialCharTok{$}\NormalTok{pure\_premium\_annual }\OtherTok{\textless{}{-}}\NormalTok{ test}\SpecialCharTok{$}\NormalTok{predicted\_claim }\SpecialCharTok{/}\NormalTok{ (test}\SpecialCharTok{$}\NormalTok{Duration }\SpecialCharTok{/} \FloatTok{365.25}\NormalTok{)}
+
+\CommentTok{\# Quick preview of predictions}
+\FunctionTok{head}\NormalTok{(test[, }\FunctionTok{c}\NormalTok{(}\StringTok{"AMT\_Claim"}\NormalTok{, }\StringTok{"predicted\_claim"}\NormalTok{, }\StringTok{"Duration"}\NormalTok{, }\StringTok{"pure\_premium\_annual"}\NormalTok{)])}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 6 x 4
+##   AMT_Claim predicted_claim Duration pure_premium_annual
+##       <dbl>           <dbl>    <dbl>               <dbl>
+## 1      884.          263.        182               528. 
+## 2        0             7.85      183                15.7
+## 3        0            26.5       182                53.1
+## 4        0            61.7       366                61.6
+## 5        0            11.5       366                11.5
+## 6        0           228.        366               228.
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#  ACTUAL vs PREDICTED COMPARISON TABLE}
+\CommentTok{\# Create per{-}policy comparison table (values in thousands)}
+\NormalTok{compare\_tbl }\OtherTok{\textless{}{-}}\NormalTok{ test }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{PolicyID =} \FunctionTok{row\_number}\NormalTok{(),}
+    \AttributeTok{actual\_k =}\NormalTok{ AMT\_Claim }\SpecialCharTok{/} \DecValTok{1000}\NormalTok{,}
+    \AttributeTok{pred\_k =}\NormalTok{ predicted\_claim }\SpecialCharTok{/} \DecValTok{1000}\NormalTok{,}
+    \AttributeTok{diff\_k =}\NormalTok{ pred\_k }\SpecialCharTok{{-}}\NormalTok{ actual\_k,}
+    \AttributeTok{abs\_err\_k =} \FunctionTok{abs}\NormalTok{(diff\_k),}
+    \AttributeTok{rel\_err =} \FunctionTok{if\_else}\NormalTok{(actual\_k }\SpecialCharTok{==} \DecValTok{0}\NormalTok{, }\ConstantTok{NA\_real\_}\NormalTok{, diff\_k }\SpecialCharTok{/}\NormalTok{ actual\_k),}
+    \AttributeTok{abs\_pct =} \FunctionTok{if\_else}\NormalTok{(actual\_k }\SpecialCharTok{==} \DecValTok{0}\NormalTok{, }\ConstantTok{NA\_real\_}\NormalTok{, abs\_err\_k }\SpecialCharTok{/} \FunctionTok{abs}\NormalTok{(actual\_k))}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{select}\NormalTok{(PolicyID, Duration, actual\_k, pred\_k, diff\_k, abs\_err\_k, abs\_pct, pure\_premium\_annual)}
+
+\CommentTok{\# Display first 10 rows}
+\FunctionTok{print}\NormalTok{(}\FunctionTok{head}\NormalTok{(compare\_tbl, }\DecValTok{10}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 10 x 8
+##    PolicyID Duration actual_k  pred_k   diff_k abs_err_k abs_pct
+##       <int>    <dbl>    <dbl>   <dbl>    <dbl>     <dbl>   <dbl>
+##  1        1      182    0.884 0.263   -0.621     0.621     0.702
+##  2        2      183    0     0.00785  0.00785   0.00785  NA    
+##  3        3      182    0     0.0265   0.0265    0.0265   NA    
+##  4        4      366    0     0.0617   0.0617    0.0617   NA    
+##  5        5      366    0     0.0115   0.0115    0.0115   NA    
+##  6        6      366    0     0.228    0.228     0.228    NA    
+##  7        7      365    0     0.0247   0.0247    0.0247   NA    
+##  8        8      366    0     0.159    0.159     0.159    NA    
+##  9        9      366    4.09  0.563   -3.53      3.53      0.862
+## 10       10      365    0     0.0926   0.0926    0.0926   NA    
+## # i 1 more variable: pure_premium_annual <dbl>
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Export to LaTeX (for report)}
+\FunctionTok{print}\NormalTok{(}
+  \FunctionTok{xtable}\NormalTok{(}\FunctionTok{head}\NormalTok{(compare\_tbl, }\DecValTok{10}\NormalTok{),}
+         \AttributeTok{caption =} \StringTok{"Sample Comparison of Actual vs Predicted Aggregate Claims (in USD thousands)"}\NormalTok{,}
+         \AttributeTok{label =} \StringTok{"tab:compare\_actual\_predicted"}\NormalTok{),}
+  \AttributeTok{include.rownames =} \ConstantTok{FALSE}\NormalTok{,}
+  \AttributeTok{digits =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{3}\NormalTok{, }\DecValTok{3}\NormalTok{, }\DecValTok{3}\NormalTok{, }\DecValTok{3}\NormalTok{, }\DecValTok{3}\NormalTok{, }\DecValTok{3}\NormalTok{),}
+  \AttributeTok{caption.placement =} \StringTok{"top"}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## % latex table generated in R 4.5.1 by xtable 1.8-4 package
+## % Mon Oct 13 23:12:00 2025
+## \begin{table}[ht]
+## \centering
+## \caption{Sample Comparison of Actual vs Predicted Aggregate Claims (in USD thousands)} 
+## \label{tab:compare_actual_predicted}
+## \begin{tabular}{rrrrrrrr}
+##   \hline
+## PolicyID & Duration & actual\_k & pred\_k & diff\_k & abs\_err\_k & abs\_pct & pure\_premium\_annual \\ 
+##   \hline
+##   1 & 182.00 & 0.88 & 0.26 & -0.62 & 0.62 & 0.70 & 527.59 \\ 
+##     2 & 183.00 & 0.00 & 0.01 & 0.01 & 0.01 &  & 15.67 \\ 
+##     3 & 182.00 & 0.00 & 0.03 & 0.03 & 0.03 &  & 53.13 \\ 
+##     4 & 366.00 & 0.00 & 0.06 & 0.06 & 0.06 &  & 61.62 \\ 
+##     5 & 366.00 & 0.00 & 0.01 & 0.01 & 0.01 &  & 11.47 \\ 
+##     6 & 366.00 & 0.00 & 0.23 & 0.23 & 0.23 &  & 227.70 \\ 
+##     7 & 365.00 & 0.00 & 0.02 & 0.02 & 0.02 &  & 24.76 \\ 
+##     8 & 366.00 & 0.00 & 0.16 & 0.16 & 0.16 &  & 159.12 \\ 
+##     9 & 366.00 & 4.09 & 0.56 & -3.53 & 3.53 & 0.86 & 562.18 \\ 
+##    10 & 365.00 & 0.00 & 0.09 & 0.09 & 0.09 &  & 92.69 \\ 
+##    \hline
+## \end{tabular}
+## \end{table}
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#  VISUALIZATION OF PREDICTION PERFORMANCE}
+\CommentTok{\# (a) Scatter Plot: Actual vs Predicted}
+\FunctionTok{ggplot}\NormalTok{(test, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ AMT\_Claim, }\AttributeTok{y =}\NormalTok{ predicted\_claim)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{alpha =} \FloatTok{0.4}\NormalTok{, }\AttributeTok{color =} \StringTok{"blue"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_abline}\NormalTok{(}\AttributeTok{intercept =} \DecValTok{0}\NormalTok{, }\AttributeTok{slope =} \DecValTok{1}\NormalTok{, }\AttributeTok{color =} \StringTok{"red"}\NormalTok{, }\AttributeTok{linetype =} \StringTok{"dashed"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Predicted vs Actual Aggregate Claims"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"Actual Claim Amount"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"Predicted Claim Amount"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{Mycode_files/figure-latex/unnamed-chunk-1-3.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{test }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{bin =} \FunctionTok{ntile}\NormalTok{(predicted\_claim, }\DecValTok{20}\NormalTok{)) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{group\_by}\NormalTok{(bin) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarise}\NormalTok{(}
+    \AttributeTok{mean\_actual =} \FunctionTok{mean}\NormalTok{(AMT\_Claim),}
+    \AttributeTok{mean\_predicted =} \FunctionTok{mean}\NormalTok{(predicted\_claim)}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ mean\_predicted, }\AttributeTok{y =}\NormalTok{ mean\_actual)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{color =} \StringTok{"darkgreen"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_abline}\NormalTok{(}\AttributeTok{intercept =} \DecValTok{0}\NormalTok{, }\AttributeTok{slope =} \DecValTok{1}\NormalTok{, }\AttributeTok{color =} \StringTok{"red"}\NormalTok{, }\AttributeTok{linetype =} \StringTok{"dashed"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Binned Actual vs Predicted Aggregate Claims"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"Mean Predicted Claim"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"Mean Actual Claim"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{Mycode_files/figure-latex/unnamed-chunk-1-4.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#  ACCURACY AND GOODNESS{-}OF{-}FIT METRICS}
+\CommentTok{\# Mean Squared Error (MSE) and RMSE {-}}
+\NormalTok{mse }\OtherTok{\textless{}{-}} \FunctionTok{mean}\NormalTok{((test}\SpecialCharTok{$}\NormalTok{AMT\_Claim }\SpecialCharTok{{-}}\NormalTok{ test}\SpecialCharTok{$}\NormalTok{predicted\_claim)}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{rmse }\OtherTok{\textless{}{-}} \FunctionTok{sqrt}\NormalTok{(mse)}
+\NormalTok{mae }\OtherTok{\textless{}{-}} \FunctionTok{mean}\NormalTok{(}\FunctionTok{abs}\NormalTok{(test}\SpecialCharTok{$}\NormalTok{AMT\_Claim }\SpecialCharTok{{-}}\NormalTok{ test}\SpecialCharTok{$}\NormalTok{predicted\_claim), }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)}
+
+\FunctionTok{cat}\NormalTok{(}\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{{-}{-}{-} Prediction Accuracy Metrics {-}{-}{-}}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## --- Prediction Accuracy Metrics ---
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Mean Squared Error (MSE):"}\NormalTok{, }\FunctionTok{round}\NormalTok{(mse, }\DecValTok{4}\NormalTok{), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Mean Squared Error (MSE): 1829334
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Root Mean Squared Error (RMSE):"}\NormalTok{, }\FunctionTok{round}\NormalTok{(rmse, }\DecValTok{4}\NormalTok{), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Root Mean Squared Error (RMSE): 1352.529
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Mean Absolute Error (MAE):"}\NormalTok{, }\FunctionTok{round}\NormalTok{(mae, }\DecValTok{4}\NormalTok{), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Mean Absolute Error (MAE): 252.6031
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# {-}{-}{-} 4.2 Mean Tweedie Deviance {-}{-}{-}}
+\CommentTok{\# Extract estimated Tweedie power parameter}
+\NormalTok{p\_hat }\OtherTok{\textless{}{-}}\NormalTok{ tweedie\_power}\SpecialCharTok{$}\NormalTok{p.max}
+
+\CommentTok{\# Define Tweedie deviance function}
+\NormalTok{tweedie\_deviance }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(y, mu, p) \{}
+\NormalTok{  (}\DecValTok{2} \SpecialCharTok{/}\NormalTok{ ((}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ p) }\SpecialCharTok{*}\NormalTok{ (}\DecValTok{2} \SpecialCharTok{{-}}\NormalTok{ p))) }\SpecialCharTok{*}
+\NormalTok{    (y}\SpecialCharTok{\^{}}\NormalTok{(}\DecValTok{2} \SpecialCharTok{{-}}\NormalTok{ p) }\SpecialCharTok{{-}}\NormalTok{ (}\DecValTok{2} \SpecialCharTok{{-}}\NormalTok{ p) }\SpecialCharTok{*}\NormalTok{ y }\SpecialCharTok{*}\NormalTok{ mu}\SpecialCharTok{\^{}}\NormalTok{(}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ p) }\SpecialCharTok{+}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ p) }\SpecialCharTok{*}\NormalTok{ mu}\SpecialCharTok{\^{}}\NormalTok{(}\DecValTok{2} \SpecialCharTok{{-}}\NormalTok{ p))}
+\NormalTok{\}}
+
+\CommentTok{\# Compute per{-}observation and mean deviance}
+\NormalTok{test}\SpecialCharTok{$}\NormalTok{deviance\_i }\OtherTok{\textless{}{-}} \FunctionTok{tweedie\_deviance}\NormalTok{(test}\SpecialCharTok{$}\NormalTok{AMT\_Claim, test}\SpecialCharTok{$}\NormalTok{predicted\_claim, p\_hat)}
+\NormalTok{mean\_tweedie\_dev }\OtherTok{\textless{}{-}} \FunctionTok{mean}\NormalTok{(test}\SpecialCharTok{$}\NormalTok{deviance\_i, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)}
+
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Mean Tweedie Deviance:"}\NormalTok{, }\FunctionTok{round}\NormalTok{(mean\_tweedie\_dev, }\DecValTok{4}\NormalTok{), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Mean Tweedie Deviance: 62.6223
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# SUMMARY DIAGNOSTICS (INTERPRETABLE COMPARISON)}
+\NormalTok{agg\_summary }\OtherTok{\textless{}{-}} \FunctionTok{tibble}\NormalTok{(}
+  \AttributeTok{n\_obs =} \FunctionTok{nrow}\NormalTok{(test),}
+  \AttributeTok{total\_actual\_k =} \FunctionTok{sum}\NormalTok{(test}\SpecialCharTok{$}\NormalTok{AMT\_Claim) }\SpecialCharTok{/} \DecValTok{1000}\NormalTok{,}
+  \AttributeTok{total\_predicted\_k =} \FunctionTok{sum}\NormalTok{(test}\SpecialCharTok{$}\NormalTok{predicted\_claim) }\SpecialCharTok{/} \DecValTok{1000}\NormalTok{,}
+  \AttributeTok{mean\_actual\_k =} \FunctionTok{mean}\NormalTok{(test}\SpecialCharTok{$}\NormalTok{AMT\_Claim) }\SpecialCharTok{/} \DecValTok{1000}\NormalTok{,}
+  \AttributeTok{mean\_predicted\_k =} \FunctionTok{mean}\NormalTok{(test}\SpecialCharTok{$}\NormalTok{predicted\_claim) }\SpecialCharTok{/} \DecValTok{1000}\NormalTok{,}
+  \AttributeTok{mse =}\NormalTok{ mse,}
+  \AttributeTok{rmse\_k =}\NormalTok{ rmse }\SpecialCharTok{/} \DecValTok{1000}\NormalTok{,}
+  \AttributeTok{mae\_k =}\NormalTok{ mae }\SpecialCharTok{/} \DecValTok{1000}\NormalTok{,}
+  \AttributeTok{mean\_tweedie\_dev =}\NormalTok{ mean\_tweedie\_dev}
+\NormalTok{)}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{{-}{-}{-} Model Diagnostics Summary {-}{-}{-}}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## --- Model Diagnostics Summary ---
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{print}\NormalTok{(agg\_summary)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 1 x 9
+##   n_obs total_actual_k total_predicted_k mean_actual_k mean_predicted_k      mse
+##   <int>          <dbl>             <dbl>         <dbl>            <dbl>    <dbl>
+## 1 20000          2747.             2824.         0.137            0.141 1829334.
+## # i 3 more variables: rmse_k <dbl>, mae_k <dbl>, mean_tweedie_dev <dbl>
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{Interpretation:}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Interpretation:
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"✅ The Tweedie GLM predicts total claims close to actual totals.}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## ✅ The Tweedie GLM predicts total claims close to actual totals.
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"✅ MSE and RMSE measure average squared prediction error (lower = better).}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## ✅ MSE and RMSE measure average squared prediction error (lower = better).
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"✅ Mean Tweedie Deviance assesses overall model fit under the Tweedie family;}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## ✅ Mean Tweedie Deviance assesses overall model fit under the Tweedie family;
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"   smaller values indicate better calibration between predicted and actual losses.}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##    smaller values indicate better calibration between predicted and actual losses.
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"✅ Together, these metrics confirm the model’s ability to jointly capture claim frequency and severity.}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## ✅ Together, these metrics confirm the model’s ability to jointly capture claim frequency and severity.
+\end{verbatim}
+
+\end{document}
