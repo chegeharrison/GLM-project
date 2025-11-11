@@ -102,9 +102,9 @@ We would like to express our sincere gratitude to our supervisor, Mr. Andrew Kin
 \lhead{\emph{Abbreviations}} 
 \listofsymbols{ll} 
 {
-	 \textbf{AIC}&\textbf{A}kaike \textbf{I}nformation \textbf{C}riterion\\
-	 \textbf{BIC}&\textbf{B}ayesian \textbf{I}nformation \textbf{C}riterion\\
+	 
 	 \textbf{BMS}&\textbf{B}onus \textbf{M}alus \textbf{S}cale\\
+	 \textbf{ED}&\textbf{E}xponential \textbf{D}ispersion\\
 	 \textbf{EDM}&\textbf{E}xponential \textbf{D}ispersion \textbf{M}odel\\
 	 \textbf{GLMs}&\textbf{G}eneralized \textbf{L}inear \textbf{M}odels\\
 	 \textbf{IRLS}&\textbf{I}teratively \textbf{L}east \textbf{S}quares\\
@@ -122,8 +122,6 @@ We would like to express our sincere gratitude to our supervisor, Mr. Andrew Kin
 	 \textbf{ZINB}&\textbf{Z}ero \textbf{I}nfated \textbf{N}egative \textbf{B}inomial\\
 	 \textbf{ZIP}&\textbf{Z}ero \textbf{I}nflated \textbf{P}oisson \\
 	 
-  
- 
 }
 
 %\clearpage 
@@ -133,39 +131,40 @@ We would like to express our sincere gratitude to our supervisor, Mr. Andrew Kin
 	% Symbol & Name & Unit \\
 	$H_0$ & Null hypothesis \\
 	$H_1$ & Alternative hypothesis \\
-	$\hat{Y_i}$ & Predicted response variable  \\
 	$Y_i$ & Response variable \\
-	$\beta_i$ & Vector of regression coefficient \\
+	$\hat{Y_i}$ & Predicted response variable \\
+	$\mu_i$ & Expected value (mean) of the response variable \\
+	$\eta_i$ & Linear predictor \\
+	$\mathbf{x}_i$ & Vector of predictor variables \\
+	$\boldsymbol{\beta}$ & Vector of regression coefficients \\
+	$g(\cdot)$ & Link function connecting $\mu_i$ and $\eta_i$ \\
 	$\varepsilon$ & Error term \\
-	$g(\cdot)$ & Link function \\
-	$\mu$ & Mean response \\
-	$\eta$ & Linear predictor \\
-	$x_i$ & Predictor variables \\
-	$f(y|\theta, \phi)$ & Probability mass function of the exponential family \\
-	$\theta$ & Canonical parameter \\
+	$\theta$ & Canonical parameter in the exponential family \\
 	$\phi$ & Dispersion parameter \\
-	$a(\phi)$ & Function of the dispersion parameter in the exponential family \\
-	$b(\theta)$ & Cumulant function in the exponential family; defines mean and variance structure \\
-	$c(y, \phi)$ & Normalizing function in the exponential family density \\
-	$\alpha(x, \phi, p)$ & Normalisation constant to ensure a valid probability density function.\\
-	$l(\theta_i, \phi; y_i)$ & Log-likelihood function for an individual observation \\
+	$w_i$ & Prior weight or exposure measure \\
+	$f_Y(y; \theta, \phi / w)$ & Probability density (or mass) function \\
+	$a(y; \phi / w, p)$ & Normalizing function ensuring valid probability density \\
+	$\kappa(\theta)$ & Cumulant (log-partition) function in the exponential family \\
+	$V(\mu)$ & Variance function \\
+	$p$ & Power parameter governing mean–variance relationship in the Tweedie model \\
+	$\lambda$ & Poisson rate parameter (claim frequency) \\
+	$\alpha$ & Shape parameter of the Gamma distribution \\
+	$\tau$ & Scale parameter of the Gamma distribution \\
+	$\Gamma(\cdot)$ & Gamma function (generalization of factorial) \\
 	$E(\cdot)$ & Expectation operator \\
-	\text{var}$(\cdot)$ & Variance operator \\ 
-	$ \Gamma(\cdot) $ & \text{Gamma function (generalization of factorial for real and complex numbers)}\\
-	$\Gamma(\alpha, \beta)$ & Gamma function with parameters alpha and beta \\
-	$\sigma$ & Standard deviation \\
-	$\lambda$ & Shape parameter \\
-	$^\top$ & Transpose\\
-	$ \mathbf{H}$ & Hessian matrix\\
-	$O_i$ & Observed values\\
-	$W_T$ & Wald test\\
+	$\mathrm{Var}(\cdot)$ & Variance operator \\
+	$\mathbb{I}_{\{\cdot\}}$ & Indicator function \\
+	$M_Y(t)$ & Moment generating function of $Y$ \\
+	$Z_i$ & Aggregate claim amount \\
+	$Z_{ij}$ & Individual claim amount \\
+	$N_i$ & Claim count for policy $i$ \\
 	}
 %\end{comment}
 %\clearpage 
 \abstract{
-	Accurately modeling total auto insurance claim costs presents a challenge due to the high proportion of policyholders with zero claims and the highly skewed distribution of positive claim amounts. Approaches that treat claim frequency and severity separately may fail to account for their dependence, resulting in biased pricing and unreliable reserve estimates. This study used the Tweedie Generalized Linear Model to jointly model these two components. The model was formulated within the exponential dispersion family and estimated using maximum likelihood. To identify the most appropriate distribution for modeling total claims, four candidates Normal, Gamma, Inverse Gaussian, and Compound Poisson-Gamma were compared using the Akaike and Bayesian Information Criteria. The Compound Poisson-Gamma model demonstrated superior performance and was selected for further analysis. Parameter estimation revealed that several covariates had statistically significant effects on total claim amounts, including car age, car use on farms, credit score, years without claims, annualized percentage of time on the road, total miles driven, average percentage of driving in four-hour intervals, mean days used per week, and average number of sudden brakes per 1000 miles. Model adequacy was assessed using the deviance statistic and the Wald test. The deviance analysis provided strong evidence to reject the null hypothesis that the predictors have no effect, confirming that their inclusion significantly improves model fit. The Wald test reinforced the significance of these variables. Model accuracy was evaluated using a test dataset, yielding a mean squared error of 1.9221 and a mean Tweedie deviance of 1.3646. These values are considered relatively low compared to the wide range of claim amounts in the dataset, which vary from under one dollar to over one hundred thousand, suggesting better predictive performance. These findings demonstrate that the Compound Poisson-Gamma model effectively captures the joint behavior of claim frequency and severity and is well-suited for applications in premium pricing, reserving, and insurance risk assessment.
-
+		The increasing complexity of auto insurance data, driven by telematics and diverse driver characteristics, has made it challenging for insurers to model claim costs accurately using conventional methods. Conventional frequency–severity models often fail to account for the semi-continuous and highly skewed nature of aggregate claim data, which typically include a mix of zero and positive values. This study addressed this gap by applying the Tweedie Generalized Linear Model to model aggregate auto insurance claim costs, as it effectively captures both claim frequency and severity within a unified statistical framework. The first objective was to fit a Tweedie Generalized linear model to the auto insurance claims data, which was achieved by estimating the optimal Tweedie power index parameter. The results identified the Compound Poisson–Gamma member as the most appropriate distribution for the dataset, providing a coherent structure for modeling total claim amounts. The second objective was to assess the adequacy of the fitted model using deviance statistic and Wald tests. The analysis confirmed that including policyholder, vehicle, and behavioral factors significantly improved the model fit, thereby validating its statistical adequacy. The third objective was to predict aggregate auto insurance claim costs per policy using the fitted model. Predictions were consistent with observed claim patterns, showing that the model reliably captured the overall trends in claim behavior. The fourth objective was to evaluate the accuracy of these predictions using Mean Squared Error and Mean Tweedie Deviance, both of which indicated satisfactory predictive accuracy. Overall, the study concludes that the Tweedie Generalized linear model, particularly the Compound Poisson–Gamma specification, offers a practical and statistically sound approach for modeling aggregate auto insurance claims, enabling insurers to produce accurate, interpretable, and data-driven estimates essential for fair pricing, effective risk management, and portfolio assessment.
 }
+	
 \mainmatter 
 \pagestyle{fancy}
 \input{Chapters/Chapter1}
