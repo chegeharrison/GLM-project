@@ -28,11 +28,13 @@ data <- data %>%
 
 # Data visualization ####
 # Plot 1: Histogram of Number of Claims
-p1 <- ggplot(data %>% filter(NB_Claim > 0), aes(x = NB_Claim)) +
-  geom_histogram(binwidth = 1, fill = "skyblue", color = "black") +
-  labs(title = "Histogram of Number of Claims", 
+p1 <- ggplot(data %>% filter(NB_Claim > 0), aes(x = factor(NB_Claim))) +
+  geom_bar(fill = "skyblue", color = "black") +
+  labs(title = "Histogram of Number of Claims",
        x = "Number of Claims", y = "Count") +
   theme_minimal()
+
+
 
 # Plot 2: Histogram of Non-Zero Claim Amounts
 p2 <- ggplot(data %>% filter(AMT_Claim > 0), aes(x = AMT_Claim)) +
@@ -94,7 +96,7 @@ tweedie_power <- tweedie.profile(
 p_hat <- tweedie_power$p.max
 
 #Add vertical line at the estimated p
-abline(v = p_hat, col = "red", lty = 2, lwd = 2)
+abline(v = p_hat, col = "red", lty = 2, lwd = 2) # Note: plot is not available in a script environment
 cat("Estimated Tweedie power parameter (p̂):", round(p_hat, 3), "\n")
 
 # Reuse p_hat from tweedie.profile
@@ -106,18 +108,18 @@ formula_tweedie_glm <- as.formula(
   paste("AMT_Claim ~", paste(predictors, collapse = " + "), " + offset(log(Duration))")
 )
 
-# Fit Tweedie GLM (compound Poisson–Gamma)
-tweedie_glm <- cpglm(
+# Fit Tweedie GLM (compound Poisson–Gamma) - Renamed to full_tweedie_glm
+full_tweedie_glm <- cpglm(
   formula = formula_tweedie_glm,
   data = train,
   link = "log",
   p = p_hat
 )
 # View summary of the fitted model
-summary(tweedie_glm)
+summary(full_tweedie_glm)
 
 # Extract summary table
-smry <- summary(tweedie_glm)
+smry <- summary(full_tweedie_glm)
 
 
 # Build coefficient table
@@ -145,15 +147,20 @@ print(
   comment = FALSE
 )
 # Reduced Compound Poisson Gamma (Tweedie) Model
-reduced_predictors <- c(
-  "Car.age", "Car.use", "Credit.score", 
-  "Annual.miles.drive", "Annual.pct.driven",
-  "Years.noclaims", "Rush.hour.drive",
+reduced_predictors_base <- c(
+  "Car.age", 
+  "Credit.score",
+  "Annual.miles.drive", 
+  "Annual.pct.driven",
+  "Years.noclaims", 
+  "Rush.hour.drive",
   "Agg.behavior"
 )
 
 reduced_formula_tweedie <- as.formula(
-  paste("AMT_Claim ~", paste(reduced_predictors, collapse = " + "), "+ offset(log(Duration))")
+  paste("AMT_Claim ~", 
+        paste(reduced_predictors_base, collapse = " + "), 
+        " + I(Car.use == 'Farmer') + offset(log(Duration))")
 )
 
 reduced_tweedie_glm <- cpglm(
@@ -169,6 +176,8 @@ summary(reduced_tweedie_glm)
 ###
 # STEP: MODEL ADEQUACY ASSESSMENT
 # --- Deviance Statistic Test for Model Adequacy ---
+# NOTE: Using the generic glm function here to easily extract deviance statistics
+# The object is renamed to 'fitted_tweedie_glm' to prevent overwriting 'reduced_tweedie_glm'
 
 # Null model (intercept-only)
 formula_null <- AMT_Claim ~ 1 + offset(log(Duration))
@@ -178,8 +187,8 @@ tweedie_null <- glm(
   data = train
 )
 
-# Fitted Tweedie GLM model
-tweedie_glm <- glm(
+# Fitted Tweedie GLM model (renamed to fitted_tweedie_glm)
+fitted_tweedie_glm <- glm( # Changed object name from tweedie_glm
   formula = reduced_formula_tweedie,
   family = tweedie(var.power = p_hat, link.power = 0),
   data = train
@@ -187,8 +196,8 @@ tweedie_glm <- glm(
 
 # Extract deviances
 null_deviance      <- tweedie_null$deviance
-residual_deviance  <- tweedie_glm$deviance
-df_diff            <- tweedie_null$df.residual - tweedie_glm$df.residual
+residual_deviance  <- fitted_tweedie_glm$deviance # Use fitted_tweedie_glm
+df_diff            <- tweedie_null$df.residual - fitted_tweedie_glm$df.residual # Use fitted_tweedie_glm
 
 # Deviance statistic (goodness of fit test)
 deviance_stat <- null_deviance - residual_deviance
@@ -203,8 +212,8 @@ cat("Degrees of Freedom: ", df_diff, "\n")
 cat("p-value:            ", format.pval(p_value, digits = 4), "\n")
 
 # Wald Test
-# Extract coefficient table
-coefs <- summary(tweedie_glm)$coefficients
+# Extract coefficient table - NOW using the summary of the cpglm object for consistency
+coefs <- summary(reduced_tweedie_glm)$coefficients # Changed from tweedie_glm
 
 # Compute Wald statistics (z^2)
 wald_stat <- coefs[, "Estimate"]^2 / coefs[, "Std. Error"]^2
@@ -216,7 +225,7 @@ p_wald <- pchisq(wald_stat, df = 1, lower.tail = FALSE)
 wald_table <- data.frame(
   Estimate = coefs[, "Estimate"],
   Std_Error = coefs[, "Std. Error"],
-  z_value = coefs[, "t value"],  # 't value' in glm output is actually z for large n
+  z_value = coefs[, "t value"],  # 't value' in cpglm output is correct
   Wald_Statistic = wald_stat,
   df = 1,
   p_value = p_wald,
@@ -232,7 +241,7 @@ xtable(print(wald_table))
 
 # PREDICTING AGGREGATE AUTO INSURANCE CLAIMS (Tweedie GLM)
 #  MODEL PREDICTION
-test$predicted_claim <- predict(tweedie_glm, newdata = test, type = "response")
+test$predicted_claim <- predict(reduced_tweedie_glm, newdata = test, type = "response") # Changed from tweedie_glm
 
 # Compute annualized pure premium (predicted per year)
 test$pure_premium_annual <- test$predicted_claim / (test$Duration / 365.25)
@@ -344,18 +353,3 @@ cat("✅ MSE and RMSE measure average squared prediction error (lower = better).
 cat("✅ Mean Tweedie Deviance assesses overall model fit under the Tweedie family;\n")
 cat("   smaller values indicate better calibration between predicted and actual losses.\n")
 cat("✅ Together, these metrics confirm the model’s ability to jointly capture claim frequency and severity.\n")
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
