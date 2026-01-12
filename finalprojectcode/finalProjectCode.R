@@ -14,7 +14,7 @@ library(dplyr)
 library(aod)
 
 #Load and Inspect Data
-data <- read_csv("/home/harrry/Documents/project/data/cleaned_no_multicollinearity.csv", show_col_types = FALSE)
+data <- read_csv("/home/harrry/Documents/project/finalprojectcode/telematics_data.csv", show_col_types = FALSE)
 #str(data)
 #colSums(is.na(data))
 
