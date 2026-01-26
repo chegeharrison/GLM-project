@@ -4,13 +4,9 @@
 \setstretch{1.5} 
 %-------------------------------------------------------------------------
 \section{Introduction}
-This chapter presents the empirical analysis and findings of the study based on the fitted statistical models. Section 4.2 provides a detailed description of the dataset. Section 4.3 focuses on the estimation of model parameters, and the interpretation of regression coefficients for both the full and reduced Compound Poisson–Gamma models. Section 4.4 evaluates the adequacy of the fitted distributions using the deviance statistic and the Wald test. Section 4.5 presents the prediction of aggregate auto insurance claims based on the Tweedie Generalized linear model. Finally, Section 4.6 assesses the prediction accuracy of the model.
-
+This chapter presents the empirical results and discussion from applying the Tweedie Generalized Linear Model to aggregate auto insurance claims. Section~4.2 describes the dataset and key distributional features of the variables. Section~4.3 reports parameter estimation for the full and reduced Tweedie model specifications. Section~4.4 assesses model adequacy using residual diagnostics and the empirical mean–variance relationship. Section~4.5 presents policy-level predictions of aggregate claims, while Section~4.6 evaluates predictive accuracy using error-based and likelihood-based measures.
 \section{Data Description}
-The dataset used in this study was obtained from \url{https://www2.math.uconn.edu/~valdez/data.html}. It consists of 100,000 auto insurance policies and includes detailed information on driver demographics, claims history, and telematics-based behavioral data. The dataset contains a total of 18 variables, including two claim-related components: the number of claims and the aggregated amount of claims. The aggregate claim variable was derived by combining these two components and was used as the response variable in this study. The number of claims records the frequency of claims per policy, ranging from 0 to 3, with 95.7\% recording no claims, 4.06\% reporting one claim, 0.20\% reporting two claims, and 0.011\% reporting three claims. The claim amount represents the total monetary value of all claims made within a policy period, ranging from \$0 to \$104,074.90, with a mean value of \$137.60. A description of these variables is provided in Table~\ref{tab:insurance_vars}.
-
-The dataset was examined for missing values, and none were found. Negative vehicle ages were corrected to zero, and policy durations less than one day were adjusted to one. Categorical variables such as gender, marital status, car use, and region were converted into factors to ensure proper handling in the modeling framework. Continuous predictors including driver age, vehicle age, credit score, annual miles driven, and telematics-based metrics such as driving intensity, night driving ratio, and aggressiveness index were retained on their natural scales for interpretability. No standardization or transformation of predictors was applied at this stage.
-
+The dataset used in this study was obtained from \url{https://www2.math.uconn.edu/~valdez/data.html} and consists of 100,000 auto insurance policies. It includes policy, driver, vehicle, claim, and telematics-based variables summarized in Table~\ref{tab:insurance_vars}.
 \begin{table}[hptb]
 	\centering
 	\caption{Description of aggregated insurance dataset variables}
@@ -19,49 +15,160 @@ The dataset was examined for missing values, and none were found. Negative vehic
 		\hline
 		\textbf{Variable} & \textbf{Description} \\
 		\hline
-		Duration & Policy coverage period in days. \\
-		Insured age & Age of the insured driver (years). \\
-		Insured Gender & Gender of the insured driver (Male/Female). \\
-		Car age & Age of the vehicle (years). \\
-		Marital & Marital status of the insured (Single/Married). \\
-		Car use & Use of the vehicle (Private, Commute, Farmer, Commercial). \\
-		Credit score & Creditworthiness score of the insured. \\
-		Region & Type of residential area (Urban/Rural). \\
-		Annual miles driven & Total annual distance driven (miles). \\
+		Duration & Policy coverage period measured in days. \\
+		Insured age & Age of the insured driver measured in years. \\
+		Insured sex & Gender of the insured driver, categorized as Male or Female. \\
+		Car age & Age of the vehicle measured in years. \\
+		Marital & Marital status of the insured driver as a binary categorical variable.\\
+		Car use & Primary use of the insured vehicle recorded as a categorical variable\\
+		Credit score & Numerical credit score representing the insured’s creditworthiness. \\
+		Region & Residential area classification of the insured vehicle location. \\
+		Annual miles driven & Total distance driven annually, measured in miles. \\
 		Total miles driven & Cumulative mileage driven. \\
 		Annual percent driven & Annualized percentage of time spent on the road.\\
 		Years no claims & Consecutive years without a claim. \\
 		Night drive & Mean percentage of driving during night hours. \\
 		Rush hour drive & Mean percentage of driving during rush hours. \\
-		Aggressiveness index & Composite index of acceleration and braking intensity(per 1000 miles). \\
+		Aggressiveness index & Composite index of acceleration and braking per 1{,}000 miles. \\
 		Turning intensity & Mean level of left and right turn intensity. \\
 		Number of claims & Number of claims during the policy period. \\
-		Claim amount & Aggregate claim amount during the policy period.(USD) \\
+		Claim amount & Aggregate value of claims during the policy period in US dollars. \\
+		
 		\hline
 	\end{tabular}
 \end{table}
-The policy coverage period (Duration) ranges from 22 to 366 days, representing both short-term and full-year insurance policies. The age of insured drivers varies between 16 and 103 years, indicating a diverse portfolio covering both young and elderly drivers. Vehicle age (Car age) ranges from 0 to 20 years, with a small proportion of negative values originally present due to future model registrations, which were corrected during preprocessing. The variable (Years no claims) records the consecutive claim-free years for each driver, with values ranging from 0 to 79, and is always less than the insured’s age. The (Region) variable provides a broader classification, distinguishing between rural and urban residential areas, which may reflect differences in driving exposure and claim risk. The (Annual miles drive) variable represents the annual distance covered by each insured vehicle, expressed as the proportion of days driven within a year. (Night drive) and (Rush hour drive) variables, measure the proportion of driving occurring during night hours and peak traffic periods, respectively. The (Aggressiveness index) is a composite metric derived from acceleration and braking patterns per 1000 miles, and (Turning intensity) quantifies the average frequency and sharpness of turns.
 
-The visualization presented in Figure~\ref{fig:claims_histograms} provides a detailed examination of the distributional patterns of claim-related variables, namely the number of claims, the claim amount, and the aggregate claim amount.
+The descriptive definitions in Table~\ref{tab:insurance_vars} provide the basis for the summary statistics and distributional analysis presented below. Table~\ref{tab:Insured.sex_dist} to Table~\ref{tab:Region_dist} present the distribution of key categorical variables in the dataset. 
+These variables provide insights into the demographic and usage patterns of the insured drivers, which are essential for understanding potential risk factors in insurance claims.
+
+\begin{table}[ht]
+	\centering
+	\begin{minipage}[t]{0.45\textwidth}  % 45% width for left table
+		\centering
+		\begin{tabular}{lrr}
+			\hline
+			Insured.sex & Count & Percent \\
+			\hline
+			Female & 46057 & 46.06 \\
+			Male & 53943 & 53.94 \\
+			\hline
+		\end{tabular}
+		\caption{Distribution of Insured.sex} 
+		\label{tab:Insured.sex_dist}
+	\end{minipage}
+	\hfill  % horizontal space between tables
+	\begin{minipage}[t]{0.45\textwidth}  % 45% width for right table
+		\centering
+		\begin{tabular}{lrr}
+			\hline
+			Marital & Count & Percent \\
+			\hline
+			Married & 69930 & 69.93 \\
+			Single & 30070 & 30.07 \\
+			\hline
+		\end{tabular}
+		\caption{Distribution of Marital} 
+		\label{tab:Marital_dist}
+	\end{minipage}
+	
+	\vspace{0.5cm}  % vertical space between rows
+	
+	\begin{minipage}[t]{0.45\textwidth}
+		\centering
+		\begin{tabular}{lrr}
+			\hline
+			Car.use & Count & Percent \\
+			\hline
+			Commercial & 2643 & 2.64 \\
+			Commute & 49815 & 49.81 \\
+			Farmer & 1413 & 1.41 \\
+			Private & 46129 & 46.13 \\
+			\hline
+		\end{tabular}
+		\caption{Distribution of Car.use} 
+		\label{tab:Car.use_dist}
+	\end{minipage}
+	\hfill
+	\begin{minipage}[t]{0.45\textwidth}
+		\centering
+		\begin{tabular}{lrr}
+			\hline
+			Region & Count & Percent \\
+			\hline
+			Rural & 21859 & 21.86 \\
+			Urban & 78141 & 78.14 \\
+			\hline
+		\end{tabular}
+		\caption{Distribution of Region} 
+		\label{tab:Region_dist}
+	\end{minipage}
+\end{table}
+The distribution of insured drivers by gender (Table~\ref{tab:Insured.sex_dist}) shows a slightly higher proportion of male drivers compared to female drivers. 
+This balance is important to note, as gender-related driving patterns may influence claim frequency and severity. 
+For instance, if males tend to drive longer distances or take more risks, this may partially explain differences in claim behavior observed later.
+
+The distribution of insured drivers by gender (Table~\ref{tab:Insured.sex_dist}) shows a slightly higher proportion of male drivers compared to female drivers. 
+This balance is important to note, as gender-related driving patterns may influence claim frequency and severity. 
+For instance, if males tend to drive longer distances or take more risks, this may partially explain differences in claim behavior observed later.
+
+Marital status (Table~\ref{tab:Marital_dist}) indicates that the majority of drivers are married. 
+Marital status can be a proxy for life stability or driving behavior, where married individuals may exhibit more cautious driving habits, potentially resulting in lower claim rates.
+
+The regional distribution (Table~\ref{tab:Region_dist}) reveals a predominance of urban drivers. 
+Urban environments are typically associated with higher traffic density and accident rates, which may impact the frequency and cost of claims.
+
+
+Table~\ref{tab:summary_stats} presents the summary statistics for the continuous variables in the dataset. These statistics were calculated to provide an understanding of the central tendency, dispersion, and shape of the distributions for variables such as Duration, Insured age, Car age, Credit score, driving behavior metrics, and claim-related variables. Specifically, for each variable, the mean, variance, standard deviation, skewness, and kurtosis were computed. 
+The mean and standard deviation provide information about the typical values and variability, while skewness and kurtosis describe the asymmetry and tail behavior of the distributions, which is important when considering the appropriateness of statistical models for analysis.
+
+% latex table generated in R 4.5.2 by xtable 1.8-4 package
+% Mon Jan 26 14:37:55 2026
+\begin{table}[ht]
+	\centering
+	\caption{Summary Statistics for Continuous Variables}
+	\begin{tabular}{lccccc}
+		\hline
+		Variable & Mean & Var & SD & Skew & Kurt \\ 
+		\hline
+		Duration & 314.20 & 6359.46 & 79.75 & -0.98 & 2.00 \\ 
+		Insured age & 51.38 & 239.23 & 15.47 & 0.02 & 2.14 \\ 
+		Car age & 5.66 & 16.25 & 4.03 & 0.51 & 2.54 \\ 
+		Credit score & 800.89 & 6952.61 & 83.38 & -1.38 & 4.92 \\ 
+		Annual miles driven & 9124.12 & 14639383.50 & 3826.14 & 1.31 & 6.70 \\ 
+		Total miles driven & 4833.58 & 20665597.91 & 4545.94 & 1.81 & 7.82 \\ 
+		Annual percent driven & 0.50 & 0.09 & 0.30 & 0.25 & 1.93 \\ 
+		Years no claims & 28.84 & 259.97 & 16.12 & 0.16 & 2.08 \\ 
+		Night drive & 0.00 & 0.00 & 0.00 & 25.46 & 1435.72 \\ 
+		Rush hour drive & 0.12 & 0.00 & 0.06 & 1.15 & 4.89 \\ 
+		Aggressiveness index & 24.97 & 1113.71 & 33.37 & 13.27 & 361.91 \\ 
+		Turning intensity & 530.10 & 77619847.07 & 8810.21 & 28.39 & 920.83 \\ 
+		Number of claims & 0.04 & 0.05 & 0.22 & 5.11 & 31.54 \\ 
+		Claim amount & 137.60 & 1598505.20 & 1264.32 & 22.70 & 917.16 \\ 
+		Aggregate\_Claim & 0.40 & 14.88 & 3.86 & 41.96 & 4446.61 \\ 
+		\hline
+	\end{tabular} 
+	\label{tab:summary_stats}
+\end{table}
+The continuous variables in Table~\ref{tab:summary_stats} were summarized using mean, variance, standard deviation, skewness, and kurtosis to capture the central tendency, dispersion, and shape of their distributions. 
+Overall, most variables such as Duration, Insured age, Car age, and Credit score display relatively moderate variance and skewness close to zero, indicating near-symmetric distributions. 
+In contrast, variables related to driving behavior and claims, including Annual miles driven, Total miles driven, Night drive, Rush hour drive, Aggressiveness index, Turning intensity, Number of claims, Claim amount, and Aggregate\_Claim, exhibit strong positive skewness and high kurtosis. 
+This indicates that while most policyholders drive moderate distances and have low claim amounts, there are a small number of extreme cases with very high values, resulting in heavy-tailed distributions. 
+
+Following the numerical summary, graphical displays are utilized to provide a visual representation of the distributional patterns within the dataset. Figure~\ref{fig:dist_grid} illustrates the histograms and density plots for key demographic, exposure, and claim-related variables. These visualizations are essential for identifying non-linearities, outliers, and the characteristic mixed discrete-continuous nature of insurance data.
 
 \begin{figure}[hptb]
 	\centering
-	\includegraphics[width=1\linewidth]{Figures/Histograms}
-	\caption{Histograms of claim frequency (positive counts only), claim severity (non-zero amounts on a log scale), and aggregate claim amounts (log scale)}
-	\label{fig:claims_histograms}
+	\includegraphics[width=1\linewidth]{Figures/Distributions_Grid}
+	\caption{Distributions of demographic predictors (top row) and claim-related response variables (bottom row).}
+	\label{fig:dist_grid}
 \end{figure}
 
-Each histogram was plotted after filtering out zero-claim observations to focus specifically on the behavior of policies that recorded at least one claim. Additionally, the claim amount and aggregate claim variables were plotted on a logarithmic scale to account for their strong right-skewness and to enhance interpretability. This approach allows clearer insights into the characteristics of positive claims while acknowledging that zero-claim observations represent a distinct structural component in the data.
- 
- The first histogram illustrates the distribution of the number of claims among policyholders who reported at least one claim. The plot reveals that the majority of claim-active policies registered only a single claim, with very few instances of multiple claims. By excluding zero claims, the distribution shifts its focus from overall claim incidence to the behavior of positive claim frequencies, effectively highlighting the rare occurrence of repeat claims. However, this exclusion does not imply that zero-claim records are irrelevant; rather, they form a critical part of the dataset and correspond to the point mass at zero in the Tweedie compound distribution. These zero outcomes capture the no-loss exposure characteristic common in auto insurance portfolios, where most policyholders do not file any claims during the policy period.
- 
- The second histogram presents the distribution of individual claim amounts among policies with at least one claim. The use of a logarithmic scale reveals a more symmetric shape, indicating that after transformation, the claim amounts approximate a log-normal distribution. This adjustment effectively reduces the influence of extreme high-value claims, allowing better visualization of the central tendency within the majority of claim amounts. The result suggests that claim severity varies widely but tends to cluster around moderate values, a common feature in insurance loss data.
- 
- The third histogram displays the distribution of aggregate claim amounts, which represent the total losses per policy and combine both frequency and severity components. When plotted on a logarithmic scale, the distribution appears smoother and less skewed, showing a concentration of observations within a moderate range of aggregate losses. This pattern supports the assumption that aggregate claims follow a semi-continuous distribution, characterized by a mass of zeros and a continuous positive tail.
+The visual evidence provided by Figure~\ref{fig:dist_grid} confirms the significant departures from normality that necessitate the use of a specialized modeling framework. While the demographic predictors, such as Insured age and Car age, show a relatively broad and balanced coverage across the portfolio, the behavioral and claim-based variables exhibit extreme stochastic volatility. Specifically, the massive spike at zero in the Number of claims plot documents the zero-inflation phenomenon, while the elongated right tails in the log-scale Claim amount and Aggregate Claim plots illustrate the heavy-tail behavior where losses are rare but high in magnitude. Furthermore, the multi-modal distribution of Annual miles drive visually supports the high kurtosis and skewness values reported in the summary statistics. 
 
-
-\section{Parameter estimates of the fitted model}
-An appropriate value of the power index parameter $\hat{p}$ was first determined to enable the fitting of the Tweedie Generalized Linear Model. This was achieved through the use of a profile log-likelihood approach, which evaluates the likelihood function across a range of candidate values for $\hat{p}$. The estimated value corresponds to the point at which the log-likelihood attains its maximum. From this procedure, the estimated power index parameter was found to be $\hat{p} = 1.498834$.
+\section{Parameter Estimation for the Tweedie Generalized Linear Model}
+In order to estimate the parameters of the Tweedie generalized linear model, the procedure began with the determination of the power index parameter $p$, which defines the variance--mean relationship and specifies the compound Poisson--Gamma distribution appropriate for modeling aggregate claims. Once the optimal power parameter was identified, the regression coefficients and dispersion parameter were estimated simultaneously by maximum likelihood using standard GLM fitting procedures. To improve model parsimony, a reduced model was subsequently obtained by retaining only statistically significant covariates, with all estimation carried out conditional on the previously selected power index parameter. This two-step approach ensures a coherent and interpretable model specification while capturing the key factors influencing aggregate claim amounts.
+\subsection{Estimation of the Power Index Parameter}
+The power index parameter $p$, which governs the mean--variance relationship of the Tweedie distribution, was estimated using a profile log-likelihood approach. Specifically, a grid of candidate values of $p$ in the interval $(1,2)$ was considered, corresponding to the compound Poisson--Gamma family. For each candidate value of $p$, the remaining model parameters, including the regression coefficients and dispersion parameter, were estimated conditionally by maximum likelihood under the specified GLM structure. The profile log-likelihood was then constructed by evaluating the maximized log-likelihood as a function of $p$, while profiling out the remaining parameters. The estimate $\hat{p}$ was obtained as the value of $p$ that maximizes the profile log-likelihood.
 
 \begin{figure}[ht]
 	\centering
@@ -69,14 +176,15 @@ An appropriate value of the power index parameter $\hat{p}$ was first determined
 	\caption{Profile log-likelihood plot for the power index parameter $p$.}
 	\label{fig:Profile-loglikelihood}
 \end{figure}
+Using this procedure, the estimated power index parameter was obtained as $\hat{p} = 1.498834$. Figure~\ref{fig:Profile-loglikelihood} presents the profile log-likelihood evaluated over a grid of candidate values of $p$ within the interval $(1,2)$. The plot exhibits a well-defined maximum, indicating a clear preference for a compound Poisson--Gamma variance structure. The smoothness of the profile around its peak suggests stability in the estimation of $p$, while the red vertical line marks the value at which the log-likelihood is maximized. This estimated power parameter was subsequently fixed for the estimation of the remaining model parameters in the Tweedie GLM.
+\subsection{Estimation of the Tweedie GLM Regression Parameters }
+The regression parameters of the Tweedie generalized linear model were estimated by maximum likelihood under the compound Poisson–Gamma specification, conditional on the previously selected power index parameter. Estimation was carried out iteratively using standard GLM fitting procedures, with convergence assessed through stability of the log-likelihood and parameter estimates. The dispersion parameter was estimated jointly and found to be $\hat{\phi} = 502.1$, indicating a substantial degree of variability in aggregate claim amounts beyond that explained by the systematic component of the model, which is typical for insurance loss data. Table~\ref{tab:cpgamma} reports the resulting coefficient estimates along with their associated standard errors and test statistics.
 
-Figure~\ref{fig:Profile-loglikelihood} shows the profile log-likelihood curve where each point represents the computed log-likelihood for a given value of $p$, and the red vertical line indicates the maximum likelihood estimate. Once the optimal power parameter was identified, the full Tweedie Generalized Linear Model, representing the compound Poisson–Gamma distribution, was fitted to the training dataset. The model incorporated all selected explanatory variables and included an offset term for policy exposure, expressed as $\log(\text{Duration})$, to adjust for differences in policy coverage periods.
-
-The estimated dispersion parameter was found to be $\hat{\phi} = 502.1$, suggesting a moderate level of variability around the mean structure of the fitted model. The estimated regression coefficients, their standard errors, $t$-values, and corresponding significance levels are presented in Table~\ref{tab:cpgamma}. These estimates measure the multiplicative effect of each covariate on the expected aggregate claim amount.
 % latex table generated in R 4.5.1 by xtable 1.8-4 package
 % Tue Oct 14 00:18:45 2025
 \begin{table}[ht]
 	\centering
+	\caption{Parameter Estimates for the Tweedie Generalized Linear Model}
 	\begin{tabular}{lrrrr}
 		\hline
 		\textbf{Variable} & \textbf{Estimate} & \textbf{Std. Error} & \textbf{t-value} & \textbf{Pr($>$$|$t$|$)} \\
@@ -101,19 +209,18 @@ The estimated dispersion parameter was found to be $\hat{\phi} = 502.1$, suggest
 		Turning Intensity & 0.0000 & 0.0000 & 1.693 & 0.0904 \\
 		\hline
 	\end{tabular}
-	\caption{Parameter Estimates for the Tweedie Generalized Linear Model (Compound Poisson-Gamma Distribution)}
 	\label{tab:cpgamma}
 \end{table}
+Several covariates exhibit statistically significant effects on expected aggregate claims. In particular, vehicle age and credit score are negatively associated with claim costs, suggesting lower expected losses for newer vehicles and policyholders with stronger credit profiles. In contrast, driving behavior variables, annual driving percentage, aggressiveness index, and rush-hour driving show strong and significant effects, underscoring the importance of telematics-based risk characteristics in explaining claim severity. Overall, the results indicate that both conventional rating factors and behavioral measures contribute meaningfully to the variation in aggregate claim amounts within the Tweedie modeling framework.
 
+\subsection{Parameter Estimates for the Reduced Tweedie Generalized Linear Model}
+A reduced Tweedie generalized linear model was obtained through a significance-based variable selection procedure applied to the full model. Specifically, covariates with $p$-values exceeding the 5\% significance level were removed, while the power index parameter and model structure were held fixed. The reduced model was then refitted using maximum likelihood under the compound Poisson–Gamma specification to ensure comparability with the full model. This approach aimed to achieve a more parsimonious specification without materially affecting the model’s explanatory capacity. The resulting parameter estimates and associated inference statistics are reported in Table~\ref{tab:sig_cpgamma}.
 
-Variables with positive coefficients indicate factors that contribute to higher predicted claim costs, while those with negative coefficients are associated with a reduction in expected claims. For instance, Insured age exhibits a slight positive effect, implying that as policyholders grow older, their expected claim amount increases marginally. In contrast, Car age and Credit score have negative coefficients, suggesting that newer cars and policyholders with higher credit ratings are associated with lower aggregate claim amounts. Furthermore, behavioral telematics variables such as Aggressive driving behavior and Annual percentage driven were found to be strong positive predictors, indicating that more aggressive and frequent driving patterns substantially increase claim costs. 
-
-\subsection{Parameter estimates for the Reduced Compound Poisson Gamma model}
-A reduced Tweedie Compound Poisson Gamma model was estimated by retaining only the variables that were statistically significant at the 5\% level in the full model. The reduced specification aimed to improve parsimony while maintaining explanatory power and model interpretability. The results of the fitted model are presented in Table \ref{tab:sig_cpgamma}. Most of the predictors remained statistically significant, confirming their importance in explaining the variability in aggregate claim amounts.
 % latex table generated in R 4.5.1 by xtable 1.8-4 package
 % Sun Oct 12 15:43:12 2025
 \begin{table}[ht]
 	\centering
+	\caption{Parameter Estimates for the Reduced Tweedie Generalized Linear Model ($\alpha = 0.05$)}
 	\begin{tabular}{lrrrr}
 		\toprule
 		\textbf{Variable} & \textbf{Estimate} & \textbf{Std. Error} & \textbf{t-value} & \textbf{Pr($>$$|$t$|$)} \\
@@ -129,57 +236,42 @@ A reduced Tweedie Compound Poisson Gamma model was estimated by retaining only t
 		Aggressiveness Index & 0.0057 & 0.0004 & 13.6409 & 0.0000 \\
 		\bottomrule
 	\end{tabular}
-	\caption{Significant Parameters of the Tweedie Generalized Linear Model (Compound Poisson–Gamma Distribution) at $\alpha = 0.05$}
 	\label{tab:sig_cpgamma}
 \end{table}
-The estimated parameters reveal relationships that are consistent with actuarial expectations and prior empirical findings. Variables such as vehicle age, credit score, years without claims, and driving behavior emerged as important determinants of aggregate claim amounts. The negative association observed for car age and credit score suggests that older vehicles and policyholders with stronger credit profiles tend to incur lower total claims, possibly due to reduced vehicle exposure and more responsible risk behavior. Similarly, a longer history without claims was associated with lower expected claim amounts, reflecting the risk credibility effect of claim-free experience. Conversely, variables related to exposure and behavioral risk, including annual mileage, percentage of annual driving, and aggressive driving behavior, exhibited positive relationships with aggregate claims. This indicates that policyholders who drive longer distances or display aggressive driving tendencies are more likely to generate higher claim amounts. The effect of car use also appeared to vary by category, with certain usage types, such as agricultural use, being associated with lower predicted claims, possibly due to less frequent or less risky driving conditions. 
+The reduced model retains variables primarily associated with exposure intensity, driving behavior, and prior claims experience, indicating that these factors capture the dominant sources of variation in aggregate claim amounts. The exclusion of several demographic and vehicle-use indicators suggests that their explanatory contribution was largely subsumed by behavioral and experience-based covariates. Importantly, the direction and magnitude of the retained coefficients remain consistent with those observed in the full model, implying that the reduction does not distort the underlying risk relationships. This stability supports the use of the reduced specification as a more parsimonious representation of the claim-generating process within the Tweedie GLM framework.
 
-Overall, the reduced model effectively balances simplicity and predictive performance. The estimated dispersion and Tweedie index parameters confirmed the appropriateness of the compound Poisson–Gamma distribution for modeling non-negative, right-skewed claim data. The model fit statistics further demonstrate that the reduction in predictors did not substantially compromise performance, suggesting that the retained variables capture the principal factors influencing aggregate auto insurance claims. This reduced model therefore provides an efficient and statistically consistent framework for actuarial applications such as premium estimation and risk classification.
-\section{The adequacy of the fitted distributions}
-The deviance statistic and the Wald test were employed to evaluate the adequacy of the fitted model in explaining the variability in aggregate claims.  
-\subsection{Deviance Statistic}
-To assess the adequacy of the reduced Compound Poisson Gamma (Tweedie) model, the deviance statistic was computed to compare the fitted model against a null model containing only an intercept. The null deviance was found to be 6,056,529, while the residual deviance of the fitted model was 5,083,453. This yielded a deviance statistic of 973,075.7 with 10 degrees of freedom. The corresponding $p$-value was 2.2$\times10^{-16}$, which is far below the conventional 5\% level of significance. The large reduction in deviance between the null and fitted models indicates that the inclusion of explanatory variables substantially improved the model’s fit to the data. Since the computed $p$-value is extremely small, the null hypothesis that the model with only an intercept fits the data adequately is strongly rejected. This implies that the predictors included in the reduced Tweedie model collectively explain a significant portion of the variation in aggregate claim amounts.
+\section{The Adequacy of the Tweedie Generalized Linear Model}
+Assessing the adequacy of the fitted Tweedie Generalized Linear Model is essential to ensure that the model appropriately captures the mean structure, variance relationship, and distributional characteristics of the observed aggregate claims. The following diagnostic procedures, based on randomized quantile residuals and empirical validation of the mean--variance relationship, are employed to evaluate model performance and detect potential misspecification.
 
-\subsection{Wald Test}
-The Wald test was employed to assess the statistical significance of each regression coefficient in the reduced Compound Poisson Gamma (Tweedie) model. The test evaluates the null hypothesis that each parameter estimate equals zero against the alternative that it is non-zero, based on a chi-squared distribution with one degree of freedom. Table~\ref{tab:wald_results}, confirm that all retained predictor variables are statistically significant at the $5\%$ level, which validates the model's structure and the selection process for the reduced set of predictors. This universal significance across all independent variables ensures the model is both highly explanatory and parsimonious.
+\subsection{Dunn--Smyth Randomized Quantile Residuals}
+The adequacy of the fitted Tweedie Generalized Linear Model was further assessed using Dunn–Smyth randomized quantile residuals, which are specifically designed for models with non-Gaussian responses and mixed discrete–continuous distributions. Unlike conventional residuals, these residuals transform the fitted cumulative distribution function of the response to the standard normal scale, thereby allowing diagnostic checks to be conducted using familiar normality-based tools. If the model is correctly specified in terms of its mean structure, variance function, and distributional assumptions, the randomized quantile residuals should be approximately independent and follow a standard normal distribution
 
-% latex table generated in R 4.5.2 by xtable 1.8-4 package
-% Tue Nov 25 00:40:02 2025
-\begin{table}[ht]
+\begin{figure}[h]
 	\centering
-	\begin{tabular}{lrrrrrr}
-		\toprule
-		\textbf{Variable} & \textbf{Estimate} & \textbf{Std. Error} & \textbf{z-value} & \textbf{Wald Statistic} & \textbf{df} & \textbf{p-value} \\
-		\midrule
-		(Intercept) & 2.99 & 0.31 & 9.49 & 90.05 & 1.00 & 0.00 \\ 
-		Vehicle Age & -0.09 & 0.01 & -10.04 & 100.78 & 1.00 & 0.00 \\ 
-		Credit Score & -0.01 & 0.00 & -17.14 & 293.81 & 1.00 & 0.00 \\ 
-		Annual Mileage & 0.00 & 0.00 & 6.61 & 43.71 & 1.00 & 0.00 \\ 
-		Annual Driving Percentage & 2.14 & 0.11 & 19.38 & 375.46 & 1.00 & 0.00 \\ 
-		Years Without Claims & -0.02 & 0.00 & -6.18 & 38.20 & 1.00 & 0.00 \\ 
-		Rush Hour Driving & -1.87 & 0.61 & -3.06 & 9.35 & 1.00 & 0.00 \\ 
-		Aggressiveness Index & 0.01 & 0.00 & 13.83 & 191.21 & 1.00 & 0.00 \\ 
-		Vehicle Use: Farmer & -1.38 & 0.52 & -2.67 & 7.13 & 1.00 & 0.01 \\ 
-		\hline
-	\end{tabular}
-	\caption{Wald Test Results for the Reduced Tweedie Generalized Linear Modelat $\alpha = 0.05$}
-	\label{tab:wald_results}
-\end{table}
-The estimated coefficients reveal key actuarial relationships, demonstrating that variables associated with lower risk exhibit negative estimates, leading to a multiplicative reduction in the expected aggregate claim cost. For instance, Credit Score and Years Without Claims both show highly significant negative associations, confirming that policyholders with higher creditworthiness and a longer claim-free history are robustly linked to lower expected losses. Similarly, Vehicle Age is negatively associated with expected claims, likely reflecting lower vehicle value or reduced driving exposure, and the Vehicle Use: Farmer is associated with a significantly large reduction in claim cost, suggesting lower inherent risk exposure in this use category. Conversely, variables indicating increased exposure or risky driving patterns consistently exhibit positive coefficients, signifying a multiplicative increase in the expected claim cost. Both Annual Driving Percentage and Annual Mileage emerged as highly significant positive predictors, confirming that greater time spent on the road and total distance driven substantially increase the underlying risk exposure. Crucially, the Aggressiveness Index is highly significant, providing clear evidence that risky behavioral patterns, as captured by telematics data, are strong predictors of higher expected claim costs. The results confirm that this model successfully identifies and quantifies the impact of key policyholder characteristics, vehicle attributes, and telematics-based behavioral factors on aggregate auto insurance claims.
+	\includegraphics[width=1\linewidth]{Figures/DunnSmyth.png} % <- add extension
+	\caption{Histogram of Dunn--Smyth randomized quantile residuals with standard normal density overlay.}
+	\label{fig:rq_hist}
+\end{figure}
 
+The residual histogram is approximately centred at zero and displays a symmetric, bell-shaped form that aligns closely with the standard normal density. This indicates that the fitted Tweedie model adequately captures the conditional distribution of aggregate claims and that the assumed mean structure and link function are appropriate. The absence of pronounced skewness or multimodality suggests that the compound Poisson–Gamma specification successfully accommodates both the mass at zero and the continuous positive component of the response. Minor deviations in the tails of the residual distribution are observable, particularly on the right-hand side, reflecting the presence of extreme losses and residual heterogeneity that are typical in insurance claim data. However, these deviations are limited in magnitude and do not indicate severe misspecification of the underlying compound Poisson--Gamma distribution. Overall, the Dunn--Smyth residual diagnostics provide no strong evidence against the adequacy of the fitted Tweedie Generalized Linear Model and support its suitability for modelling non-negative, right-skewed aggregate insurance claims.
+\subsection{Mean--Variance Relationship Diagnostic}
+The adequacy of the Tweedie variance specification was further examined by empirically assessing the assumed mean--variance relationship. To this end, predicted mean claim amounts on the response scale were obtained from the fitted Tweedie Generalized Linear Model. Observations were then grouped into bins based on similar fitted mean values, and within each group the empirical variance of aggregate claim amounts was computed. This grouping approach stabilizes variance estimates and facilitates a clear comparison between observed variability and the theoretical Tweedie variance function.
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=1\linewidth]{Figures/MeanVariance.png}
+	\caption{Empirical log--log mean--variance relationship with fitted regression line.}
+	\label{fig:mean_variance}
+\end{figure}
 
+Figure~\ref{fig:mean_variance} displays an approximately linear relationship between the logarithm of the empirical variance and the logarithm of the fitted mean, providing visual support for the Tweedie power variance assumption. The estimated slope from the empirical log--log regression is $1.622$, which is close to the fitted Tweedie power parameter estimate of $p = 1.499$. This proximity indicates that the observed variability in aggregate claims is broadly consistent with the variance structure implied by the Tweedie model. While minor deviations from perfect linearity are evident at higher mean levels, these departures are modest and likely reflect increased variability associated with large claims, a common feature of insurance loss data. Overall, the mean--variance diagnostic provides further evidence that the Tweedie Generalized Linear Model adequately captures the variance behavior of the aggregate claims, complementing the residual-based diagnostics and supporting the suitability of the fitted model.
 
-\section{Prediction of aggregate auto insurance claims using Tweedie Generalized linear model}
-Using the estimated Tweedie Generalized Linear Model, predictions of the aggregate claim amounts were generated for each policyholder in the testing dataset. The fitted model was applied to the unseen test dataset using the \texttt{predict()} function in R, with the argument \texttt{type = "response"}, ensuring that the predictions were computed on the original (claim amount) scale. The resulting predictions correspond to the expected total claim per policy over the exposure period observed in the dataset. Since insurance policies may cover different exposure durations (for instance, some lasting six months while others span a full year), the predicted claim amounts were further standardized to an annual basis. The annualized pure premium for each policyholder was computed as:
-\begin{equation}
-	\text{Pure Premium}_{i}^{annual} = \frac{\hat{\mu}_i}{(\text{Duration}_i / 365.25)},
-	\label{eq:pure_premium}
-\end{equation}
-where \(\text{Duration}_i\) is the number of days that policy \( i \) was in force. This transformation provides a normalized measure of expected annual claim cost, facilitating comparison across policies with different exposure times.
+\section{Prediction of Aggregate Auto Insurance Claims}
+Using the fitted Tweedie Generalized Linear Model, expected aggregate claim amounts were generated for each policyholder in the testing dataset. The predicted values represent the conditional mean of total claims over the observed exposure period for each policy. To enable meaningful comparison across policies with differing exposure durations, the predicted claim amounts were annualized to obtain policy-level pure premiums.
 % latex table generated in R 4.5.2 by xtable 1.8-4 package
 % Tue Nov 25 00:40:03 2025
 \begin{table}[ht]
 	\centering
+	\caption{Sample Comparison of Actual vs Predicted Aggregate Claims (in USD thousands)} 
 	\begin{tabular}{cccccccc}
 		\hline
 		PolicyID & Duration & actual\_k & pred\_k & diff\_k & abs\_err\_k & abs\_pct & pure\_premium\_annual \\ 
@@ -196,14 +288,10 @@ where \(\text{Duration}_i\) is the number of days that policy \( i \) was in for
 		10 & 365.00 & 0.00 & 0.09 & 0.09 & 0.09 &  & 90.79 \\ 
 		\hline
 	\end{tabular}
-	\caption{Sample Comparison of Actual vs Predicted Aggregate Claims (in USD thousands)} 
 	\label{tab:compare_actual_predicted}
 \end{table}
 
-Table~\ref{tab:compare_actual_predicted} presents a sample of ten policies from the testing dataset, showing the observed and predicted aggregate claims (in USD thousands), their differences, absolute errors, the Absolute Percentage Error, and the corresponding annualized pure premiums. As expected in insurance portfolios, the majority of policies show zero or near-zero actual claims, reflecting the predominance of non-claimants. The Tweedie GLM consistently produces small but positive expected claim estimates for these policies, reflecting the underlying exposure to risk even in the absence of realized claims. The Absolute Percentage Error is included to quantify prediction accuracy, but it is left blank for policies with zero actual claims, as the relative error is mathematically undefined in these cases. For non-zero claim observations, such as Policy~1 and Policy~9, the percentage error provides crucial context for the magnitude of the prediction error relative to the actual loss incurred. This table clearly demonstrates that the model slightly underestimates high-loss observations while performing consistently across the substantial portion of the portfolio composed of low-risk policies.
-
-
-To assess predictive calibration, the relationship between actual and predicted claim values was examined using a Binned Actual vs Predicted Aggregate Claims plot. The testing data were partitioned into twenty quantile bins according to predicted claim values, and within each bin, the average actual claim was computed. The comparison between these averages and the corresponding mean predicted claims is shown in Figure~\ref{fig:binned_actual_vs_predicted}.
+Table~\ref{tab:compare_actual_predicted} presents a sample of ten policies from the testing dataset, comparing observed and predicted aggregate claims (expressed in USD thousands), together with absolute errors, absolute percentage errors, and the corresponding annualized pure premiums. Consistent with typical insurance portfolios, the majority of policies exhibit zero observed claims. For these non-claimant policies, the Tweedie model produces small but strictly positive predicted values, reflecting the underlying exposure to risk and the compound Poisson--Gamma structure of the response distribution. For policies with observed claims, such as Policy~1 and Policy~9, the predicted values are lower than the realized losses, indicating underestimation of high-severity outcomes. This behavior is characteristic of mean-based models applied to highly skewed insurance data, where extreme losses exert limited influence on the conditional mean. The absolute percentage error highlights the relative magnitude of prediction errors for non-zero claims, while remaining undefined for zero observations, where relative error measures are not meaningful.he annualized pure premiums show substantial variation across policies, ranging from low-risk policies with premiums below USD~20 to higher-risk policies exceeding USD~500 per year. These differences reflect heterogeneity in policy characteristics and exposure duration and demonstrate the model’s ability to generate differentiated risk-based pricing estimates at the individual policy level. Overall, the prediction results indicate that the fitted Tweedie GLM provides stable and interpretable estimates of expected aggregate claim costs, with conservative behavior in the presence of rare but severe losses.
 
 \begin{figure}[ht]
 	\centering
@@ -212,17 +300,28 @@ To assess predictive calibration, the relationship between actual and predicted 
 	\label{fig:binned_actual_vs_predicted}
 \end{figure}
 
-The plot shows that the Tweedie GLM captures the general relationship between expected and realized claims reasonably well. In the lower quantiles (representing low-risk policyholders), the model tends to slightly overpredict, reflecting the smoothing effect introduced by the log-link and the compound Poisson structure that assigns small expected claims even to non-claimants. Conversely, in the upper quantiles, the model underestimates a few extreme claims, suggesting that rare but severe losses are not fully represented by the model’s linear predictor. Despite these localized deviations, the predicted means align closely with actual averages across most of the distribution, demonstrating good overall calibration and stability of the Tweedie GLM in estimating aggregate claim costs. The prediction results indicate that the fitted Tweedie GLM effectively generalizes to new data, providing reliable estimates of expected claim costs at the individual policy level. The model’s outputs are well-calibrated for the majority of the portfolio and appropriately reflect both claim frequency and severity through the compound Poisson-Gamma formulation.
-
-
+Figure~\ref{fig:binned_actual_vs_predicted} illustrates the calibration of the fitted Tweedie GLM through a comparison of binned average predicted and observed aggregate claim amounts. The plot demonstrates that the model captures the overall relationship between expected and realized claims reasonably well across most of the distribution. In the lower quantiles, corresponding to low-risk policyholders, the model exhibits slight overprediction. This behavior reflects the smoothing effect of the log-link function and the compound Poisson structure of the Tweedie distribution, which assigns small positive expected claim values even in the absence of observed claims. In contrast, in the upper quantiles, the model tends to underpredict a small number of high-severity outcomes, indicating that rare and extreme losses are not fully captured by the linear predictor. Despite these localized deviations, the predicted and observed mean claims align closely across the majority of bins, providing evidence of good overall calibration of the Tweedie GLM. These results suggest that the model produces stable and reliable estimates of expected aggregate claim costs for most policyholders, while exhibiting the typical conservative behavior of mean-based models when applied to highly skewed insurance loss data.
 
 \section{Prediction Accuracy of Aggregate Claim Amounts}
-The predictive accuracy of the estimated model was evaluated using quantitative performance metrics appropriate for the Compound Poisson-Gamma distribution: the Mean Absolute Error (MAE) and the Mean Tweedie Deviance (MTD). These measures quantify the model's out-of-sample performance by comparing its predicted expected aggregate claims against the actual observed values in the test data.The model demonstrates high predictive stability at the aggregate level, which is the foundational objective of actuarial ratemaking. The predicted total claims of $\text{USD } 2.822 \text{ million}$ closely align with the observed actual claims of $\text{USD } 2.747 \text{ million}$, representing a marginal deviation of approximately $2.7\%$ in the total portfolio cost. This close correspondence confirms that the model captures the overall scale of claim liabilities effectively, providing a reliable basis for financial projections and reserve estimation1.The Mean Absolute Error, calculated at $252.54$, provides a transparent measure of the average prediction error on a per-policy basis. This value indicates that, on average, the model's estimated claim cost deviates from the actual observed claim amount by $\text{USD } 252.54$.The Mean Tweedie Deviance, with a value of $62.64$, serves as the principal likelihood-based metric for assessing fit, as it directly corresponds to the model's loss function2. Achieving this value confirms the model's statistical suitability and excellent calibration3. This metric evaluates the discrepancy between observed and predicted claims while explicitly accounting for the zero-inflation and right-skewed nature of the data, indicating that the predicted distribution faithfully reproduces the characteristics of the empirical claim distribution4.The consistency across low MAE, minimal portfolio deviation, and favorable MTD confirms that the Tweedie GLM provides a highly consistent and precise approximation for forecasting aggregate insurance claims.
+The predictive accuracy of the fitted Tweedie GLM was evaluated using both absolute-error and likelihood-based performance measures computed on the testing dataset. Table~\ref{tab:prediction_accuracy} summarizes the key accuracy metrics.
 
-
-
-
-
+\begin{table}[ht]
+	\centering
+	\caption{Prediction Accuracy Metrics for Aggregate Claim Amounts}
+	\label{tab:prediction_accuracy}
+	\begin{tabular}{lcl}
+		\hline
+		\textbf{Metric} & \textbf{Value} & \textbf{Interpretation} \\
+		\hline
+		Observed Total Claims (USD millions) & 2.747 & Actual portfolio cost \\
+		Predicted Total Claims (USD millions) & 2.822 & Model-based estimate \\
+		Portfolio Deviation (\%) & 2.7 & Aggregate prediction error \\
+		Mean Absolute Error (USD thousands) & 0.253 & Average per-policy deviation \\
+		Mean Tweedie Deviance & 62.64 & Likelihood-based goodness-of-fit \\
+		\hline
+	\end{tabular}
+\end{table}
+The results in Table~\ref{tab:prediction_accuracy} indicate that the model demonstrates high calibration at the aggregate level. The Portfolio Deviation represents the percentage difference between the total predicted pure premiums and the actual realized losses. A deviation of only 2.7\% suggests that the model is highly effective for portfolio-level reserving and solvency purposes, as it accurately captures the total risk exposure without significant under- or over-estimation. At the individual level, the Mean Absolute Error (MAE) provides a measure of the average per-policy variance. Given the high frequency of zero-claims, this relatively low value confirms that the model does not produce extreme individual errors that could distort the pricing structure. Furthermore, the Mean Tweedie Deviance serves as a specialized goodness-of-fit measure for the compound Poisson-Gamma distribution. The reported deviance indicates that the model is well-calibrated across the entire range of the data, effectively reconciling the mass of zeros with the continuous positive tail. These metrics demonstrate that the fitted Tweedie GLM provides accurate and reliable predictions of aggregate claim costs, supporting its suitability for predictive modeling in insurance applications.
 
 
 

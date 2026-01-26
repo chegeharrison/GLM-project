@@ -12,6 +12,7 @@ library(broom)
 library(xtable)
 library(dplyr)
 library(aod)
+library(moments)
 
 #Load and Inspect Data
 data <- read_csv("/home/harrry/Documents/project/finalprojectcode/telematics_data.csv", show_col_types = FALSE)
@@ -26,7 +27,92 @@ data <- data %>%
          Car.age = ifelse(Car.age < 0, 0, Car.age),
          Duration = ifelse(Duration <= 0, 1, Duration))
 
+#summary statistic
+#Continous numeric variables
+# Select numeric variables
+cont_vars <- data %>%
+  select(where(is.numeric))
+
+# Function to calculate summary stats
+calc_stats <- function(x) {
+  c(
+    Mean = mean(x, na.rm = TRUE),
+    Var  = var(x, na.rm = TRUE),
+    SD   = sd(x, na.rm = TRUE),
+    Skew = skewness(x, na.rm = TRUE),
+    Kurt = kurtosis(x, na.rm = TRUE)
+  )
+}
+
+# Apply to all numeric columns
+summary_stats <- sapply(cont_vars, calc_stats)
+summary_stats <- t(summary_stats)           # transpose
+summary_stats <- round(summary_stats, 2)    # round for presentation
+summary_stats <- as.data.frame(summary_stats)
+summary_stats$Variable <- rownames(summary_stats)
+summary_stats <- summary_stats[, c("Variable","Mean","Var","SD","Skew","Kurt")]
+
+# Convert to LaTeX
+print(
+  xtable(
+    summary_stats,
+    caption = "Summary Statistics for Continuous Variables",
+    label = "tab:summary_stats"
+  ),
+  include.rownames = FALSE
+)
+
+#Categorical Variable
+cont_vars <- data %>%
+  select(
+    Insured.age, Car.age, Credit.score, Annual.miles.drive, Total.miles.driven,
+    Annual.pct.driven, Years.noclaims, Night.drive, Rush.hour.drive,
+    Agg.behavior, Turning.intensity, NB_Claim, AMT_Claim, Aggregate_Claim, Duration
+  )
+categorical_vars <- c("Insured.sex", "Marital", "Car.use", "Region")
+
+for (var in categorical_vars) {
+  tbl <- data %>%
+    group_by(.data[[var]]) %>%
+    summarise(Count = n()) %>%
+    mutate(Percent = round(Count / sum(Count) * 100, 2))
+  
+  print(
+    xtable(tbl, 
+           caption = paste("Distribution of", var), 
+           label = paste0("tab:", var, "_dist")),
+    include.rownames = FALSE
+  )
+}
+
 # Data visualization ####
+#summary statistic
+
+# --- Continuous Variables ---
+cont_vars <- c("Insured.age", "Car.age", "Annual.miles.drive",
+               "NB_Claim", "AMT_Claim", "Aggregate_Claim")
+
+# Create a list to store plots
+cont_plots <- list()
+
+for (var in cont_vars) {
+  p <- ggplot(data, aes_string(x = var)) +
+    geom_histogram(bins = 50, fill = "skyblue", color = "black") +
+    ggtitle(var) +
+    theme_minimal()
+  
+  # Use log scale for skewed claim variables
+  if (var %in% c("AMT_Claim", "Aggregate_Claim")) {
+    p <- p + scale_x_log10() +
+      xlab(paste(var, "(log scale)"))
+  }
+  
+  cont_plots[[var]] <- p
+}
+
+# Arrange continuous plots 2x3
+do.call(grid.arrange, c(cont_plots, ncol = 3))
+
 # Plot 1: Histogram of Number of Claims
 p1 <- ggplot(data %>% filter(NB_Claim > 0), aes(x = factor(NB_Claim))) +
   geom_bar(fill = "skyblue", color = "black") +
@@ -175,69 +261,98 @@ summary(reduced_tweedie_glm)
 
 ###
 # STEP: MODEL ADEQUACY ASSESSMENT
-# --- Deviance Statistic Test for Model Adequacy ---
-# NOTE: Using the generic glm function here to easily extract deviance statistics
-# The object is renamed to 'fitted_tweedie_glm' to prevent overwriting 'reduced_tweedie_glm'
+y  <- reduced_tweedie_glm$y
+mu <- fitted(reduced_tweedie_glm)
+phi <- reduced_tweedie_glm$phi
+p   <- p_hat
 
-# Null model (intercept-only)
-formula_null <- AMT_Claim ~ 1 + offset(log(Duration))
-tweedie_null <- glm(
-  formula = formula_null,
-  family = tweedie(var.power = p_hat, link.power = 0),
-  data = train
+Fy <- ptweedie(y, mu = mu, phi = phi, p = p)
+
+Fy_minus <- ifelse(
+  y == 0,
+  0,          # all mass is at zero
+  Fy          # continuous for y > 0
 )
 
-# Fitted Tweedie GLM model (renamed to fitted_tweedie_glm)
-fitted_tweedie_glm <- glm( # Changed object name from tweedie_glm
-  formula = reduced_formula_tweedie,
-  family = tweedie(var.power = p_hat, link.power = 0),
-  data = train
+set.seed(456)
+u  <- runif(length(y), min = Fy_minus, max = Fy)
+rq <- qnorm(u)
+rq <- rq[is.finite(rq)]
+# QQ plot
+ggplot(data.frame(rq), aes(sample = rq)) +
+  stat_qq(alpha = 0.4) +
+  stat_qq_line(colour = "red", linetype = "dashed") +
+  theme_minimal()
+
+# Histogram
+ggplot(data.frame(rq), aes(x = rq)) +
+  geom_histogram(aes(y = after_stat(density)),
+                 bins = 30,
+                 fill = "grey85",
+                 colour = "black") +
+  stat_function(fun = dnorm, linewidth = 1, colour = "red") +
+  theme_minimal()
+
+
+# --------------------------------------------------
+# MEAN–VARIANCE RELATIONSHIP DIAGNOSTIC (TEST DATA)
+# --------------------------------------------------
+
+library(dplyr)
+library(ggplot2)
+
+# 1. Generate predicted means (μ̂) on response scale
+test$mu_hat <- predict(
+  reduced_tweedie_glm,
+  newdata = test,
+  type = "response"
 )
 
-# Extract deviances
-null_deviance      <- tweedie_null$deviance
-residual_deviance  <- fitted_tweedie_glm$deviance # Use fitted_tweedie_glm
-df_diff            <- tweedie_null$df.residual - fitted_tweedie_glm$df.residual # Use fitted_tweedie_glm
+# 2. Create bins based on predicted μ̂
+diagnostic_data <- test %>%
+  mutate(mu_bin = ntile(mu_hat, 15)) %>%   # 15 bins by μ̂
+  group_by(mu_bin) %>%
+  summarise(
+    mu_bar = mean(mu_hat),                 # average predicted mean
+    var_y  = var(AMT_Claim),               # empirical variance
+    .groups = "drop"
+  ) %>%
+  filter(mu_bar > 0 & var_y > 0)
 
-# Deviance statistic (goodness of fit test)
-deviance_stat <- null_deviance - residual_deviance
-p_value <- pchisq(deviance_stat, df = df_diff, lower.tail = FALSE)
+# 3. Fit log–log regression: log(Var) ~ log(μ)
+mv_model <- lm(log(var_y) ~ log(mu_bar), data = diagnostic_data)
+empirical_p <- coef(mv_model)[2]
 
-# Display results
-cat("=== Deviance Goodness-of-Fit Test ===\n")
-cat("Null Deviance:      ", round(null_deviance, 3), "\n")
-cat("Residual Deviance:  ", round(residual_deviance, 3), "\n")
-cat("Deviance Statistic: ", round(deviance_stat, 3), "\n")
-cat("Degrees of Freedom: ", df_diff, "\n")
-cat("p-value:            ", format.pval(p_value, digits = 4), "\n")
+# 4. Plot mean–variance relationship
+p_mv <- ggplot(diagnostic_data,
+               aes(x = log(mu_bar), y = log(var_y))) +
+  geom_point(size = 3, alpha = 0.8) +
+  geom_smooth(
+    method = "lm",
+    se = FALSE,
+    colour = "red",
+    linetype = "dashed"
+  ) +
+  labs(
+    title = "Mean–Variance Relationship Diagnostic",
+    subtitle = paste(
+      "Empirical slope:",
+      round(empirical_p, 3),
+      "| Estimated Tweedie p:",
+      round(p_hat, 3)
+    ),
+    x = expression(log(hat(mu))),
+    y = expression(log(hat(Var(Y))))
+  ) +
+  theme_minimal()
 
-# Wald Test
-# Extract coefficient table - NOW using the summary of the cpglm object for consistency
-coefs <- summary(reduced_tweedie_glm)$coefficients # Changed from tweedie_glm
+print(p_mv)
 
-# Compute Wald statistics (z^2)
-wald_stat <- coefs[, "Estimate"]^2 / coefs[, "Std. Error"]^2
+# 5. Print numeric results
+cat("\n--- Mean–Variance Diagnostic Results ---\n")
+cat("Estimated Tweedie p:", round(p_hat, 3), "\n")
+cat("Empirical log–log slope:", round(empirical_p, 3), "\n")
 
-# p-values from chi-squared distribution
-p_wald <- pchisq(wald_stat, df = 1, lower.tail = FALSE)
-
-# Combine into a results table
-wald_table <- data.frame(
-  Estimate = coefs[, "Estimate"],
-  Std_Error = coefs[, "Std. Error"],
-  z_value = coefs[, "t value"],  # 't value' in cpglm output is correct
-  Wald_Statistic = wald_stat,
-  df = 1,
-  p_value = p_wald,
-  stringsAsFactors = FALSE
-)
-
-# Round for presentation
-wald_table <- round(wald_table, 5)
-
-# Print
-print(wald_table)
-xtable(print(wald_table))
 
 # PREDICTING AGGREGATE AUTO INSURANCE CLAIMS (Tweedie GLM)
 #  MODEL PREDICTION
@@ -353,3 +468,6 @@ cat("✅ MSE and RMSE measure average squared prediction error (lower = better).
 cat("✅ Mean Tweedie Deviance assesses overall model fit under the Tweedie family;\n")
 cat("   smaller values indicate better calibration between predicted and actual losses.\n")
 cat("✅ Together, these metrics confirm the model’s ability to jointly capture claim frequency and severity.\n")
+
+
+

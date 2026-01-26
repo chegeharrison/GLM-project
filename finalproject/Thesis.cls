@@ -332,7 +332,7 @@
 \btypeout{Acknowledgement}
 \addtotoc{Acknowledgement}
 \thispagestyle{plain}
-\begin{center}{\huge{\textit{Acknowledgement}} \par}\end{center}
+\begin{center}{\huge\bf Acknowledgement\par}\end{center}
 {\normalsize #1}
 \vfil\vfil\null
 }
