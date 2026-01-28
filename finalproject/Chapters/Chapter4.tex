@@ -9,31 +9,30 @@ This chapter presents the empirical results and discussion from applying the Twe
 The dataset used in this study was obtained from \url{https://www2.math.uconn.edu/~valdez/data.html} and consists of 100,000 auto insurance policies. It includes policy, driver, vehicle, claim, and telematics-based variables summarized in Table~\ref{tab:insurance_vars}.
 \begin{table}[hptb]
 	\centering
-	\caption{Description of aggregated insurance dataset variables}
+	\caption{Description and Units of Aggregated Insurance Dataset Variables}
 	\label{tab:insurance_vars}
-	\begin{tabular}{lp{12cm}}
+	\begin{tabular}{llp{9cm}}
 		\hline
-		\textbf{Variable} & \textbf{Description} \\
+		\textbf{Variable} & \textbf{Unit} & \textbf{Description} \\
 		\hline
-		Duration & Policy coverage period measured in days. \\
-		Insured age & Age of the insured driver measured in years. \\
-		Insured sex & Gender of the insured driver, categorized as Male or Female. \\
-		Car age & Age of the vehicle measured in years. \\
-		Marital & Marital status of the insured driver as a binary categorical variable.\\
-		Car use & Primary use of the insured vehicle recorded as a categorical variable\\
-		Credit score & Numerical credit score representing the insured’s creditworthiness. \\
-		Region & Residential area classification of the insured vehicle location. \\
-		Annual miles driven & Total distance driven annually, measured in miles. \\
-		Total miles driven & Cumulative mileage driven. \\
-		Annual percent driven & Annualized percentage of time spent on the road.\\
-		Years no claims & Consecutive years without a claim. \\
-		Night drive & Mean percentage of driving during night hours. \\
-		Rush hour drive & Mean percentage of driving during rush hours. \\
-		Aggressiveness index & Composite index of acceleration and braking per 1{,}000 miles. \\
-		Turning intensity & Mean level of left and right turn intensity. \\
-		Number of claims & Number of claims during the policy period. \\
-		Claim amount & Aggregate value of claims during the policy period in US dollars. \\
-		
+		Duration & Days & Policy coverage period. \\
+		Insured age & Years & Age of the insured driver. \\
+		Insured sex & Category & Gender of the insured driver, either Male or Female. \\
+		Car age & Years & Age of the insured vehicle. \\
+		Marital & Category & Marital status of the insured driver. \\
+		Car use & Category & Primary intended use of the vehicle. \\
+		Credit score & Points & Numerical representation of creditworthiness. \\
+		Region & Category & Residential area classification of the vehicle. \\
+		Annual miles driven & Miles & Total distance driven annually. \\
+		Total miles driven & Miles & Cumulative mileage recorded for the vehicle. \\
+		Annual percent driven & \% & Annualized percentage of time spent on the road. \\
+		Years no claims & Years & Consecutive period without a filed claim. \\
+		Night drive & \% & Mean percentage of driving during night hours. \\
+		Rush hour drive & \% & Mean percentage of driving during rush hours. \\
+		Aggressiveness index & Index & Composite score of acceleration and braking maneuvers. \\
+		Turning intensity & Index & Mean level of left and right turn intensity. \\
+		Number of claims & Count & Total claims filed during the policy period. \\
+		Claim amount & USD & Aggregate value of claims during the policy period. \\
 		\hline
 	\end{tabular}
 \end{table}
@@ -47,13 +46,13 @@ These variables provide insights into the demographic and usage patterns of the 
 		\centering
 		\begin{tabular}{lrr}
 			\hline
-			Insured.sex & Count & Percent \\
+			Insured gender & Count & Percent \\
 			\hline
 			Female & 46057 & 46.06 \\
 			Male & 53943 & 53.94 \\
 			\hline
 		\end{tabular}
-		\caption{Distribution of Insured.sex} 
+		\caption{Distribution of Insured gender} 
 		\label{tab:Insured.sex_dist}
 	\end{minipage}
 	\hfill  % horizontal space between tables
@@ -77,7 +76,7 @@ These variables provide insights into the demographic and usage patterns of the 
 		\centering
 		\begin{tabular}{lrr}
 			\hline
-			Car.use & Count & Percent \\
+			Car use & Count & Percent \\
 			\hline
 			Commercial & 2643 & 2.64 \\
 			Commute & 49815 & 49.81 \\
@@ -85,7 +84,7 @@ These variables provide insights into the demographic and usage patterns of the 
 			Private & 46129 & 46.13 \\
 			\hline
 		\end{tabular}
-		\caption{Distribution of Car.use} 
+		\caption{Distribution of Car use} 
 		\label{tab:Car.use_dist}
 	\end{minipage}
 	\hfill
@@ -177,7 +176,7 @@ The power index parameter $p$, which governs the mean--variance relationship of 
 	\label{fig:Profile-loglikelihood}
 \end{figure}
 Using this procedure, the estimated power index parameter was obtained as $\hat{p} = 1.498834$. Figure~\ref{fig:Profile-loglikelihood} presents the profile log-likelihood evaluated over a grid of candidate values of $p$ within the interval $(1,2)$. The plot exhibits a well-defined maximum, indicating a clear preference for a compound Poisson--Gamma variance structure. The smoothness of the profile around its peak suggests stability in the estimation of $p$, while the red vertical line marks the value at which the log-likelihood is maximized. This estimated power parameter was subsequently fixed for the estimation of the remaining model parameters in the Tweedie GLM.
-\subsection{Estimation of the Tweedie GLM Regression Parameters }
+\subsection{Estimation of the Tweedie Generalized Linear Model Parameters }
 The regression parameters of the Tweedie generalized linear model were estimated by maximum likelihood under the compound Poisson–Gamma specification, conditional on the previously selected power index parameter. Estimation was carried out iteratively using standard GLM fitting procedures, with convergence assessed through stability of the log-likelihood and parameter estimates. The dispersion parameter was estimated jointly and found to be $\hat{\phi} = 502.1$, indicating a substantial degree of variability in aggregate claim amounts beyond that explained by the systematic component of the model, which is typical for insurance loss data. Table~\ref{tab:cpgamma} reports the resulting coefficient estimates along with their associated standard errors and test statistics.
 
 % latex table generated in R 4.5.1 by xtable 1.8-4 package
@@ -203,7 +202,7 @@ The regression parameters of the Tweedie generalized linear model were estimated
 		Total Mileage & 0.0000 & 0.0000 & 1.085 & 0.2778 \\
 		Annual Driving Percentage & 2.0352 & 0.1555 & 13.088 & 0.0000 \\
 		Years Without Claims & -0.0182 & 0.0038 & -4.845 & 0.0000 \\
-		Nighttime Driving & 3.2658 & 5.3868 & 0.606 & 0.5443 \\
+		Night Driving & 3.2658 & 5.3868 & 0.606 & 0.5443 \\
 		Rush Hour Driving & -1.9843 & 0.6434 & -3.084 & 0.0020 \\
 		Aggressiveness Index & 0.0057 & 0.0004 & 13.641 & 0.0000 \\
 		Turning Intensity & 0.0000 & 0.0000 & 1.693 & 0.0904 \\
@@ -265,7 +264,7 @@ The adequacy of the Tweedie variance specification was further examined by empir
 
 Figure~\ref{fig:mean_variance} displays an approximately linear relationship between the logarithm of the empirical variance and the logarithm of the fitted mean, providing visual support for the Tweedie power variance assumption. The estimated slope from the empirical log--log regression is $1.622$, which is close to the fitted Tweedie power parameter estimate of $p = 1.499$. This proximity indicates that the observed variability in aggregate claims is broadly consistent with the variance structure implied by the Tweedie model. While minor deviations from perfect linearity are evident at higher mean levels, these departures are modest and likely reflect increased variability associated with large claims, a common feature of insurance loss data. Overall, the mean--variance diagnostic provides further evidence that the Tweedie Generalized Linear Model adequately captures the variance behavior of the aggregate claims, complementing the residual-based diagnostics and supporting the suitability of the fitted model.
 
-\section{Prediction of Aggregate Auto Insurance Claims}
+\section{Estimation of Aggregate Auto Insurance Claims}
 Using the fitted Tweedie Generalized Linear Model, expected aggregate claim amounts were generated for each policyholder in the testing dataset. The predicted values represent the conditional mean of total claims over the observed exposure period for each policy. To enable meaningful comparison across policies with differing exposure durations, the predicted claim amounts were annualized to obtain policy-level pure premiums.
 % latex table generated in R 4.5.2 by xtable 1.8-4 package
 % Tue Nov 25 00:40:03 2025
@@ -302,7 +301,7 @@ Table~\ref{tab:compare_actual_predicted} presents a sample of ten policies from 
 
 Figure~\ref{fig:binned_actual_vs_predicted} illustrates the calibration of the fitted Tweedie GLM through a comparison of binned average predicted and observed aggregate claim amounts. The plot demonstrates that the model captures the overall relationship between expected and realized claims reasonably well across most of the distribution. In the lower quantiles, corresponding to low-risk policyholders, the model exhibits slight overprediction. This behavior reflects the smoothing effect of the log-link function and the compound Poisson structure of the Tweedie distribution, which assigns small positive expected claim values even in the absence of observed claims. In contrast, in the upper quantiles, the model tends to underpredict a small number of high-severity outcomes, indicating that rare and extreme losses are not fully captured by the linear predictor. Despite these localized deviations, the predicted and observed mean claims align closely across the majority of bins, providing evidence of good overall calibration of the Tweedie GLM. These results suggest that the model produces stable and reliable estimates of expected aggregate claim costs for most policyholders, while exhibiting the typical conservative behavior of mean-based models when applied to highly skewed insurance loss data.
 
-\section{Prediction Accuracy of Aggregate Claim Amounts}
+\section{Estimation Accuracy of Aggregate Claim Amounts}
 The predictive accuracy of the fitted Tweedie GLM was evaluated using both absolute-error and likelihood-based performance measures computed on the testing dataset. Table~\ref{tab:prediction_accuracy} summarizes the key accuracy metrics.
 
 \begin{table}[ht]
