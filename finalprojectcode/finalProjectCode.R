@@ -96,15 +96,26 @@ cont_vars <- c("Insured.age", "Car.age", "Annual.miles.drive",
 cont_plots <- list()
 
 for (var in cont_vars) {
-  p <- ggplot(data, aes_string(x = var)) +
-    geom_histogram(bins = 50, fill = "skyblue", color = "black") +
-    ggtitle(var) +
-    theme_minimal()
   
-  # Use log scale for skewed claim variables
-  if (var %in% c("AMT_Claim", "Aggregate_Claim")) {
-    p <- p + scale_x_log10() +
-      xlab(paste(var, "(log scale)"))
+  # Special handling for NB_Claim (remove zeros)
+  if (var == "NB_Claim") {
+    p <- ggplot(subset(data, NB_Claim > 0), aes(x = NB_Claim)) +
+      geom_histogram(binwidth = 1, fill = "skyblue", color = "black") +
+      ggtitle("NB_Claim (excluding zeros)") +
+      xlab("Number of Claims") +
+      theme_minimal()
+    
+  } else {
+    p <- ggplot(data, aes_string(x = var)) +
+      geom_histogram(bins = 50, fill = "skyblue", color = "black") +
+      ggtitle(var) +
+      theme_minimal()
+    
+    # Use log scale for skewed claim variables
+    if (var %in% c("AMT_Claim", "Aggregate_Claim")) {
+      p <- p + scale_x_log10() +
+        xlab(paste(var, "(log scale)"))
+    }
   }
   
   cont_plots[[var]] <- p
@@ -468,6 +479,8 @@ cat("✅ MSE and RMSE measure average squared prediction error (lower = better).
 cat("✅ Mean Tweedie Deviance assesses overall model fit under the Tweedie family;\n")
 cat("   smaller values indicate better calibration between predicted and actual losses.\n")
 cat("✅ Together, these metrics confirm the model’s ability to jointly capture claim frequency and severity.\n")
+
+##trials
 
 
 
