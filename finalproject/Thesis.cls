@@ -303,7 +303,7 @@
     \chapter*{\listsymbolname
       \@mkboth{
           \MakeUppercase\listsymbolname}{\MakeUppercase\listsymbolname}}
-\begin{longtable}[c]{#1}#2\end{longtable}\par
+\begin{longtable}[l]{#1}#2\end{longtable}\par
     \cleardoublepage
 }
 \newcommand\listconstants{Physical Constants}

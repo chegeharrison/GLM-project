@@ -256,30 +256,30 @@ Assessing the adequacy of Tweedie generalized linear model is essential to ensur
 Residual analysis provides an important tool for diagnosing departures from model assumptions. However, for Tweedie GLMs, standard residuals such as Pearson or deviance residuals are often inadequate due to the presence of a point mass at zero combined with a continuous positive component. To address this, Dunn--Smyth randomized quantile residuals are employed, as they are specifically designed for models with mixed discrete--continuous distributions.
 
 Let $Y_i$ denote the observed response variable and $F_{Y_i}(\cdot \mid \mu_i, \phi, p)$ the cumulative distribution function of the Tweedie distribution with mean $\mu_i$, dispersion parameter $\phi$, and power parameter $p$. The Dunn--Smyth residual for observation $i$ is defined as
-\[
+\begin{equation}
 r_i = \Phi^{-1}(u_i),
-\]
+\end{equation}
 where $\Phi^{-1}(\cdot)$ is the inverse cumulative distribution function of the standard normal distribution, and
-\[
+\begin{equation}
 u_i \sim \text{Uniform}\left(F_{Y_i}(y_i^-), F_{Y_i}(y_i)\right).
-\]
+\end{equation}
 
 Under correct model specification, the Dunn--Smyth residuals are approximately independently and identically distributed as standard normal random variables,
-\[
+\begin{equation}
 r_i \approx \mathcal{N}(0,1).
-\]
+\end{equation}
 
 Model adequacy is assessed by examining the empirical distribution of the residuals using histograms and normal quantile--quantile plots, as well as by inspecting residuals plotted against fitted values. Systematic deviations from normality or visible patterns in these diagnostic plots indicate potential misspecification of the mean structure, link function, or distributional assumptions.
 
 \subsection{Mean--Variance Relationship Diagnostic}
 A defining characteristic of the Tweedie family is its power variance function, which relates the variance of the response variable to its mean through
-\[
+\begin{equation}
 \mathrm{Var}(Y_i) = \phi \mu_i^p,
-\]
+\end{equation}
 where $\phi > 0$ is the dispersion parameter and $p$ is the power parameter. To empirically assess the validity of this assumption, the observed responses are grouped according to similar fitted mean values, and the empirical mean and variance within each group are computed. Taking logarithms yields the linear relationship
-\[
+\begin{equation}
 \log\left(\mathrm{Var}(Y)\right) = \log(\phi) + p \log(\mu).
-\]
+\end{equation}
 If the Tweedie variance structure is appropriate, a plot of $\log(\mathrm{Var}(Y))$ against $\log(\mu)$ should exhibit an approximately linear relationship, with slope close to the estimated power parameter $p$. Significant departures from linearity or large discrepancies between the empirical slope and the fitted value of $p$ suggest inadequacy of the assumed variance function.
 
 This diagnostic provides direct validation of the fundamental mean--variance relationship underpinning the Tweedie GLM and complements residual-based diagnostics by focusing specifically on variance specification.
@@ -320,9 +320,9 @@ The Mean Absolute Error (MAE) quantifies the predictive inaccuracy of the model 
 
 \subsection{Mean Tweedie Deviance}
 The Mean Tweedie Deviance is a likelihood-based metric that measures the discrepancy between observed values and model predictions under the Tweedie distributional assumption. Unlike MSE, which simply quantifies squared errors, the Tweedie deviance is rooted in the model's probabilistic structure and is particularly suited to insurance data that are zero-inflated and right-skewed. The general form of the Tweedie deviance for a single observation is:
-\[
+\begin{equation}
 d_i = \frac{2}{(1 - p)(2 - p)} \left[ y_i^{2 - p} - (2 - p) y_i \mu_i^{1 - p} + (1 - p) \mu_i^{2 - p} \right]
-\]
+\end{equation}
 where $y_i$ is the actual claim, $\mu_i$ is the predicted claim amount, and $p$ is the Tweedie index parameter that defines the variance-mean relationship. The mean Tweedie deviance across all observations is then computed as:
 \[
 \text{Mean Tweedie Deviance} = \frac{1}{n} \sum_{i=1}^{n} d_i

@@ -104,6 +104,7 @@ We would like to express our sincere gratitude to our supervisor, Mr. Andrew Kin
 {
 	 
 	 \textbf{BMS}&\textbf{B}onus \textbf{M}alus \textbf{S}cale\\
+	 \textbf{DSR}&\textbf{D}unn \textbf{S}myth \textbf{R}esiduals\\
 	 \textbf{ED}&\textbf{E}xponential \textbf{D}ispersion\\
 	 \textbf{EDM}&\textbf{E}xponential \textbf{D}ispersion \textbf{M}odel\\
 	 \textbf{GLMs}&\textbf{G}eneralized \textbf{L}inear \textbf{M}odels\\
@@ -130,40 +131,38 @@ We would like to express our sincere gratitude to our supervisor, Mr. Andrew Kin
 \listofnomenclature{lll} 
 {
 	% Symbol & Name & Unit \\
-	$H_0$ & Null hypothesis \\
-	$H_1$ & Alternative hypothesis \\
 	$Y_i$ & Response variable \\
-	$\hat{Y_i}$ & Predicted response variable \\
-	$\mu_i$ & Expected value (mean) of the response variable \\
-	$\eta_i$ & Linear predictor \\
-	$\mathbf{x}_i$ & Vector of predictor variables \\
-	$\boldsymbol{\beta}$ & Vector of regression coefficients \\
-	$g(\cdot)$ & Link function connecting $\mu_i$ and $\eta_i$ \\
-	$\varepsilon$ & Error term \\
-	$\theta$ & Canonical parameter in the exponential family \\
-	$\phi$ & Dispersion parameter \\
-	$w_i$ & Prior weight or exposure measure \\
-	$f_Y(y; \theta, \phi / w)$ & Probability density (or mass) function \\
-	$a(y; \phi / w, p)$ & Normalizing function ensuring valid probability density \\
-	$\kappa(\theta)$ & Cumulant (log-partition) function in the exponential family \\
-	$V(\mu)$ & Variance function \\
-	$p$ & Power parameter governing mean–variance relationship in the Tweedie model \\
-	$\lambda$ & Poisson rate parameter \\
-	$\alpha$ & Shape parameter of the Gamma distribution \\
-	$\tau$ & Scale parameter of the Gamma distribution \\
-	$\Gamma(\cdot)$ & Gamma function \\
-	$E(\cdot)$ & Expectation operator \\
-	$\mathrm{Var}(\cdot)$ & Variance operator \\
-	$\mathbb{I}_{\{\cdot\}}$ & Indicator function \\
-	$M_Y(t)$ & Moment generating function of $Y$ \\
-	$Z_i$ & Aggregate claim amount \\
-	$Z_{ij}$ & Individual claim amount \\
 	$N_i$ & Claim count for policy $i$ \\
+	$Z_i$ & Total aggregate claim amount \\
+	$Z_{il}$ & Individual claim amount for the $l^{th}$ claim \\
+	$w_i$ & Exposure measure \\
+	$\mu_i$ & Expected value of the response variable \\
+	$\eta_i$ & Linear predictor  \\
+	$\mathbf{x}_i$ & Vector of explanatory variables  \\
+	$\boldsymbol{\beta}$ & Vector of regression coefficients \\
+	$g(\cdot)$ & Link function \\
+	$\theta$ & Canonical parameter \\
+	$\phi$ & Dispersion parameter \\
+	$p$ & Tweedie power index parameter  \\
+	$V(\mu)$ & Variance function  \\
+	$\kappa(\theta)$ & Cumulant generating function \\
+	$a(y; \phi, p)$ & Normalizing function for the density \\
+	$\lambda_i$ & Poisson rate parameter for claim frequency \\
+	$\alpha$ & Shape parameter of the Gamma distribution \\
+	$\tau_i$ & Scale parameter of the Gamma distribution \\
+	$\mathbb{I}_{\{\cdot\}}$ & Indicator function \\
+	$\ell(\cdot)$ & Log-likelihood function \\
+	$\widehat{p}$ & Maximum likelihood estimate  of the power parameter \\
+	$P$ & Candidate grid space for power parameter search \\
+	$r_i$ & Dunn-Smyth randomized quantile residual \\
+	$\Phi^{-1}(\cdot)$ & Inverse cumulative distribution function of the standard normal \\
+	$u_i$ & Uniformly distributed random component for residuals \\
+	$d_i$ & Unit Tweedie deviance for observation $i$ \\
 	}
 %\end{comment}
 %\clearpage 
 \abstract{
-		The increasing complexity of auto insurance data, influenced by telematics and diverse driver characteristics, presents a significant hurdle for insurers seeking to estimate claim costs accurately using conventional methods. Conventional frequency-severity models frequently fail to account for the unique semi-continuous nature of aggregate claim data, characterized by a high proportion of zero claims alongside strongly right-skewed positive losses. This study implemented the Tweedie Generalized linear model to analyze aggregate automobile insurance claim costs, effectively capturing both claim frequency and severity within a single, unified statistical framework. Tweedie Generalized linear model was estimated using profile likelihood to determine the variance power parameter, yielding $\hat{p}=1.4966$, which confirmed that the compound Poisson--Gamma distribution provided the most appropriate structure for modeling non-negative aggregate losses. Regression results revealed that the following telematics-based variables, annual driving percentage, aggressiveness index, and rush-hour driving exerted strong and statistically significant effects on expected claims, alongside conventional factors including vehicle age, credit score, and prior claims experience. Model adequacy was assessed using Dunn--Smyth randomized quantile residuals and empirical mean--variance diagnostics, both of which demonstrated close adherence to distributional assumptions and supported the suitability of the Tweedie variance function, with the empirical log--log mean--variance slope (1.622) aligning closely with the estimated power parameter. The fitted model was used to generate policy-level predictions of aggregate claim costs and annualized pure premiums, producing well-calibrated results across most risk segments while exhibiting the typical conservative underestimation of extreme losses inherent in mean-based models. Finally, prediction accuracy was evaluated using absolute-error and likelihood-based measures, where the portfolio-level deviation between observed and predicted total claims was only 2.7\%, the Mean Absolute Error was USD~0.253 thousand per policy, and the Mean Tweedie Deviance was 62.64, indicating strong aggregate calibration and stable individual-level performance. Overall, the findings demonstrate that the Tweedie Generalized linear model, particularly its compound Poisson-Gamma specification, offers a statistically sound and practically effective framework for modeling aggregate auto insurance claims, enabling insurers to derive accurate risk-based premiums, enhance portfolio-level reserving, and support data-driven underwriting decisions.
+		The increasing complexity of automobile insurance data, driven by telematics and heterogeneous driver characteristics, poses significant challenges for accurately modeling aggregate claim costs. Conventional frequency–severity approaches often struggle with the semi-continuous nature of insurance losses, characterized by a high proportion of zero claims and highly right-skewed positive outcomes. This study applies the Tweedie Generalized Linear Model to model aggregate automobile insurance claims within a unified framework that simultaneously captures claim frequency and severity. The model was estimated using profile likelihood to determine the variance power parameter, yielding $\hat{p}=1.4966$, supporting a compound Poisson–Gamma specification. Regression results indicate that telematics-based variables, including annual driving percentage, aggressiveness index, and rush-hour driving, exert statistically significant effects on expected aggregate claims. Conventional underwriting variables such as vehicle age, credit score, and prior claims history also remain important predictors. Model adequacy was evaluated using Dunn–Smyth randomized quantile residuals and empirical mean–variance diagnostics. The empirical log–log mean–variance slope (1.622) aligned closely with the estimated power parameter, confirming consistency with the assumed Tweedie variance structure. Out-of-sample validation demonstrated strong predictive performance. The portfolio-level calibration ratio between predicted and observed total claims was 1.027, indicating only a 2.7\% deviation. Risk-decile analysis showed clear monotonic increases in observed and predicted mean claims, confirming effective risk segmentation and satisfactory calibration across the distribution. At the policy level, the Mean Absolute Error was USD 0.253 thousand, while the Mean Tweedie Deviance was 62.64, indicating stable individual-level prediction accuracy consistent with the assumed distribution. The results demonstrate that Tweedie Generalized Linear Model with a compound Poisson–Gamma specification provides a statistically coherent and practically effective framework for modeling aggregate auto insurance claims and deriving risk-based premiums.
 		
 }
 	
